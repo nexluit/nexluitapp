@@ -83,7 +83,7 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
-      <style>{'@media (max-width: 1023px){ .admin-content .grid[style] { grid-template-columns: 1fr !important; } }'}</style>
+      <style>{'@media (max-width: 1023px){ .admin-content .grid[style] { grid-template-columns: minmax(0, 1fr) !important; } }'}</style>
     </>
   );
 }

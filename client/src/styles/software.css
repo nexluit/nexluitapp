@@ -30,7 +30,7 @@
   background: var(--surface); border: 1px solid var(--border); transition: box-shadow 0.2s, transform 0.2s;
 }
 .sw-plan:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
-.sw-plan--featured { border: 2px solid var(--primary); background: var(--surface); box-shadow: var(--neu-out); }
+.sw-plan--featured { border: 2px solid var(--primary); background: var(--surface); box-shadow: var(--clay-out); }
 @media (min-width: 1024px) { .sw-plan--featured { transform: translateY(-8px); } .sw-plan--featured:hover { transform: translateY(-11px); } }
 .sw-plan__ribbon {
   position: absolute; top: -13px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 5px;

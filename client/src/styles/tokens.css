@@ -1,5 +1,5 @@
-/* Nexluit Services design tokens: a neumorphic theme. Everything sits on one soft surface, and
-   depth comes from paired light and dark shadows (see neumorphism.css). */
+/* Nexluit Services design tokens: a claymorphism theme. Soft, puffy shapes in solid pastel
+   colours sit on a light blue page (see clay.css). */
 :root {
   --navy: #0d2a52;            /* headings */
   --brand-blue: #0b57a4;      /* logo "NEX" */
@@ -13,16 +13,16 @@
   --accent: #7cc04b;          /* logo green: decorative and backgrounds */
   --accent-strong: #236323;   /* green for small text (passes 4.5:1 on the surface) */
   --accent-light: #dcedd3;
-  --soft-green: #e8edf4;
-  --soft-blue: #e8edf4;       /* alternate section backgrounds */
+  --soft-green: #e0f3e6;
+  --soft-blue: #e3edfd;       /* pressed areas and table heads */
 
-  --background: #e8edf4;
-  --surface: #e8edf4;
+  --background: #dfe9f9;      /* the page */
+  --surface: #f6f9ff;         /* clay pieces */
   --text-primary: #0f2340;
   --text-secondary: #3f4e66;
-  --text-muted: #4d5c74;
-  --border: #d3dce7;
-  --border-strong: #b3c0d0;
+  --text-muted: #485872;
+  --border: #cbd9ee;
+  --border-strong: #a5b8d6;
 
   --success: #12692f;
   --success-light: #d5ebdd;
@@ -45,21 +45,29 @@
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
   --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px;
 
-  --radius-sm: 10px;
-  --radius: 14px;
-  --radius-lg: 22px;
+  --radius-sm: 14px;
+  --radius: 20px;
+  --radius-lg: 32px;
   --radius-pill: 999px;
 
-  /* Raised and pressed depth. Light falls from the top left. */
-  --neu-dark: #c2ccd9;
-  --neu-light: #ffffff;
-  --neu-out: 8px 8px 18px var(--neu-dark), -8px -8px 18px var(--neu-light);
-  --neu-out-sm: 4px 4px 9px var(--neu-dark), -4px -4px 9px var(--neu-light);
-  --neu-out-lg: 14px 14px 32px #b8c3d2, -12px -12px 28px var(--neu-light);
-  --neu-in: inset 4px 4px 8px var(--neu-dark), inset -4px -4px 8px var(--neu-light);
-  --neu-in-sm: inset 2px 2px 5px var(--neu-dark), inset -2px -2px 5px var(--neu-light);
-  --shadow-sm: var(--neu-out-sm);
-  --shadow-lg: var(--neu-out-lg);
+  /* Clay colours for cards and icons. */
+  --clay-blue: #d3e4ff;
+  --clay-mint: #d2f1dc;
+  --clay-butter: #ffebc2;
+  --clay-aqua: #cbeff1;
+
+  /* Clay depth. edge = the inner light and dark rims that make a flat shape look puffy. */
+  --clay-edge: inset 0 -7px 12px rgba(76, 120, 196, 0.2), inset 0 6px 9px rgba(255, 255, 255, 0.95);
+  --clay-out: 0 22px 36px -14px rgba(58, 96, 160, 0.42), var(--clay-edge);
+  --clay-out-sm: 0 10px 18px -7px rgba(58, 96, 160, 0.42), inset 0 -4px 7px rgba(76, 120, 196, 0.18), inset 0 4px 6px rgba(255, 255, 255, 0.95);
+  --clay-out-lg: 0 34px 50px -16px rgba(58, 96, 160, 0.5), var(--clay-edge);
+  --clay-pebble: 0 6px 11px -4px rgba(58, 96, 160, 0.45), inset 0 -4px 6px rgba(40, 84, 160, 0.2), inset 0 3px 5px rgba(255, 255, 255, 0.9);
+  --clay-btn: 0 12px 20px -7px rgba(11, 63, 125, 0.6), inset 0 -5px 9px rgba(3, 24, 54, 0.42), inset 0 4px 7px rgba(255, 255, 255, 0.42);
+  --clay-in: inset 0 3px 6px rgba(58, 96, 160, 0.26), inset 0 -2px 4px rgba(255, 255, 255, 0.9);
+  --clay-press: inset 0 5px 10px rgba(40, 84, 160, 0.32), inset 0 -3px 6px rgba(255, 255, 255, 0.85);
+  --squish: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --shadow-sm: var(--clay-out-sm);
+  --shadow-lg: var(--clay-out-lg);
   --focus-ring: 0 0 0 3px rgba(10, 134, 207, 0.45);
 
   --container: 1240px;
