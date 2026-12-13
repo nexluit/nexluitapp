@@ -11,13 +11,22 @@ import useOffscreenPause from '../hooks/useOffscreenPause.js';
 import { useSite } from '../context/SiteContext.jsx';
 import { organizationSchema } from '../utils/schema.js';
 
-// What the company does, software first. Each entry links to its own page.
-const PILLARS = [
-  { word: 'Build', text: 'AI-powered custom software, web apps and mobile apps.', icon: 'MonitorSmartphone', to: '/software#custom', tone: 'blue' },
-  { word: 'Launch', text: 'Ready-made platforms on monthly or yearly plans.', icon: 'Rocket', to: '/software#ready-made', tone: 'teal' },
-  { word: 'Register', text: 'Companies, firms, NGOs, startups and MSMEs.', icon: 'Building2', to: '/services/business-registration', tone: 'violet' },
-  { word: 'Comply', text: 'GST, income tax, MCA filings and payroll.', icon: 'Receipt', to: '/services?pillar=tax-compliance', tone: 'amber' },
-  { word: 'Certify', text: 'FSSAI, import export code and ISO certification.', icon: 'ShieldCheck', to: '/services?pillar=licences-iso', tone: 'rose' },
+// Hero card: everyday problems clients bring to us.
+const PROBLEMS = [
+  { title: 'Data scattered across spreadsheets', text: 'Sales, stock, billing and staff records in one system.', icon: 'LayoutDashboard', tone: 'blue' },
+  { title: 'Leads that slip away', text: 'Every enquiry captured, assigned and followed up.', icon: 'Target', tone: 'teal' },
+  { title: 'Hours lost to repetitive work', text: 'AI and automation for data entry, replies and reports.', icon: 'Bot', tone: 'violet' },
+  { title: 'Filing dates that creep up', text: 'GST, income tax and MCA due dates planned ahead.', icon: 'CalendarCheck', tone: 'amber' },
+  { title: 'Confusing paperwork', text: 'A clear document checklist for each registration.', icon: 'ScrollText', tone: 'rose' },
+];
+
+// Business stages: each card links to the page that fits that stage.
+const STAGES = [
+  { title: 'Starting out', text: 'Choose the right structure and register your company, LLP or firm.', cta: 'Register a business', icon: 'Lightbulb', to: '/services/business-registration', tone: 'blue' },
+  { title: 'Going online', text: 'Open a store, marketplace or learning portal on a ready-made platform.', cta: 'See platforms', icon: 'Store', to: '/software#ready-made', tone: 'teal' },
+  { title: 'Getting organised', text: 'Replace manual work with a CRM, ERP or app shaped to your process.', cta: 'Plan your software', icon: 'Workflow', to: '/software#custom', tone: 'violet' },
+  { title: 'Staying on track', text: 'Keep returns, annual filings and payroll moving through the year.', cta: 'View compliance', icon: 'CalendarCheck', to: '/services?pillar=tax-compliance', tone: 'amber' },
+  { title: 'Branching out', text: 'Get the food licence, export code or ISO certificate buyers ask for.', cta: 'Check licences', icon: 'Globe', to: '/services?pillar=licences-iso', tone: 'rose' },
 ];
 
 const APPROACH = [
@@ -38,17 +47,17 @@ const AUDIENCE = [
 
 function HeroBoard() {
   return (
-    <div className="ab-board" aria-hidden="true">
+    <div className="ab-board">
       <div className="ab-board__card">
-        <div className="ab-board__head">What we do</div>
-        <ol className="ab-board__list">
-          {PILLARS.map((p, i) => (
-            <li key={p.word} className={`ab-tone--${p.tone}`} style={{ animationDelay: `${0.15 + i * 0.1}s` }}>
+        <div className="ab-board__head">Problems we take off your desk</div>
+        <ul className="ab-board__list">
+          {PROBLEMS.map((p, i) => (
+            <li key={p.title} className={`ab-tone--${p.tone}`} style={{ animationDelay: `${0.15 + i * 0.1}s` }}>
               <span className="ab-board__icon"><Icon name={p.icon} size={18} /></span>
-              <span className="ab-board__text"><strong>{p.word}</strong><small>{p.text}</small></span>
+              <span className="ab-board__text"><strong>{p.title}</strong><small>{p.text}</small></span>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </div>
   );
@@ -111,20 +120,20 @@ export default function About() {
         </div>
       </section>
 
-      {/* ---------- What we do ---------- */}
+      {/* ---------- Where to start, by business stage ---------- */}
       <section className="section section--alt" aria-labelledby="do-title">
         <div className="container">
           <div className="section-head section-head--center">
-            <h2 id="do-title">Five ways we help</h2>
-            <p className="lead">Start with software, a registration or both. The same team stays with you.</p>
+            <h2 id="do-title">Where is your business today?</h2>
+            <p className="lead">Pick the stage that sounds like you, and we’ll take it from there.</p>
           </div>
           <div className="ab-pillars">
-            {PILLARS.map((p) => (
-              <Link key={p.word} to={p.to} className={`ab-pillar ab-tone--${p.tone}`}>
+            {STAGES.map((p) => (
+              <Link key={p.title} to={p.to} className={`ab-pillar ab-tone--${p.tone}`}>
                 <span className="ab-pillar__icon"><Icon name={p.icon} size={22} /></span>
-                <strong>{p.word}</strong>
+                <strong>{p.title}</strong>
                 <p>{p.text}</p>
-                <span className="ab-pillar__link">Explore <ArrowRight size={14} aria-hidden="true" /></span>
+                <span className="ab-pillar__link">{p.cta} <ArrowRight size={14} aria-hidden="true" /></span>
               </Link>
             ))}
           </div>
