@@ -462,7 +462,7 @@ const templates = {
       t('Delivery', 'Final document or recommendations with next steps.'),
     ],
     deliverables: ['Business plan, project report or consultation summary (as applicable)', 'Financial projections where applicable', 'Recommended next steps'],
-    afterService: ['Register your business', 'Apply for Startup India or Udyam', 'Build your website or app'],
+    afterService: ['Complete your business registration', 'Apply for Startup India or Udyam', 'Create your website or app'],
     pitfalls: ['Unrealistic revenue assumptions', 'Ignoring compliance costs in planning', 'Choosing a structure that does not fit future plans'],
     faqs: [
       ['What is the difference between a business plan and a project report?', 'A business plan explains the overall business and strategy. A project report focuses on a specific project, its costs and financial viability, often for bank loans or subsidies.'],
@@ -565,7 +565,7 @@ const templates = {
       t('Sitemap and design', 'We plan pages and create designs for approval.'),
       t('Development', 'The website is built, responsive and optimised.'),
       t('Content and testing', 'Content is added and tested across devices and browsers.'),
-      t('Launch', 'We deploy on your domain with SSL and basic SEO setup.'),
+      t('Go live', 'We deploy on your domain with SSL and basic SEO setup.'),
       t('Support', 'Training, maintenance and updates after launch.'),
     ],
     deliverables: ['Designed and developed website', 'Responsive layouts for mobile, tablet and desktop', 'Basic on-page SEO setup', 'Contact/enquiry forms', 'Handover and training'],
@@ -602,7 +602,7 @@ const templates = {
     process: [
       t('Pick one task', 'We choose a task with clear value and enough data.'),
       t('Test on your examples', 'A small trial shows how accurate the AI is.'),
-      t('Build', 'We add it to your software with approvals and logs.'),
+      t('Develop', 'We add it to your software with approvals and logs.'),
       t('Go live with your team', 'Staff are trained and early results are reviewed.'),
       t('Improve', 'We correct mistakes, update information and extend to new tasks.'),
     ],

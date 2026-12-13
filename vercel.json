@@ -14,7 +14,7 @@
   "redirects": [
     {
       "source": "/custom-software-development",
-      "destination": "/software",
+      "destination": "/software-development",
       "permanent": true
     }
   ],
@@ -36,7 +36,23 @@
       "destination": "/api"
     },
     {
-      "source": "/((?!assets/|robots.txt).*)",
+      "source": "/admin/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/software/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/services/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/portfolio/:path*",
       "destination": "/app.html"
     }
   ],
@@ -50,7 +66,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "object-src 'none'; base-uri 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' https://checkout.razorpay.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com; frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
         },
         {
           "key": "X-Frame-Options",

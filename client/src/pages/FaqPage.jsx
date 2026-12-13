@@ -5,14 +5,15 @@ import CTABanner from '../components/shared/CTABanner.jsx';
 import { CardSkeletons, ErrorState, EmptyState } from '../components/ui/States.jsx';
 import useFetch from '../hooks/useFetch.js';
 import { getFaqs } from '../api/index.js';
-import { PAGES } from '../utils/siteContent.js';
+import { PAGES, softwareFaqs } from '../utils/siteContent.js';
 import { faqSchema } from '../utils/schema.js';
 
 export default function FaqPage() {
   const { data, loading, error, reload } = useFetch(() => getFaqs({ scope: 'home,general' }), [], { cacheKey: 'faq-page' });
+  const faqs = data?.length ? data : softwareFaqs;
   return (
     <>
-      <Seo {...PAGES.faq} schema={[data?.length ? faqSchema(data) : null]} />
+      <Seo {...PAGES.faq} schema={[faqs.length ? faqSchema(faqs) : null]} />
       <section className="page-hero">
         <div className="container">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'FAQ' }]} />
@@ -22,9 +23,8 @@ export default function FaqPage() {
       </section>
       <section className="section" style={{ paddingTop: 48 }}>
         <div className="container" style={{ maxWidth: 860 }}>
-          {loading && <CardSkeletons count={5} className="grid" height={64} />}
-          {error && <ErrorState message={error.message} onRetry={reload} />}
-          {data && (data.length ? <Accordion items={data} /> : <EmptyState title="No FAQs yet" />)}
+          {error && !data && <ErrorState message={error.message} onRetry={reload} />}
+          {faqs.length ? <Accordion items={faqs} /> : (!loading && <EmptyState title="No FAQs yet" />)}
           <div style={{ marginTop: 56 }}><CTABanner title="Still have a question?" /></div>
         </div>
       </section>

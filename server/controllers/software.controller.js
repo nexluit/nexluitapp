@@ -5,6 +5,19 @@ import ApiError from '../utils/ApiError.js';
 import asyncHandler from '../utils/asyncHandler.js';
 import slugify from '../utils/slugify.js';
 import { ok, created } from '../utils/respond.js';
+import seedProducts from '../seed/data/software.js';
+
+const seedBySlug = Object.fromEntries(seedProducts.map((p) => [p.slug, p]));
+const nonEmpty = (val) => (Array.isArray(val) ? val.length > 0 : Boolean(val));
+const withSeedDefaults = (doc) => {
+  const seed = seedBySlug[doc?.slug];
+  if (!seed) return doc;
+  const out = { ...doc };
+  for (const key of ['problemStatement', 'solutionSummary', 'userRoles', 'integrations', 'supportOptions']) {
+    if (!nonEmpty(out[key]) && nonEmpty(seed[key])) out[key] = seed[key];
+  }
+  return out;
+};
 
 const PLAN_ORDER = { basic: 0, advanced: 1, pro: 2 };
 const sortPlans = (doc) => {
@@ -29,7 +42,7 @@ export const listProducts = asyncHandler(async (req, res) => {
 export const getProduct = asyncHandler(async (req, res) => {
   const product = await SoftwareProduct.findOne({ slug: req.params.slug, status: 'published' }).select('-__v').lean();
   if (!product) throw ApiError.notFound('Software not found');
-  ok(res, sortPlans(product));
+  ok(res, sortPlans(withSeedDefaults(product)));
 });
 
 // ---------- Admin ----------

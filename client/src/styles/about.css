@@ -11,36 +11,36 @@
 }
 
 .ab-hero__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--sp-7); align-items: center; margin-top: var(--sp-6); }
+.ab-hero .hero__pill { color: var(--primary); }
 .ab-hero h1 { color: var(--primary); font-size: clamp(2.2rem, 1.4rem + 2.8vw, 3.5rem); margin-bottom: var(--sp-4); }
 .ab-hero__grad { background: linear-gradient(90deg, #0b57a4 0%, #4a9e3f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .ab-hero .lead { color: var(--text-secondary); font-size: 1.125rem; margin-bottom: var(--sp-6); }
 
-/* Hero board: the five pillars as a glowing roadmap card */
-.ab-board { position: relative; padding: 24px 12px; }
+/* Hero board: common client problems as a list card */
+.ab-board { position: relative; padding: 12px 0; }
 .ab-board__card {
-  position: relative; padding: var(--sp-5); border-radius: 24px; background: var(--surface); color: var(--text-primary);
-  box-shadow: var(--clay-out);
+  position: relative; padding: var(--sp-5); border-radius: var(--radius-lg); background: var(--surface); color: var(--text-primary);
+  border: 1px solid var(--border); box-shadow: var(--shadow-lg);
 }
-.ab-board__head { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); font-weight: 700; margin-bottom: var(--sp-4); }
-.ab-board__head svg { color: var(--t-violet); }
+.ab-board__head { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); font-weight: 700; margin-bottom: var(--sp-4); color: var(--navy); }
+.ab-board__head svg { color: var(--electric); }
 .ab-board__list { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-/* Gradient spine linking the five steps */
-.ab-board__list::before { content: ''; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; background: linear-gradient(180deg, var(--t-blue), var(--t-teal), var(--t-violet), var(--t-amber), var(--t-rose)); opacity: 0.35; }
+/* Gradient spine linking the rows */
+.ab-board__list::before { content: ''; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; background: linear-gradient(180deg, var(--t-blue), var(--t-teal), var(--t-violet), var(--t-amber), var(--t-rose)); opacity: 0.28; }
 .ab-board__list li {
-  position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 0;
-  border-radius: 14px; animation: fadeUp 0.5s var(--ease) both;
+  position: relative; display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 0;
+  border-radius: var(--radius);
 }
 .ab-board__icon {
-  position: relative; z-index: 1; width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; border-radius: 13px; color: var(--c);
-  background: color-mix(in srgb, var(--c) 13%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 22%, var(--surface)); box-shadow: 0 6px 14px -10px var(--c);
+  position: relative; z-index: 1; width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; border-radius: 10px; color: var(--c);
+  background: color-mix(in srgb, var(--c) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 22%, var(--surface));
 }
 .ab-board__text { display: flex; flex-direction: column; line-height: 1.3; }
-.ab-board__text strong { font-size: var(--fs-base); }
+.ab-board__text strong { font-size: var(--fs-base); color: var(--navy); }
 .ab-board__text small { font-size: var(--fs-xs); color: var(--text-muted); }
 .ab-chip {
   position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px;
-  background: var(--surface); color: var(--primary-dark); font-weight: 700; font-size: var(--fs-sm); box-shadow: var(--clay-out);
-  animation: float 6s ease-in-out infinite;
+  background: var(--surface); color: var(--primary-dark); font-weight: 700; font-size: var(--fs-sm); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
 }
 .ab-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--t-amber); }
 .ab-chip--2 i { background: var(--t-teal); }
@@ -54,25 +54,25 @@
 .ab-who h2 { font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.4rem); }
 .ab-who .prose { font-size: 1.0625rem; line-height: 1.75; }
 .ab-approach {
-  position: relative; overflow: hidden; padding: var(--sp-6); border-radius: 24px; border: 1px solid var(--border);
-  background: var(--surface); box-shadow: var(--clay-out);
+  position: relative; overflow: hidden; padding: var(--sp-6); border-radius: var(--radius-lg); border: 1px solid var(--border);
+  background: var(--surface); box-shadow: var(--shadow-sm);
 }
-.ab-approach::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--primary), var(--accent)); }
+.ab-approach::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--primary), var(--electric)); }
 .ab-approach h3 { font-size: var(--fs-xl); margin-bottom: var(--sp-5); }
 .ab-approach ol { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-4); }
-.ab-approach ol::before { content: ''; position: absolute; left: 19px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--primary), var(--accent)); opacity: 0.25; }
+.ab-approach ol::before { content: ''; position: absolute; left: 19px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
 .ab-approach li { position: relative; display: flex; gap: var(--sp-4); align-items: flex-start; }
 .ab-approach__num {
-  position: relative; z-index: 1; width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; border-radius: 12px;
-  font-size: var(--fs-sm); font-weight: 800; color: #fff; background: var(--primary); box-shadow: var(--clay-out);
+  position: relative; z-index: 1; width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; border-radius: var(--radius);
+  font-size: var(--fs-sm); font-weight: 800; color: #fff; background: var(--navy);
 }
-.ab-approach li:nth-child(even) .ab-approach__num { color: var(--primary); background: var(--accent-light); box-shadow: 0 8px 16px -8px rgba(124, 192, 75, 0.8); }
+.ab-approach li:nth-child(even) .ab-approach__num { color: var(--primary); background: var(--primary-light); border: 1px solid #bfdbfe; }
 .ab-approach strong { display: block; font-size: var(--fs-base); margin-top: 2px; }
 .ab-approach p { margin: 2px 0 0; font-size: var(--fs-sm); color: var(--text-secondary); }
 @media (max-width: 1023px) { .ab-who { grid-template-columns: 1fr; gap: var(--sp-6); } }
 @media (max-width: 479px) { .ab-approach { padding: var(--sp-5) var(--sp-4); } }
 
-/* What we do: five pillar cards */
+/* Where to start: five business-stage cards */
 .ab-pillars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-4); }
 .ab-pillar {
   position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: var(--sp-5);
@@ -98,20 +98,20 @@
 .ab-audience li {
   display: inline-flex; align-items: center; gap: 12px; padding: 10px 20px 10px 10px; border-radius: 99px;
   background: var(--surface); border: 1px solid var(--border); font-weight: 600; font-size: var(--fs-sm);
-  box-shadow: var(--clay-out); transition: transform 0.2s var(--ease), border-color 0.2s;
+  box-shadow: var(--shadow-xs); transition: transform 0.2s var(--ease), border-color 0.2s;
 }
 .ab-audience li .icon-tile { border-radius: 50%; }
-.ab-audience li:hover { transform: translateY(-3px); border-color: #bcd8ef; }
+.ab-audience li:hover { transform: translateY(-2px); border-color: var(--primary); }
 
 /* Closing CTA */
 .ab-cta {
   position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-6); flex-wrap: wrap;
-  padding: var(--sp-7); border-radius: 28px; color: var(--text-secondary);
-  background: var(--soft-blue);
-  border: 1px solid #d3e4f4; box-shadow: var(--clay-out);
+  padding: var(--sp-7); border-radius: var(--radius-lg); color: #cbd5e1;
+  background: var(--navy);
+  border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: var(--shadow-lg);
 }
 .ab-cta > div:first-child { max-width: 620px; }
-.ab-cta h2 { color: var(--primary); }
+.ab-cta h2 { color: #ffffff; }
 .ab-cta p { margin: 0; font-size: var(--fs-md); }
 .ab-cta__actions { display: flex; gap: var(--sp-3); flex-wrap: wrap; }
 @media (max-width: 767px) { .ab-cta { padding: var(--sp-5); border-radius: 20px; } .ab-cta__actions .btn { flex: 1; } }

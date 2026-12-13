@@ -51,8 +51,9 @@ export default function Service() {
   if (error) return <div className="container"><ErrorState message={error.message} onRetry={reload} /></div>;
 
   const cat = s.category;
+  const isTech = s.pillar === 'technology';
   const path = `/services/${cat?.slug || categorySlug}/${s.slug}`;
-  const crumbs = [{ label: 'Home', to: '/' }, { label: 'Services', to: '/services' }, { label: cat?.name, to: `/services/${cat?.slug}` }, { label: s.name, to: path }];
+  const crumbs = [{ label: 'Home', to: '/' }, { label: isTech ? 'Software Development' : 'Services', to: isTech ? '/software-development' : '/services' }, { label: cat?.name, to: `/services/${cat?.slug}` }, { label: s.name, to: path }];
   const serviceRef = { slug: s.slug, name: s.name };
   const talk = () => openConsultation(serviceRef);
 
@@ -76,8 +77,8 @@ export default function Service() {
                 </ul>
               )}
               <div className="svc-hero__ctas">
-                <a href="#get-started" className="btn btn--primary btn--lg">Get Started</a>
-                <button type="button" className="btn btn--secondary btn--lg" onClick={talk}>Talk to an Expert</button>
+                <a href="#get-started" className="btn btn--primary btn--lg">{isTech ? 'Request Project Quote' : 'Get Started'}</a>
+                <button type="button" className="btn btn--secondary btn--lg" onClick={talk}>{isTech ? 'Book Discovery Call' : 'Talk to an Expert'}</button>
               </div>
               {s.jurisdictions?.length > 0 && (
                 <div className="chip-row" style={{ marginTop: 20 }} aria-label="Locations covered">
@@ -86,12 +87,12 @@ export default function Service() {
               )}
             </div>
             <div className="lead-card" id="get-started" data-hide-sticky style={{ scrollMarginTop: 96 }}>
-              <h2>Get started with {s.name.length > 40 ? 'this service' : s.name}</h2>
-              <p>Share your details and an expert will call you.</p>
+              <h2>{isTech ? 'Request a scope & quote' : `Get started with ${s.name.length > 40 ? 'this service' : s.name}`}</h2>
+              <p>{isTech ? 'Share your requirements and our engineering team will follow up.' : 'Share your details and an expert will call you.'}</p>
               {s.pricing?.show && s.pricing?.startingFrom ? (
-                <div className="lead-card__price"><span className="small muted">From</span><strong>{formatINR(s.pricing.startingFrom)}</strong><span className="small muted">+ govt. fees, if any</span></div>
+                <div className="lead-card__price"><span className="small muted">From</span><strong>{formatINR(s.pricing.startingFrom)}</strong><span className="small muted">{isTech ? 'project estimate' : '+ govt. fees, if any'}</span></div>
               ) : null}
-              <LeadForm service={serviceRef} />
+              <LeadForm service={serviceRef} division={isTech ? 'technology' : 'compliance'} />
             </div>
           </div>
         </div>
@@ -125,16 +126,32 @@ export default function Service() {
 
           <section className="svc-section" aria-labelledby="why-h">
             <h2 id="why-h">Why choose Nexluit Services for {s.name}?</h2>
-            <CheckList two items={['Handled by professionals who do this work every day', 'Clear document checklist before you start', 'Updates at every stage of the process', 'Guidance on related registrations and compliance', 'Online process — share documents digitally', 'One partner for legal, tax, technology and global needs']} />
+            <CheckList two items={isTech ? [
+              'Discovery call, written scope and wireframes before development',
+              'Clean, responsive web and mobile engineering standards',
+              'Milestone staging demos throughout the project',
+              'Role-based access, validation and security best practices',
+              'API, payment gateway and WhatsApp integration support',
+              'Deployment, training and ongoing post-launch maintenance',
+            ] : [
+              'Handled by professionals who do this work every day',
+              'Clear document checklist before you start',
+              'Updates at every stage of the process',
+              'Guidance on related registrations and compliance',
+              'Online process — share documents digitally',
+              'One partner for legal, tax, technology and global needs',
+            ]} />
           </section>
 
           {nonEmpty(s.faqs) && <Section id="faqs" title={`${s.name} – FAQs`}><Accordion items={s.faqs} /></Section>}
 
-          <p className="reviewed">
-            <ShieldCheck size={14} aria-hidden="true" />
-            {s.contentReviewed && s.contentReviewedAt ? `Content reviewed on ${formatDate(s.contentReviewedAt)}` : `Last updated on ${formatDate(s.updatedAt)}`}
-            {' · '}Information is general guidance and not legal or tax advice.
-          </p>
+          {!isTech && (
+            <p className="reviewed">
+              <ShieldCheck size={14} aria-hidden="true" />
+              {s.contentReviewed && s.contentReviewedAt ? `Content reviewed on ${formatDate(s.contentReviewedAt)}` : `Last updated on ${formatDate(s.updatedAt)}`}
+              {' · '}Information is general guidance and not legal or tax advice.
+            </p>
+          )}
         </div>
       </div>
 

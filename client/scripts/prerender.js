@@ -22,7 +22,7 @@ const configured = /localhost|127\.0\.0\.1/.test(process.env.VITE_SITE_URL || ''
 const siteUrl = (configured || (vercelUrl ? `https://${vercelUrl}` : '')).replace(/\/$/, '');
 globalThis.__SITE_URL__ = siteUrl;
 
-const { PAGES, BRAND, softwareSolutions, softwareProcess, softwareFaqs, softwareValues, aiUses, values } = await import('../src/utils/siteContent.js');
+const { PAGES, BRAND, softwareSolutions, softwareProcess, softwareFaqs, softwareValues, aiUses, values, ENGINEERING_BLUEPRINTS } = await import('../src/utils/siteContent.js');
 const { organizationSchema, websiteSchema, breadcrumbSchema, serviceSchema, faqSchema } = await import('../src/utils/schema.js');
 const data = (name) => import(`../../server/seed/data/${name}.js`);
 const [{ default: categories }, { default: catalogue }, { buildContent }, { homeFaqs }, { default: products }, { default: blogs }, { serviceSeoTitle }] =
@@ -37,18 +37,18 @@ const faqHtml = (faqs = []) => faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${
 const toFaqs = (rows) => rows.map(([question, answer]) => ({ question, answer }));
 const crumbs = (...items) => [{ label: 'Home', to: '/' }, ...items];
 
-const nav = [['/', 'Home'], ['/software', 'Software'], ['/services', 'Services'], ['/compliance-calendar', 'Compliance Calendar'], ['/blog', 'Blog'], ['/about', 'About'], ['/contact', 'Contact']];
+const nav = [['/', 'Home'], ['/software-development', 'Software Development'], ['/software', 'Products'], ['/services', 'Business Services'], ['/portfolio', 'Portfolio'], ['/about', 'About'], ['/blog', 'Blog'], ['/contact', 'Contact']];
 const template = await readFile(path.join(dist, 'index.html'), 'utf8');
 
-const render = ({ path: route, title, description, h1, lead, body = '', schema = [], type = 'website' }) => {
+const render = ({ path: route, title, description, h1, lead, body = '', schema = [], type = 'website', noindex = false }) => {
   const url = siteUrl + (route === '/' ? '/' : route);
   const head = [
-    '<meta name="robots" content="index, follow, max-image-preview:large" />',
+    `<meta name="robots" content="${noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}" />`,
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
     `<meta name="twitter:title" content="${esc(title)}" />`,
     `<meta name="twitter:description" content="${esc(description)}" />`,
-    ...(siteUrl ? [`<link rel="canonical" href="${esc(url)}" />`, `<meta property="og:url" content="${esc(url)}" />`, `<meta name="twitter:image" content="${siteUrl}/og-image.png" />`] : []),
+    ...(!noindex && siteUrl ? [`<link rel="canonical" href="${esc(url)}" />`, `<meta property="og:url" content="${esc(url)}" />`, `<meta name="twitter:image" content="${siteUrl}/og-image.png" />`] : []),
     ...schema.filter(Boolean).map((s) => `<script type="application/ld+json" data-seo-jsonld="true">${JSON.stringify(s).replace(/</g, '\\u003c')}</script>`),
   ].join('\n    ');
   const snapshot = `<div class="snapshot"><nav aria-label="Main">${nav.map(([to, l]) => link(to, l)).join('')}</nav><main><h1>${esc(h1)}</h1><p class="lead">${esc(lead || description)}</p>${body}</main></div>`;
@@ -76,10 +76,20 @@ const { phone, email, addressIndia } = BRAND.contact;
 
 const pages = [
   {
-    ...PAGES.home, h1: 'AI-powered software that runs your business',
+    ...PAGES.home, h1: 'Software engineered to run your business',
     schema: [org, websiteSchema(), faqSchema(softwareFaqs.slice(0, 6))],
     body: section('AI that does real work in your software', aiLinks) + section('Ready-made software you can launch under your brand', productLinks) + section('Custom software, built around your workflow', solutionLinks) + section('How your software gets built', pairs(softwareProcess))
       + section('Why businesses choose us for software', pairs(softwareValues)) + section('Common questions', faqHtml(softwareFaqs.slice(0, 6))),
+  },
+  {
+    ...PAGES.softwareDevelopment, h1: 'Custom software engineered around your business workflow',
+    schema: [breadcrumbSchema(crumbs({ label: 'Software Development', to: PAGES.softwareDevelopment.path })), serviceSchema({ name: 'Custom software development', shortDescription: PAGES.softwareDevelopment.description, subcategory: 'Software engineering' }, PAGES.softwareDevelopment.path), faqSchema(softwareFaqs)],
+    body: section('What we design and engineer', solutionLinks) + section('AI automation solutions', aiLinks) + section('How a custom project runs', pairs(softwareProcess)) + section('Questions', faqHtml(softwareFaqs)),
+  },
+  {
+    ...PAGES.portfolio, h1: 'Engineering blueprints & platform systems',
+    schema: [breadcrumbSchema(crumbs({ label: 'Portfolio', to: PAGES.portfolio.path }))],
+    body: section('Core platform architectures', list(ENGINEERING_BLUEPRINTS.map((b) => `<strong>${esc(b.title)}</strong>: ${esc(b.solution)}`))),
   },
   {
     ...PAGES.software, h1: 'AI-powered software, ready-made or built for you',
@@ -120,6 +130,14 @@ const pages = [
 
 // ---------- Write ----------
 await writeFile(path.join(dist, 'app.html'), template);
+await writeFile(path.join(dist, '404.html'), render({
+  path: '/404',
+  title: 'Page not found | Nexluit Services',
+  description: 'The requested page could not be found.',
+  h1: 'We couldn’t find that page',
+  lead: 'The page may have moved or does not exist.',
+  noindex: true,
+}));
 for (const page of pages) {
   const file = path.join(dist, page.path, 'index.html');
   await mkdir(path.dirname(file), { recursive: true });

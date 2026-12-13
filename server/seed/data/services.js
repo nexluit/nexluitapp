@@ -136,14 +136,14 @@ const catalogue = [
   {
     category: 'startup-msme-iso', subcategory: 'ISO Certification', pillar: 'licences-iso', group: 'iso', lifecycle: 'grow', icon: 'BadgeCheck',
     services: [
-      ['ISO 9001 – Quality Management', 'iso-9001-quality-management', 'Certify your quality management system to ISO 9001.', { popular: true, kw: ['iso', 'iso 9001', 'qms', 'quality'] }],
-      ['ISO 14001 – Environmental Management', 'iso-14001-environmental-management', 'Certify your environmental management system to ISO 14001.', { kw: ['iso 14001', 'ems', 'environment'] }],
-      ['ISO 45001 – Occupational Health & Safety', 'iso-45001-occupational-health-safety', 'Certify your occupational health and safety system to ISO 45001.', { kw: ['iso 45001', 'ohs', 'safety'] }],
-      ['ISO/IEC 27001 – Information Security', 'iso-iec-27001-information-security', 'Certify your information security management system to ISO/IEC 27001.', { kw: ['iso 27001', 'isms', 'information security'] }],
-      ['ISO 22000 – Food Safety Management', 'iso-22000-food-safety-management', 'Certify your food safety management system to ISO 22000.', { kw: ['iso 22000', 'food safety'] }],
-      ['ISO 13485 – Medical Devices Quality Management', 'iso-13485-medical-devices-quality-management', 'Certify your medical device quality management system to ISO 13485.', { kw: ['iso 13485', 'medical devices'] }],
-      ['ISO/IEC 20000 – IT Service Management', 'iso-iec-20000-it-service-management', 'Certify your IT service management system to ISO/IEC 20000.', { kw: ['iso 20000', 'itsm'] }],
-      ['ISO 50001 – Energy Management', 'iso-50001-energy-management', 'Certify your energy management system to ISO 50001.', { kw: ['iso 50001', 'energy'] }],
+      ['ISO 9001 – Quality Management', 'iso-9001-quality-management', 'Get your quality management system certified to ISO 9001.', { popular: true, kw: ['iso', 'iso 9001', 'qms', 'quality'] }],
+      ['ISO 14001 – Environmental Management', 'iso-14001-environmental-management', 'Get your environmental management system certified to ISO 14001.', { kw: ['iso 14001', 'ems', 'environment'] }],
+      ['ISO 45001 – Occupational Health & Safety', 'iso-45001-occupational-health-safety', 'Get your occupational health and safety system certified to ISO 45001.', { kw: ['iso 45001', 'ohs', 'safety'] }],
+      ['ISO/IEC 27001 – Information Security', 'iso-iec-27001-information-security', 'Get your information security management system certified to ISO/IEC 27001.', { kw: ['iso 27001', 'isms', 'information security'] }],
+      ['ISO 22000 – Food Safety Management', 'iso-22000-food-safety-management', 'Get your food safety management system certified to ISO 22000.', { kw: ['iso 22000', 'food safety'] }],
+      ['ISO 13485 – Medical Devices Quality Management', 'iso-13485-medical-devices-quality-management', 'Get your medical device quality management system certified to ISO 13485.', { kw: ['iso 13485', 'medical devices'] }],
+      ['ISO/IEC 20000 – IT Service Management', 'iso-iec-20000-it-service-management', 'Get your IT service management system certified to ISO/IEC 20000.', { kw: ['iso 20000', 'itsm'] }],
+      ['ISO 50001 – Energy Management', 'iso-50001-energy-management', 'Get your energy management system certified to ISO 50001.', { kw: ['iso 50001', 'energy'] }],
     ],
   },
 

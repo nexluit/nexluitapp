@@ -1,16 +1,17 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Preloads the self-hosted Latin font so text renders in the brand font without waiting for the CSS.
+// Preloads the self-hosted Latin fonts so text renders immediately without waiting for the CSS.
 const preloadFont = () => ({
   name: 'preload-latin-font',
   apply: 'build',
   transformIndexHtml: {
     order: 'post',
     handler(html, ctx) {
-      const font = Object.keys(ctx.bundle || {}).find((f) => /plus-jakarta-sans-latin-wght-normal-.*\.woff2$/.test(f));
-      if (!font) return html;
-      return html.replace('</head>', `    <link rel="preload" href="/${font}" as="font" type="font/woff2" crossorigin />\n  </head>`);
+      const fonts = Object.keys(ctx.bundle || {}).filter((f) => /(inter|manrope)-latin-wght-normal-.*\.woff2$/.test(f));
+      if (!fonts.length) return html;
+      const links = fonts.map((f) => `    <link rel="preload" href="/${f}" as="font" type="font/woff2" crossorigin />`).join('\n');
+      return html.replace('</head>', `${links}\n  </head>`);
     },
   },
 });

@@ -5,7 +5,8 @@ import App from './App.jsx';
 import ErrorBoundary from './components/shared/ErrorBoundary.jsx';
 import { SiteProvider } from './context/SiteContext.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
-import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/manrope';
 import './styles/index.css';
 import { registerServiceWorker } from './utils/installApp.js';
 

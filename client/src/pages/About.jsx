@@ -22,9 +22,9 @@ const PROBLEMS = [
 
 // Business stages: each card links to the page that fits that stage.
 const STAGES = [
-  { title: 'Starting out', text: 'Choose the right structure and register your company, LLP or firm.', cta: 'Register a business', icon: 'Lightbulb', to: '/services/business-registration', tone: 'blue' },
+  { title: 'Starting out', text: 'Choose the right structure and register your company, LLP or firm.', cta: 'Set up a business', icon: 'Lightbulb', to: '/services/business-registration', tone: 'blue' },
   { title: 'Going online', text: 'Open a store, marketplace or learning portal on a ready-made platform.', cta: 'See platforms', icon: 'Store', to: '/software#ready-made', tone: 'teal' },
-  { title: 'Getting organised', text: 'Replace manual work with a CRM, ERP or app shaped to your process.', cta: 'Plan your software', icon: 'Workflow', to: '/software#custom', tone: 'violet' },
+  { title: 'Getting organised', text: 'Replace manual work with a CRM, ERP or app shaped to your process.', cta: 'Plan your software', icon: 'Workflow', to: '/software-development', tone: 'violet' },
   { title: 'Staying on track', text: 'Keep returns, annual filings and payroll moving through the year.', cta: 'View compliance', icon: 'CalendarCheck', to: '/services?pillar=tax-compliance', tone: 'amber' },
   { title: 'Branching out', text: 'Get the food licence, export code or ISO certificate buyers ask for.', cta: 'Check licences', icon: 'Globe', to: '/services?pillar=licences-iso', tone: 'rose' },
 ];
@@ -32,7 +32,7 @@ const STAGES = [
 const APPROACH = [
   { title: 'Understand your goal', text: 'We listen first, then recommend the software or service that fits.' },
   { title: 'Agree the scope and quote', text: 'You see the features or document checklist, and the fee, before work starts.' },
-  { title: 'Build or prepare', text: 'Software is built in milestones. Filings are prepared and reviewed.' },
+  { title: 'Develop or prepare', text: 'Software is built in milestones. Filings are prepared and reviewed.' },
   { title: 'Keep you informed', text: 'You get demos and updates at every stage.' },
   { title: 'Support what comes next', text: 'Maintenance, upgrades, renewals and returns continue after delivery.' },
 ];
@@ -51,8 +51,8 @@ function HeroBoard() {
       <div className="ab-board__card">
         <div className="ab-board__head">Problems we take off your desk</div>
         <ul className="ab-board__list">
-          {PROBLEMS.map((p, i) => (
-            <li key={p.title} className={`ab-tone--${p.tone}`} style={{ animationDelay: `${0.15 + i * 0.1}s` }}>
+          {PROBLEMS.map((p) => (
+            <li key={p.title} className={`ab-tone--${p.tone}`}>
               <span className="ab-board__icon"><Icon name={p.icon} size={18} /></span>
               <span className="ab-board__text"><strong>{p.title}</strong><small>{p.text}</small></span>
             </li>
@@ -100,9 +100,9 @@ export default function About() {
           <div>
             <h2 id="who-title">Software first, with the business side covered</h2>
             <div className="prose">
-              <p>Growing businesses run on two things: systems that work and paperwork that is in order. Usually that means one vendor for software, another for registration and a third for filings. Nexluit Services brings them together.</p>
-              <p>Our main work is software: CRM, ERP, billing, inventory and e-commerce systems, websites, and Android and iOS apps, plus ready-made platforms you can launch under your own brand. Where it saves your team real work, we build AI in: assistants that answer customers, tools that read documents, and forecasts from your own data.</p>
-              <p>Alongside it, we support founders, small businesses and NGOs with company registration, GST and income tax, MCA/ROC compliance, licences and ISO certification.</p>
+              <p>Growing businesses depend on two distinct pillars: reliable software systems and compliant statutory records. Nexluit Services operates two clearly structured divisions — Technology &amp; Software Solutions and Business Registration &amp; Compliance — so engineering work and regulatory filings are handled by specialized teams.</p>
+              <p>Our Technology division engineers custom CRM, ERP, billing, inventory, HRMS, e-commerce, web and mobile applications, practical AI automation, and white-label B2B platforms.</p>
+              <p>Our Compliance division supports founders, SMEs and NGOs with entity registration, GST and income tax, MCA/ROC compliance, FSSAI, IEC and ISO certification coordination.</p>
             </div>
             {/* [ADD VERIFIED COMPANY STORY: founding year, founders, office locations — only verified facts] */}
           </div>

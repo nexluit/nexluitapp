@@ -128,8 +128,8 @@ const categories = [
     process: [
       { title: 'Discovery', description: 'We understand your goals, users, features and budget.' },
       { title: 'Design', description: 'Wireframes and UI designs for your approval.' },
-      { title: 'Development', description: 'Build, integrate and test across devices.' },
-      { title: 'Launch and support', description: 'Deployment, handover, training and ongoing maintenance.' },
+      { title: 'Development', description: 'Develop, integrate and test across devices.' },
+      { title: 'Go live and support', description: 'Deployment, handover, training and ongoing maintenance.' },
     ],
   },
 ];

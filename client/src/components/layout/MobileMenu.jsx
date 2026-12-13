@@ -48,7 +48,8 @@ export default function MobileMenu({ open, onClose, navigation, settings, onSear
               )}
             </div>
           )))}
-          <Link className="m-link" to="/services" onClick={onClose}>All Services</Link>
+          <Link className="m-link" to="/portfolio" onClick={onClose}>Portfolio</Link>
+          <Link className="m-link" to="/services" onClick={onClose}>All Business Services</Link>
           <Link className="m-link" to="/compliance-calendar" onClick={onClose}>Compliance Calendar</Link>
           <Link className="m-link" to="/blog" onClick={onClose}>Blog</Link>
           <Link className="m-link" to="/faq" onClick={onClose}>FAQ</Link>

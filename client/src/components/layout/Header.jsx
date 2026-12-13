@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, Search, Phone, Mail } from 'lucide-react';
 import Logo from './Logo.jsx';
 import MegaMenu from './MegaMenu.jsx';
@@ -16,7 +16,6 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const hoverTimer = useRef(null);
   const headerRef = useRef(null);
   const location = useLocation();
 
@@ -30,7 +29,7 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Ctrl/Cmd + K opens search
+  // Ctrl/Cmd + K opens search; Escape closes open dropdowns
   useEffect(() => {
     const onKey = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setSearchOpen(true); }
@@ -48,48 +47,53 @@ export default function Header() {
     return () => document.removeEventListener('mousedown', onDown);
   }, [openKey]);
 
-  const hoverOpen = (key) => { clearTimeout(hoverTimer.current); hoverTimer.current = setTimeout(() => setOpenKey(key), 150); };
-  const hoverClose = () => { clearTimeout(hoverTimer.current); hoverTimer.current = setTimeout(() => setOpenKey(null), 200); };
   const menus = headerMenus(navigation);
   const openPillar = menus.find((p) => p.key === openKey);
   const talk = () => { setOpenKey(null); openConsultation(); };
+  const toggleMenu = (key) => setOpenKey((prev) => (prev === key ? null : key));
 
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>
       <div className="utility-bar">
         <div className="container">
-          <span>AI-powered software, business registration and compliance</span>
+          <span>Technology &amp; Software Solutions · Business Registration &amp; Compliance</span>
           <div className="utility-bar__group">
             {settings.contact.phone && <a className="utility-bar__item" href={telHref(settings.contact.phone)}><Phone size={13} aria-hidden="true" /> {settings.contact.phone}</a>}
             {settings.contact.email && <a className="utility-bar__item" href={`mailto:${settings.contact.email}`}><Mail size={13} aria-hidden="true" /> {settings.contact.email}</a>}
             <Link to="/compliance-calendar">Compliance Calendar</Link>
-            <Link to="/blog">Blog</Link>
             <Link to="/faq">FAQ</Link>
-            <Link to="/contact">Contact</Link>
           </div>
         </div>
       </div>
 
-      <header ref={headerRef} className={`header ${scrolled ? 'header--scrolled' : ''} ${openPillar ? 'header--mega' : ''}`} onMouseLeave={hoverClose}>
+      <header ref={headerRef} className={`header ${scrolled ? 'header--scrolled' : ''} ${openPillar ? 'header--mega' : ''}`}>
         <div className="container header__inner">
           <Logo />
           <nav className="nav" aria-label="Main">
             <ul className="nav__list">
-              <li onMouseEnter={() => hoverOpen(null)}><Link className="nav__link" to="/" onClick={() => window.scrollTo({ top: 0 })}>Home</Link></li>
+              <li>
+                <NavLink className={({ isActive }) => `nav__link ${isActive ? 'nav__link--active' : ''}`} to="/" end onClick={() => window.scrollTo({ top: 0 })}>Home</NavLink>
+              </li>
               {menus.map((p) => (p.columns?.length ? (
-                <li key={p.key} onMouseEnter={() => hoverOpen(p.key)}>
+                <li key={p.key}>
                   <button
-                    type="button" className="nav__trigger" aria-expanded={openKey === p.key} aria-controls={`mega-${p.key}`}
-                    onClick={() => setOpenKey(openKey === p.key ? null : p.key)}
+                    type="button"
+                    className="nav__trigger"
+                    aria-expanded={openKey === p.key}
+                    aria-controls={`mega-${p.key}`}
+                    onClick={() => toggleMenu(p.key)}
                   >
-                    <span>{p.name}</span> <ChevronDown size={16} className="nav__chev" aria-hidden="true" />
+                    <span>{p.name}</span> <ChevronDown size={15} className="nav__chev" aria-hidden="true" />
                   </button>
                 </li>
               ) : (
-                <li key={p.key} onMouseEnter={() => hoverOpen(null)}><Link className="nav__link" to={pillarUrl(p.key)}>{p.name}</Link></li>
+                <li key={p.key}><Link className="nav__link" to={pillarUrl(p.key)}>{p.name}</Link></li>
               )))}
-              <li className="nav__item--tertiary" onMouseEnter={() => hoverOpen(null)}><Link className="nav__link" to="/about">About</Link></li>
+              <li><NavLink className={({ isActive }) => `nav__link ${isActive ? 'nav__link--active' : ''}`} to="/portfolio">Portfolio</NavLink></li>
+              <li><NavLink className={({ isActive }) => `nav__link ${isActive ? 'nav__link--active' : ''}`} to="/about">About</NavLink></li>
+              <li><NavLink className={({ isActive }) => `nav__link ${isActive ? 'nav__link--active' : ''}`} to="/blog">Blog</NavLink></li>
+              <li><NavLink className={({ isActive }) => `nav__link ${isActive ? 'nav__link--active' : ''}`} to="/contact">Contact</NavLink></li>
             </ul>
           </nav>
           <div className="header__actions">
@@ -103,12 +107,10 @@ export default function Header() {
           </div>
         </div>
         {openPillar && (
-          <div onMouseEnter={() => clearTimeout(hoverTimer.current)}>
-            <MegaMenu pillar={openPillar} id={`mega-${openPillar.key}`} phone={settings?.contact?.phone} onNavigate={() => setOpenKey(null)} onTalk={talk} />
-          </div>
+          <MegaMenu pillar={openPillar} id={`mega-${openPillar.key}`} phone={settings?.contact?.phone} onNavigate={() => setOpenKey(null)} onTalk={talk} />
         )}
       </header>
-      {openPillar && <div className="mega-backdrop" aria-hidden="true" />}
+      {openPillar && <div className="mega-backdrop" aria-hidden="true" onClick={() => setOpenKey(null)} />}
 
       <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} navigation={navigation} settings={settings} onSearch={() => setSearchOpen(true)} onTalk={talk} />
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} onTalk={talk} />

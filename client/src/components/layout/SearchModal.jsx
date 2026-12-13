@@ -28,15 +28,19 @@ export default function SearchModal({ open, onClose, onTalk }) {
   useEffect(() => { if (!open) { setQ(''); setResults([]); } }, [open]);
 
   useEffect(() => {
-    if (debounced.trim().length < 2) { setResults([]); setLoading(false); return undefined; }
+    if (q.trim().length < 2) { setResults([]); setLoading(false); return undefined; }
+    if (q !== debounced) { setLoading(true); return undefined; }
     const controller = new AbortController();
     setLoading(true);
     searchServices(debounced, controller.signal)
-      .then((r) => { setResults(r); setActive(0); })
-      .catch(() => {})
-      .finally(() => setLoading(false));
+      .then((r) => { setResults(r); setActive(0); setLoading(false); })
+      .catch((err) => {
+        if (err?.code !== 'ERR_CANCELED' && err?.name !== 'AbortError' && err?.name !== 'CanceledError') {
+          setLoading(false);
+        }
+      });
     return () => controller.abort();
-  }, [debounced]);
+  }, [q, debounced]);
 
   useEffect(() => {
     if (!open) return undefined;

@@ -30,6 +30,15 @@ export const changePasswordSchema = z.object({
 });
 
 // ---------- Public forms ----------
+const enquiryQualification = {
+  division: z.enum(['technology', 'compliance', 'general', '']).optional(),
+  company: z.string().trim().max(120).optional(),
+  projectType: z.string().trim().max(120).optional(),
+  platformTarget: z.string().trim().max(80).optional(),
+  timeline: z.string().trim().max(80).optional(),
+  budgetRange: z.string().trim().max(80).optional(),
+};
+
 export const leadSchema = z.object({
   name,
   email: optionalEmail,
@@ -39,6 +48,7 @@ export const leadSchema = z.object({
   serviceName: z.string().trim().max(160).optional(),
   message: z.string().trim().max(2000).optional(),
   sourcePage: z.string().trim().max(300).optional(),
+  ...enquiryQualification,
   website: honeypot,
 });
 export const contactSchema = z.object({
@@ -58,6 +68,7 @@ export const consultationSchema = z.object({
   preferredContact: z.enum(['phone', 'whatsapp', 'email', '']).optional(),
   message: z.string().trim().max(2000).optional(),
   sourcePage: z.string().trim().max(300).optional(),
+  ...enquiryQualification,
   website: honeypot,
 });
 export const newsletterSchema = z.object({ email, website: honeypot });
@@ -189,11 +200,17 @@ export const softwareProductSchema = z.object({
   tagline: str.max(200).optional(),
   shortDescription: str.max(300).optional(),
   overview: str.max(5000).optional(),
+  problemStatement: str.max(2000).optional(),
+  solutionSummary: str.max(2000).optional(),
   icon: str.max(40).optional(),
   demoUrl: z.union([str.url('Enter a full URL starting with https://'), z.literal('')]).optional(),
   idealFor: z.array(str.max(120)).max(20).optional(),
   highlights: z.array(str.max(200)).max(20).optional(),
   modules: z.array(titled).max(40).optional(),
+  userRoles: z.array(z.object({ role: str.min(1).max(80), summary: str.max(300).optional(), permissions: z.array(str.max(160)).max(15).optional() })).max(10).optional(),
+  integrations: z.array(str.max(120)).max(25).optional(),
+  screenshots: z.array(z.object({ url: str.min(1), title: str.max(120).optional(), caption: str.max(250).optional() })).max(12).optional(),
+  supportOptions: z.array(titled).max(10).optional(),
   techStack: z.array(str.max(60)).max(20).optional(),
   plans: z.array(z.object({
     key: z.enum(PLAN_KEYS),

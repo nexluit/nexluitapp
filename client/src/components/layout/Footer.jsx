@@ -37,25 +37,26 @@ export default function Footer() {
             <SocialLinks className="footer__social" />
           </div>
           <div className="footer__products">
-            <h3>Our software</h3>
+            <h3>Software &amp; AI</h3>
             <ul>
+              <li><Link to="/software-development"><Icon name="Code2" size={16} />Custom Software &amp; ERP</Link></li>
               {softwareProducts.map((p) => <li key={p.slug}><Link to={`/software/${p.slug}`}><Icon name={p.icon} size={16} />{p.name}</Link></li>)}
-              <li><Link to="/software#ai"><Icon name="Bot" size={16} />AI Solutions</Link></li>
-              <li><Link to="/software#custom"><Icon name="MonitorSmartphone" size={16} />Custom Software Development</Link></li>
+              <li><Link to="/software-development#ai"><Icon name="Bot" size={16} />AI Automation Solutions</Link></li>
             </ul>
           </div>
           <div>
-            <h3>Other services</h3>
+            <h3>Business Services</h3>
             <ul>
               {navigation.filter((p) => p.key !== 'technology').map((p) => <li key={p.key}><Link to={pillarUrl(p.key)}>{p.name}</Link></li>)}
               <li><Link to="/compliance-calendar">Compliance Calendar</Link></li>
-              <li><Link to="/services">All Services</Link></li>
+              <li><Link to="/services">All Business Services</Link></li>
             </ul>
           </div>
           <div>
             <h3>Company</h3>
             <ul>
               <li><Link to="/" onClick={() => window.scrollTo({ top: 0 })}>Home</Link></li>
+              <li><Link to="/portfolio">Portfolio &amp; Architecture</Link></li>
               <li><Link to="/about">About us</Link></li>
               <li><Link to="/blog">Blog</Link></li>
               <li><Link to="/faq">FAQ</Link></li>

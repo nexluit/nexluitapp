@@ -4,33 +4,33 @@ import { ArrowRight, Bot, Check, FileText, LayoutDashboard, Package, Receipt, Se
 import { useConsultation } from '../forms/ConsultationProvider.jsx';
 import useOffscreenPause from '../../hooks/useOffscreenPause.js';
 
-const POINTS = ['Web, mobile and cloud', 'Clear scope and quote first', 'Support after launch'];
+const POINTS = ['Written scope & quote first', 'Web, mobile & cloud engineering', 'Dedicated support after launch'];
 
-// Coded illustration (no stock photos): business software with an AI assistant answering a question. Sample data.
+// Coded illustration (sample operational view, not live client data).
 function HeroVisual() {
   return (
     <div className="hero__visual" aria-hidden="true">
       <div className="hw">
-        <div className="hw__bar"><i /><i /><i /><span>your-business.app</span></div>
+        <div className="hw__bar"><i /><i /><i /><span>nexluit-workspace.app</span></div>
         <div className="hw__body">
           <div className="hw__side">
             {[Sparkles, LayoutDashboard, Users, Receipt, Package].map((I, i) => <span key={i} className={i ? '' : 'is-on'}><I size={16} /></span>)}
           </div>
           <div className="hw__main hw-chat">
-            <p className="hw-chat__ask">How are sales this week, and who has not paid?</p>
+            <p className="hw-chat__ask">How are sales this week, and which invoices need follow-up?</p>
             <div className="hw-chat__reply">
               <span className="hw-chat__bot"><Bot size={17} /></span>
               <div>
-                <p>Sales are up on last week. Three customers have overdue invoices.</p>
-                <div className="hw__chart">{[38, 54, 46, 68, 60, 82, 96].map((h, i) => <i key={h} style={{ '--h': `${h}%`, animationDelay: `${i * 70}ms` }} />)}</div>
+                <p>Weekly order summary ready. Three B2B accounts have pending GST invoices.</p>
+                <div className="hw__chart">{[38, 54, 46, 68, 60, 82, 96].map((h, i) => <i key={h} style={{ '--h': `${h}%` }} />)}</div>
                 <div className="hw-chat__task"><FileText size={15} /><span>3 payment reminders drafted</span><b>Review</b></div>
               </div>
             </div>
-            <div className="hw-chat__field"><span>Ask about your business</span><SendHorizontal size={16} /></div>
+            <div className="hw-chat__field"><span>Ask about orders, stock or filings…</span><SendHorizontal size={16} /></div>
           </div>
         </div>
       </div>
-      <div className="hw-chip hw-chip--2"><span><UserCheck size={17} /></span> You approve before it sends</div>
+      <div className="hw-chip hw-chip--2"><span><UserCheck size={17} /></span> Human approval on every action</div>
     </div>
   );
 }
@@ -43,12 +43,16 @@ export default function Hero() {
     <section ref={ref} className="hero" aria-labelledby="hero-title">
       <div className="container hero__grid">
         <div className="hero__copy">
-          <p className="hero__kicker">Custom software and AI development</p>
-          <h1 id="hero-title">AI-powered software that <span className="text-gradient">runs your business</span></h1>
-          <p className="lead">We build custom software around the way you work, with AI that answers customers, reads documents and spots what needs attention. Or launch one of our ready-made platforms.</p>
+          <p className="hero__kicker">B2B Software Engineering &amp; Business Services</p>
+          <h1 id="hero-title">Software engineered to <span className="text-gradient">run your business</span></h1>
+          <p className="lead">
+            Nexluit Services builds custom ERP, CRM, web and mobile applications with practical AI automation, offers ready-made platforms you can launch under your brand, and handles company registration and statutory compliance.
+          </p>
           <div className="hero__ctas">
-            <button type="button" className="btn btn--primary btn--lg" onClick={() => openConsultation({ name: 'Custom software development' })}>Get a free quote <ArrowRight size={18} aria-hidden="true" /></button>
-            <Link to="/software" className="btn btn--secondary btn--lg">See our software</Link>
+            <button type="button" className="btn btn--primary btn--lg" onClick={() => openConsultation({ name: 'Custom software development' })}>
+              Request a Software Quote <ArrowRight size={18} aria-hidden="true" />
+            </button>
+            <Link to="/software" className="btn btn--secondary btn--lg">Explore Software Products</Link>
           </div>
           <ul className="hero__points">
             {POINTS.map((p) => <li key={p}><Check size={16} aria-hidden="true" />{p}</li>)}

@@ -29,6 +29,7 @@ export const createConsultation = createFor('consultation', 'Your consultation r
 const buildFilter = (q) => {
   const filter = { isArchived: q.archived === 'true' };
   if (q.type) filter.type = String(q.type);
+  if (q.division) filter.division = String(q.division);
   if (q.status) filter.status = String(q.status);
   if (q.from || q.to) {
     filter.createdAt = {};
@@ -37,7 +38,7 @@ const buildFilter = (q) => {
   }
   if (q.q) {
     const rx = new RegExp(escapeRegex(String(q.q)), 'i');
-    filter.$or = [{ name: rx }, { email: rx }, { phone: rx }, { serviceName: rx }, { subject: rx }];
+    filter.$or = [{ name: rx }, { email: rx }, { phone: rx }, { company: rx }, { serviceName: rx }, { projectType: rx }, { subject: rx }];
   }
   return filter;
 };
@@ -57,7 +58,7 @@ export const listEnquiries = asyncHandler(async (req, res) => {
 // GET /api/enquiries/export?type=... -> CSV download
 export const exportEnquiries = asyncHandler(async (req, res) => {
   const items = await Enquiry.find(buildFilter(req.query)).sort('-createdAt').limit(5000).lean();
-  const cols = ['createdAt', 'type', 'status', 'name', 'phone', 'email', 'city', 'serviceName', 'subject', 'preferredContact', 'message', 'sourcePage'];
+  const cols = ['createdAt', 'type', 'division', 'status', 'name', 'company', 'phone', 'email', 'city', 'serviceName', 'projectType', 'platformTarget', 'timeline', 'budgetRange', 'subject', 'preferredContact', 'message', 'sourcePage'];
   const csv = [cols.join(','), ...items.map((i) => cols.map((c) => csvCell(c === 'createdAt' ? new Date(i[c]).toISOString() : i[c])).join(','))].join('\n');
   res.setHeader('Content-Type', 'text/csv; charset=utf-8');
   res.setHeader('Content-Disposition', `attachment; filename="nexluit-${req.query.type || 'enquiries'}.csv"`);

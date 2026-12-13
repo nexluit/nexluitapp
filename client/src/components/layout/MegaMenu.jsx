@@ -14,7 +14,7 @@ export default function MegaMenu({ pillar, id, phone, onNavigate, onTalk }) {
           <span className="mega__intro-icon"><Icon name={pillar.icon} size={24} /></span>
           <h2>{pillar.name}</h2>
           <p>{pillar.description}</p>
-          <Link to={pillarUrl(pillar.key)} className="mega__intro-link" onClick={onNavigate}>
+          <Link to={pillar.exploreUrl || pillarUrl(pillar.key)} className="mega__intro-link" onClick={onNavigate}>
             {pillar.exploreLabel || `Explore ${pillar.name}`} <ArrowRight size={16} aria-hidden="true" />
           </Link>
           <div className="mega__help">
@@ -31,7 +31,7 @@ export default function MegaMenu({ pillar, id, phone, onNavigate, onTalk }) {
             {pillar.columns.map((col) => (
               <div className="mega__col" key={col.key || col.title}>
                 <h3>
-                  <span className="mega__col-icon"><Icon name={col.icon || col.category.icon} size={16} /></span>
+                  <span className="mega__col-icon"><Icon name={col.icon || col.category?.icon} size={16} /></span>
                   {col.title}
                 </h3>
                 <ul>

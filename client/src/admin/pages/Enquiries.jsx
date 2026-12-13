@@ -78,9 +78,17 @@ export default function Enquiries({ type }) {
 function EnquiryDrawer({ enquiry: e, onClose, onUpdate, canDelete, onDelete }) {
   const [note, setNote] = useState('');
   const rows = [
-    ['Type', <StatusBadge value={e.type} key="t" />], ['Status', <StatusBadge value={e.status} key="s" />], ['Name', e.name],
+    ['Type', <StatusBadge value={e.type} key="t" />], ['Status', <StatusBadge value={e.status} key="s" />],
+    ...(e.division ? [['Division', e.division]] : []),
+    ['Name', e.name],
+    ...(e.company ? [['Company', e.company]] : []),
     ['Phone', <a href={`tel:${e.phone}`} key="p">{e.phone}</a>], ['Email', e.email ? <a href={`mailto:${e.email}`} key="m">{e.email}</a> : '—'],
-    ['City', e.city || '—'], ['Service', e.serviceName || '—'], ['Subject', e.subject || '—'], ['Preferred contact', e.preferredContact || '—'],
+    ['City', e.city || '—'], ['Service', e.serviceName || '—'],
+    ...(e.projectType ? [['Project type', e.projectType]] : []),
+    ...(e.platformTarget ? [['Platform', e.platformTarget]] : []),
+    ...(e.timeline ? [['Timeline', e.timeline]] : []),
+    ...(e.budgetRange ? [['Budget', e.budgetRange]] : []),
+    ['Subject', e.subject || '—'], ['Preferred contact', e.preferredContact || '—'],
     ['Message', e.message || '—'], ['Submitted from', e.sourcePage || '—'], ['Received', formatDateTime(e.createdAt)],
   ];
   return createPortal(

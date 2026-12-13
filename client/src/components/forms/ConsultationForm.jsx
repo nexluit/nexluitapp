@@ -1,4 +1,5 @@
-import { useLocation } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import useForm, { isEmail, isPhone } from '../../hooks/useForm.js';
 import { submitConsultation } from '../../api/index.js';
 import { Input, Textarea, Select, Honeypot } from '../ui/Field.jsx';
@@ -11,35 +12,139 @@ const validate = (v) => ({
   email: v.email && !isEmail(v.email) ? 'Please enter a valid email address' : '',
 });
 
-// service: optional { slug, name } to pre-fill
-export default function ConsultationForm({ service, onDone, compact = false }) {
+const SOFTWARE_TYPES = [
+  { value: 'Custom ERP / CRM / Billing', label: 'Custom ERP, CRM or Billing' },
+  { value: 'Ready-Made Platform Demo / Quote', label: 'Ready-Made Platform (MLM / Solar / E-com / LMS)' },
+  { value: 'Web Application or Portal', label: 'Web Application or Portal' },
+  { value: 'Android / iOS Mobile App', label: 'Android / iOS Mobile App' },
+  { value: 'AI Automation / Chatbot', label: 'AI Automation / Chatbot' },
+  { value: 'API Integration / Redesign / AMC', label: 'API Integration, UI/UX or Maintenance' },
+];
+
+const COMPLIANCE_TYPES = [
+  { value: 'Company / LLP / OPC / NGO Registration', label: 'Company, LLP, OPC or NGO Registration' },
+  { value: 'GST Registration & Return Filing', label: 'GST Registration & Returns' },
+  { value: 'Income Tax & TDS Filing', label: 'Income Tax & TDS Filing' },
+  { value: 'MCA / ROC Annual Compliance', label: 'MCA / ROC Annual Compliance' },
+  { value: 'MSME / Startup India / FSSAI / ISO', label: 'MSME, Startup India, FSSAI or ISO' },
+];
+
+const TIMELINES = [
+  { value: 'Immediate (this month)', label: 'Immediate (this month)' },
+  { value: 'Within 1-3 months', label: 'Within 1–3 months' },
+  { value: 'Planning / Exploring scope', label: 'Planning / Exploring scope' },
+];
+
+// service: optional { slug, name }, initialDivision: 'technology' | 'compliance'
+export default function ConsultationForm({ service, onDone, compact = false, initialDivision = 'technology', showDivisionTabs = false }) {
   const location = useLocation();
+  const [division, setDivision] = useState(initialDivision);
+  const [showMore, setShowMore] = useState(false);
+
   const form = useForm(
-    { name: '', phone: '', email: '', preferredContact: 'phone', message: '', website: '' },
+    {
+      name: '', phone: '', email: '', company: '', projectType: '', platformTarget: '', timeline: '',
+      preferredContact: 'phone', message: '', website: '',
+    },
     validate
   );
-  const { bind, errors, handleSubmit, submitting, success, formError, reset } = form;
+  const { bind, errors, handleSubmit, submitting, success, formError, reset, setField } = form;
 
   if (success) return <FormSuccess message={success.message} onReset={onDone ? undefined : reset} />;
 
+  const activeDivision = showDivisionTabs ? division : initialDivision;
+  const isTech = activeDivision === 'technology';
+
   return (
-    <form className="form" noValidate onSubmit={handleSubmit((v) =>
-      submitConsultation({ ...v, service: service?.slug, serviceName: service?.name, sourcePage: location.pathname })
-    )}>
+    <form
+      className="form"
+      noValidate
+      onSubmit={handleSubmit((v) =>
+        submitConsultation({
+          ...v,
+          division: activeDivision,
+          service: service?.slug,
+          serviceName: service?.name || v.projectType || undefined,
+          sourcePage: location.pathname,
+        })
+      )}
+    >
+      {showDivisionTabs && (
+        <div className="consult-tabs" role="group" aria-label="Select enquiry department">
+          <button type="button" aria-pressed={isTech} onClick={() => { setDivision('technology'); setField('projectType', ''); }}>
+            Software &amp; AI Enquiry
+          </button>
+          <button type="button" aria-pressed={!isTech} onClick={() => { setDivision('compliance'); setField('projectType', ''); }}>
+            Registration &amp; Compliance
+          </button>
+        </div>
+      )}
+
       {formError && <div className="form-alert form-alert--error" role="alert">{formError}</div>}
-      {service?.name && <div className="badge" style={{ justifySelf: 'start' }}>Service: {service.name}</div>}
-      <Input label="Full name" required autoComplete="name" error={errors.name} {...bind('name')} />
+      {service?.name && <div className="badge" style={{ justifySelf: 'start' }}>Topic: {service.name}</div>}
+
       <div className={compact ? 'form' : 'form-row'}>
-        <Input label="Phone" required type="tel" autoComplete="tel" inputMode="tel" error={errors.phone} {...bind('phone')} />
-        <Input label="Email" type="email" autoComplete="email" error={errors.email} {...bind('email')} />
+        <Input label="Full name" required autoComplete="name" error={errors.name} {...bind('name')} />
+        <Input label="Phone / WhatsApp" required type="tel" autoComplete="tel" inputMode="tel" error={errors.phone} {...bind('phone')} />
       </div>
-      <Select label="Preferred contact method" options={[{ value: 'phone', label: 'Phone call' }, { value: 'whatsapp', label: 'WhatsApp' }, { value: 'email', label: 'Email' }]} {...bind('preferredContact')} />
-      <Textarea label="What do you need help with?" rows={compact ? 3 : 4} placeholder="e.g. I need an online store with a mobile app." error={errors.message} {...bind('message')} />
+
+      <div className={compact ? 'form' : 'form-row'}>
+        <Input label="Work email" type="email" autoComplete="email" error={errors.email} {...bind('email')} />
+        <Input label="Company / Business name" autoComplete="organization" placeholder="Optional" {...bind('company')} />
+      </div>
+
+      {!service?.name && (
+        <Select
+          label={isTech ? 'What are you looking to build or launch?' : 'Which business service do you need?'}
+          placeholder={isTech ? 'Select software requirement (optional)' : 'Select registration or filing (optional)'}
+          options={isTech ? SOFTWARE_TYPES : COMPLIANCE_TYPES}
+          {...bind('projectType')}
+        />
+      )}
+
+      {!showMore ? (
+        <button type="button" className="btn btn--ghost btn--sm" style={{ justifySelf: 'start', paddingLeft: 0 }} onClick={() => setShowMore(true)}>
+          + Add {isTech ? 'platform, timeline & contact preference' : 'timeline & preferred contact method'} (optional)
+        </button>
+      ) : (
+        <div className="form-row">
+          {isTech ? (
+            <Select
+              label="Target platform"
+              placeholder="Web / Mobile / Both"
+              options={[
+                { value: 'Web Application', label: 'Web Application' },
+                { value: 'Android & iOS App', label: 'Android & iOS Mobile App' },
+                { value: 'Web + Mobile Apps', label: 'Web + Mobile Apps' },
+                { value: 'Existing System Integration', label: 'Existing System Integration' },
+              ]}
+              {...bind('platformTarget')}
+            />
+          ) : (
+            <Select label="Timeline" placeholder="Select urgency" options={TIMELINES} {...bind('timeline')} />
+          )}
+          <Select
+            label="Preferred contact"
+            options={[{ value: 'phone', label: 'Phone call' }, { value: 'whatsapp', label: 'WhatsApp' }, { value: 'email', label: 'Email' }]}
+            {...bind('preferredContact')}
+          />
+        </div>
+      )}
+
+      <Textarea
+        label={isTech ? 'Project summary or demo request' : 'Brief requirement'}
+        rows={compact ? 3 : 4}
+        placeholder={isTech ? 'e.g. Need a custom CRM with GST billing, or a demo of Solar Vendor Software.' : 'e.g. Registering a Private Limited company and GST in Assam.'}
+        error={errors.message}
+        {...bind('message')}
+      />
       <Honeypot {...bind('website')} />
       <button type="submit" className="btn btn--primary btn--lg btn--block" disabled={submitting}>
-        {submitting ? <><Spinner /> Sending…</> : 'Request a callback'}
+        {submitting ? <><Spinner /> Sending…</> : isTech ? 'Request Demo / Scope Quote' : 'Request Compliance Callback'}
       </button>
-      <p className="field-hint" style={{ margin: 0 }}>By submitting, you agree to be contacted by Nexluit Services about your request. See our <a href="/privacy-policy">Privacy Policy</a>.</p>
+      <p className="field-hint" style={{ margin: 0 }}>
+        No obligation. By submitting, you agree to be contacted by Nexluit Services. See our <Link to="/privacy-policy">Privacy Policy</Link>.
+      </p>
     </form>
   );
 }

@@ -54,7 +54,7 @@ export default function SoftwareCatalog() {
           <div className="svc-hero__grid">
             <div>
               <h1>AI-powered software, ready-made or built for you</h1>
-              <p className="lead">Launch one of our platforms under your brand, or let us build software around the way you work, with AI handling the repetitive parts.</p>
+              <p className="lead">Run one of our platforms under your brand, or let us build software around the way you work, with AI handling the repetitive parts.</p>
               <ul className="svc-hero__highlights">
                 {POINTS.map((d) => <li key={d}><Check size={18} aria-hidden="true" />{d}</li>)}
               </ul>
@@ -66,7 +66,7 @@ export default function SoftwareCatalog() {
             <div className="lead-card" id="get-started" data-hide-sticky style={{ scrollMarginTop: 96 }}>
               <h2>Tell us about your project</h2>
               <p>A few lines are enough. We will call you to discuss it.</p>
-              <LeadForm service={SERVICE} idPrefix="project" />
+              <LeadForm service={SERVICE} idPrefix="project" division="technology" />
             </div>
           </div>
         </div>
@@ -117,7 +117,7 @@ export default function SoftwareCatalog() {
         </div>
       </section>
 
-      <section className="section" aria-label="Enterprise licence, demo and questions">
+      <section className="section" id="enterprise" aria-label="Enterprise licence, demo and questions">
         <div className="container">
           <EnterpriseBand />
           <div className="sw-faq">

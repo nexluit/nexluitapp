@@ -5,7 +5,7 @@ import {
   Briefcase, MonitorSmartphone, Earth, Globe, FileCheck, CalendarCheck, RefreshCw, Repeat, Calculator, Stamp,
   UtensilsCrossed, Ship, Gavel, Lightbulb, MessagesSquare, Scale, Users, LayoutDashboard, Smartphone, Plug,
   Landmark, ScrollText, Plane, FileText, Network, Sun, Store, GraduationCap, ShoppingCart, Workflow, Headset,
-  Bot, Sparkles, ScanText, Target, TrendingUp,
+  Bot, Sparkles, ScanText, Target, TrendingUp, Code2, Package,
 } from 'lucide-react';
 
 const map = {
@@ -14,7 +14,7 @@ const map = {
   FileCheck2: FileCheck, FileCheck, CalendarCheck, RefreshCw, Repeat, Calculator, Stamp, UtensilsCrossed, Ship,
   Gavel, Lightbulb, MessagesSquare, Scale, Users, LayoutDashboard, Smartphone, Plug, Landmark, ScrollText, Plane, FileText,
   Network, Sun, Store, GraduationCap, ShoppingCart, Workflow, Headset,
-  Bot, Sparkles, ScanText, Target, TrendingUp,
+  Bot, Sparkles, ScanText, Target, TrendingUp, Code2, Package,
 };
 
 export const iconNames = Object.keys(map);
