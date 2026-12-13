@@ -9,6 +9,7 @@ if (env.smtp.host && env.smtp.user && env.smtp.pass) {
     port: env.smtp.port,
     secure: env.smtp.port === 465,
     auth: { user: env.smtp.user, pass: env.smtp.pass },
+    connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 15000, // give up well before the function's time limit
   });
 }
 

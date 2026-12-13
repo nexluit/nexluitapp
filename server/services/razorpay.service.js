@@ -53,7 +53,7 @@ export async function getOrCreatePlan({ productSlug, productName, planKey, planN
   });
   // If two checkouts raced, keep whichever plan was saved first (the other stays unused in Razorpay).
   const saved = await BillingPlan.findOneAndUpdate(
-    { key }, { $setOnInsert: { key, razorpayPlanId: plan.id } }, { upsert: true, new: true }
+    { key }, { $setOnInsert: { key, razorpayPlanId: plan.id } }, { upsert: true, returnDocument: 'after' }
   ).lean();
   return saved.razorpayPlanId;
 }

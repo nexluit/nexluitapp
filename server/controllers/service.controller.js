@@ -115,7 +115,7 @@ export const patchServiceFlags = asyncHandler(async (req, res) => {
   const allowed = {};
   for (const key of ['status', 'popular', 'featured', 'showInMenu']) if (key in req.body) allowed[key] = req.body[key];
   if (allowed.status && !['draft', 'published'].includes(allowed.status)) throw ApiError.badRequest('Invalid status');
-  const service = await Service.findByIdAndUpdate(req.params.id, allowed, { new: true, runValidators: true });
+  const service = await Service.findByIdAndUpdate(req.params.id, allowed, { returnDocument: 'after', runValidators: true });
   if (!service) throw ApiError.notFound('Service not found');
   ok(res, service);
 });

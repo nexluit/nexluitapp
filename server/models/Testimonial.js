@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import ApiError from '../utils/ApiError.js';
 
 // Only real client testimonials with consent. Rating is optional and must be genuine.
 const testimonialSchema = new mongoose.Schema(
@@ -17,11 +18,10 @@ const testimonialSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-testimonialSchema.pre('save', function requireConsent(next) {
+testimonialSchema.pre('save', function requireConsent() {
   if (this.status === 'published' && !this.consentGiven) {
-    return next(new Error('A testimonial can be published only after the client has given consent.'));
+    throw ApiError.badRequest('A testimonial can be published only after the client has given consent.');
   }
-  next();
 });
 
 testimonialSchema.index({ status: 1, featured: 1, order: 1 });

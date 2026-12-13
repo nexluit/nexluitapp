@@ -1,68 +1,51 @@
-// Where admin image uploads are stored, in order of preference:
-//   1. Cloudinary   — CLOUDINARY_URL (or CLOUDINARY_CLOUD_NAME + CLOUDINARY_API_KEY + CLOUDINARY_API_SECRET)
-//   2. Vercel Blob  — BLOB_READ_WRITE_TOKEN
-//   3. Local disk   — server/uploads (development only; Vercel's filesystem is read-only)
-import path from 'path';
+// Where admin image uploads are stored:
+//   1. Vercel Blob  - when a Blob store is connected (BLOB_STORE_ID or BLOB_READ_WRITE_TOKEN)
+//   2. Local disk   - server/uploads (development only; Vercel's filesystem is read-only)
+import { writeFile } from 'node:fs/promises';
 import crypto from 'crypto';
 import ApiError from '../utils/ApiError.js';
-
-function cloudinaryConfig() {
-  const { CLOUDINARY_URL, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET } = process.env;
-  if (CLOUDINARY_URL) {
-    try {
-      const u = new URL(CLOUDINARY_URL); // cloudinary://<key>:<secret>@<cloud_name>
-      return { cloud_name: u.hostname, api_key: decodeURIComponent(u.username), api_secret: decodeURIComponent(u.password) };
-    } catch {
-      return null;
-    }
-  }
-  if (CLOUDINARY_CLOUD_NAME && CLOUDINARY_API_KEY && CLOUDINARY_API_SECRET) {
-    return { cloud_name: CLOUDINARY_CLOUD_NAME, api_key: CLOUDINARY_API_KEY, api_secret: CLOUDINARY_API_SECRET };
-  }
-  return null;
-}
+import logger from '../utils/logger.js';
 
 export function storageProvider() {
-  if (cloudinaryConfig()) return 'cloudinary';
-  if (process.env.BLOB_READ_WRITE_TOKEN) return 'blob';
-  return process.env.VERCEL ? 'none' : 'disk';
+  // A connected store gives the project BLOB_STORE_ID (Vercel signs requests itself) or a read-write token.
+  const onVercel = Boolean(process.env.VERCEL);
+  if (process.env.BLOB_READ_WRITE_TOKEN || (onVercel && process.env.BLOB_STORE_ID)) return 'blob';
+  return onVercel ? 'none' : 'disk';
 }
 
-// Multer keeps files in memory for cloud providers and writes to disk only for local development.
-export const usesMemoryStorage = () => storageProvider() !== 'disk';
-
-const randomName = (original) => `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${path.extname(original).toLowerCase()}`;
-
-async function uploadToCloudinary(file) {
-  const { v2: cloudinary } = await import('cloudinary');
-  cloudinary.config({ ...cloudinaryConfig(), secure: true });
-  const result = await new Promise((resolve, reject) => {
-    const stream = cloudinary.uploader.upload_stream(
-      { folder: process.env.CLOUDINARY_FOLDER || 'nexluit', resource_type: 'image', use_filename: false, unique_filename: true, overwrite: false },
-      (err, res) => (err ? reject(err) : resolve(res))
-    );
-    stream.end(file.buffer);
-  });
-  // Serve every image in the best format and quality for the visitor's browser.
-  return result.secure_url.replace('/image/upload/', '/image/upload/f_auto,q_auto/');
-}
-
-async function uploadToBlob(file) {
-  const { put } = await import('@vercel/blob');
-  const blob = await put(`uploads/${randomName(file.originalname)}`, file.buffer, { access: 'public', contentType: file.mimetype });
-  return blob.url;
-}
+// The real format, read from the first bytes. The file name and type sent by the browser can be wrong or faked.
+const imageType = (buf) => {
+  if (buf.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff]))) return { ext: 'jpg', mime: 'image/jpeg' };
+  if (buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return { ext: 'png', mime: 'image/png' };
+  if (buf.toString('latin1', 0, 4) === 'RIFF' && buf.toString('latin1', 8, 12) === 'WEBP') return { ext: 'webp', mime: 'image/webp' };
+  return null;
+};
 
 // Returns the public URL of the stored image.
 export async function saveImage(file) {
+  const type = imageType(file.buffer);
+  if (!type) throw ApiError.badRequest('This file is not a valid JPG, PNG or WebP image');
+  const name = `${Date.now()}-${crypto.randomBytes(6).toString('hex')}.${type.ext}`;
   const provider = storageProvider();
-  try {
-    if (provider === 'cloudinary') return await uploadToCloudinary(file);
-    if (provider === 'blob') return await uploadToBlob(file);
-  } catch (err) {
-    console.error(`Image upload to ${provider} failed:`, err.message);
-    throw new ApiError(502, 'Image upload failed. Please try again.');
+
+  if (provider === 'disk') {
+    await writeFile(new URL(`../uploads/${name}`, import.meta.url), file.buffer);
+    return `/uploads/${name}`;
   }
-  if (provider === 'disk') return `/uploads/${file.filename}`;
-  throw new ApiError(503, 'Image storage is not configured on the server.');
+  if (provider === 'none') {
+    const err = new ApiError(503, 'Image storage is not connected. Connect a public Vercel Blob store to this project, then redeploy.');
+    err.expose = true;
+    throw err;
+  }
+  try {
+    const { put } = await import('@vercel/blob');
+    // File names are unique and never reused, so browsers and the CDN may keep images for a year.
+    const blob = await put(`uploads/${name}`, file.buffer, { access: 'public', contentType: type.mime, cacheControlMaxAge: 31536000 });
+    return blob.url;
+  } catch (err) {
+    logger.error('Image upload to Vercel Blob failed:', err.message);
+    const e = new ApiError(502, 'Image upload failed. Please try again. If it keeps failing, check that the Vercel Blob store is connected and set to public.');
+    e.expose = true;
+    throw e;
+  }
 }

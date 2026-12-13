@@ -3,6 +3,7 @@ import Admin from '../models/Admin.js';
 import ApiError from '../utils/ApiError.js';
 import asyncHandler from '../utils/asyncHandler.js';
 import { ok } from '../utils/respond.js';
+import { clientIp, loginLimiter } from '../middleware/rateLimiters.js';
 import { COOKIE_NAME, cookieOptions, signToken } from '../middleware/auth.js';
 
 // Compared when the email is unknown, so both failures take the same time.
@@ -19,6 +20,7 @@ export const login = asyncHandler(async (req, res) => {
   }
   admin.lastLoginAt = new Date();
   await admin.save();
+  await loginLimiter.resetKey(clientIp(req)); // only failed attempts count towards the limit
 
   res.cookie(COOKIE_NAME, signToken(admin), cookieOptions());
   ok(res, { admin: admin.toSafeJSON() });

@@ -2,6 +2,7 @@ import NewsletterSubscriber from '../models/NewsletterSubscriber.js';
 import ApiError from '../utils/ApiError.js';
 import asyncHandler from '../utils/asyncHandler.js';
 import getPagination, { escapeRegex } from '../utils/paginate.js';
+import { csvCell } from '../utils/csv.js';
 import { ok } from '../utils/respond.js';
 
 // POST /api/newsletter/subscribe - duplicates are handled gracefully
@@ -36,12 +37,12 @@ export const exportSubscribers = asyncHandler(async (req, res) => {
   const items = await NewsletterSubscriber.find({ status: 'subscribed' }).sort('-createdAt').lean();
   res.setHeader('Content-Type', 'text/csv; charset=utf-8');
   res.setHeader('Content-Disposition', 'attachment; filename="nexluit-subscribers.csv"');
-  res.send(['email,subscribedAt', ...items.map((i) => `${i.email},${new Date(i.createdAt).toISOString()}`)].join('\n'));
+  res.send(['email,subscribedAt', ...items.map((i) => `${csvCell(i.email)},${new Date(i.createdAt).toISOString()}`)].join('\n'));
 });
 
 export const updateSubscriber = asyncHandler(async (req, res) => {
   const status = req.body.status === 'unsubscribed' ? 'unsubscribed' : 'subscribed';
-  const sub = await NewsletterSubscriber.findByIdAndUpdate(req.params.id, { status }, { new: true });
+  const sub = await NewsletterSubscriber.findByIdAndUpdate(req.params.id, { status }, { returnDocument: 'after' });
   if (!sub) throw ApiError.notFound('Subscriber not found');
   ok(res, sub);
 });

@@ -13,7 +13,7 @@ The website of Nexluit Services, a technology company that builds AI-powered cus
 
 | Tool | Version | Check with |
 | --- | --- | --- |
-| Node.js | 18.18 or newer (20 LTS recommended) | `node -v` |
+| Node.js | 22.12 or newer | `node -v` |
 | npm | comes with Node | `npm -v` |
 | VS Code | any recent version | — |
 | A MongoDB Atlas account | free tier is fine | https://www.mongodb.com/atlas |
@@ -179,9 +179,11 @@ Leads, contact messages and consultations are stored in one `Enquiry` collection
 The website and the API deploy together as **one Vercel project** (`vercel.json` and `api/index.js`), with the database on **MongoDB Atlas**.
 
 1. Push the project to GitHub, then Vercel > New Project > choose the repo. Keep the **root directory** as the repository root.
-2. Add the environment variables from `server/.env.example`. At minimum: `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`, `CLIENT_URL=https://yourdomain.com,https://www.yourdomain.com` and `SITE_URL=https://yourdomain.com`, plus SMTP values for email alerts and Cloudinary values for image uploads.
+2. Add the environment variables from `server/.env.example`. At minimum: `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`, `CLIENT_URL=https://yourdomain.com,https://www.yourdomain.com` and `SITE_URL=https://yourdomain.com`, plus SMTP values for email alerts (for Gmail, `SMTP_PASS` is an App Password).
 3. Add `VITE_SITE_URL=https://yourdomain.com`. The build needs it to write canonical links and share images.
-4. Add your domain in Vercel and redeploy.
+4. For image uploads, open **Storage > Create > Blob**, choose **Public** access and connect the store to the project. Vercel adds its settings for you. Without it the site works, but admin image uploads show an error.
+5. In MongoDB Atlas > **Network Access**, allow `0.0.0.0/0`. Vercel has no fixed IP address, so use a strong database password.
+6. Add your domain in Vercel and redeploy. Check that `https://yourdomain.com/api/health` shows `"status":"ok"`.
 
 ### SEO
 - `npm run build` runs `client/scripts/prerender.js`, which writes a ready HTML page for the main pages, categories, services and software products. Search engines can read them without running JavaScript. The text comes from `server/seed/data`; live edits made in the admin panel appear once the page loads.
@@ -224,6 +226,7 @@ Tag links you share so their source is recognised: `/?utm_source=whatsapp&utm_ca
 | `JWT_SECRET is too short or still the example value` | Generate a new one (Step 4). The live site will not start without it. |
 | `MongoServerError: bad auth` | Check the username/password in `MONGODB_URI` (URL-encode special characters such as `@`). |
 | `querySrv ENOTFOUND` / timeout | Add your IP in Atlas **Network Access**. |
+| Image upload says storage is not connected | Vercel > Storage: connect a **Public** Blob store to the project, then redeploy. |
 | Website loads but menus are empty | The API isn't running or the database isn't seeded: run `npm run seed`, then `npm run dev`. |
 | Admin login works then logs out | In production, make sure `CLIENT_URL` exactly matches the site URL and both use HTTPS. |
 | Port 5000 already in use (macOS AirPlay) | Set `PORT=5050` in `server/.env` and change the proxy target in `client/vite.config.js`. |

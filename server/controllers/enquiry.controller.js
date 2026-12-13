@@ -4,6 +4,8 @@ import ApiError from '../utils/ApiError.js';
 import asyncHandler from '../utils/asyncHandler.js';
 import getPagination, { getSort, escapeRegex } from '../utils/paginate.js';
 import { ok, created } from '../utils/respond.js';
+import background from '../utils/background.js';
+import { csvCell } from '../utils/csv.js';
 import { notifyNewEnquiry } from '../services/email.service.js';
 
 // Builds a create handler for one enquiry type (lead / contact / consultation).
@@ -16,7 +18,7 @@ const createFor = (type, successMessage) =>
       if (s) { data.service = s._id; data.serviceName = s.name; }
     }
     const enquiry = await Enquiry.create(data);
-    notifyNewEnquiry(enquiry); // fire-and-forget
+    background(notifyNewEnquiry(enquiry));
     created(res, { id: enquiry._id, message: successMessage });
   });
 
@@ -56,8 +58,7 @@ export const listEnquiries = asyncHandler(async (req, res) => {
 export const exportEnquiries = asyncHandler(async (req, res) => {
   const items = await Enquiry.find(buildFilter(req.query)).sort('-createdAt').limit(5000).lean();
   const cols = ['createdAt', 'type', 'status', 'name', 'phone', 'email', 'city', 'serviceName', 'subject', 'preferredContact', 'message', 'sourcePage'];
-  const esc = (v) => `"${String(v ?? '').replace(/"/g, '""').replace(/\r?\n/g, ' ')}"`;
-  const csv = [cols.join(','), ...items.map((i) => cols.map((c) => esc(c === 'createdAt' ? new Date(i[c]).toISOString() : i[c])).join(','))].join('\n');
+  const csv = [cols.join(','), ...items.map((i) => cols.map((c) => csvCell(c === 'createdAt' ? new Date(i[c]).toISOString() : i[c])).join(','))].join('\n');
   res.setHeader('Content-Type', 'text/csv; charset=utf-8');
   res.setHeader('Content-Disposition', `attachment; filename="nexluit-${req.query.type || 'enquiries'}.csv"`);
   res.send(csv);

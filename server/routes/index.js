@@ -1,7 +1,5 @@
 import { Router } from 'express';
 import multer from 'multer';
-import path from 'path';
-import crypto from 'crypto';
 
 import validate from '../middleware/validate.js';
 import { authenticateAdmin, requireRole } from '../middleware/auth.js';
@@ -9,7 +7,6 @@ import { loginLimiter, formLimiter, newsletterLimiter, searchLimiter, checkoutLi
 import * as v from '../validators/index.js';
 import ApiError from '../utils/ApiError.js';
 import { publicCache } from '../middleware/cache.js';
-import { usesMemoryStorage } from '../services/storage.service.js';
 
 import * as auth from '../controllers/auth.controller.js';
 import * as categories from '../controllers/category.controller.js';
@@ -34,29 +31,15 @@ const superadmin = [authenticateAdmin, requireRole('superadmin')];
 const bustNav = (req, res, next) => { nav.clearNavigationCache(); next(); };
 
 // ---------- Image uploads (admin) ----------
-// Cloud storage (Cloudinary / Vercel Blob) receives the file from memory; local development writes to server/uploads.
-// The choice is made per request so it always reflects the loaded environment variables.
-const uploadOptions = {
-  limits: { fileSize: 2 * 1024 * 1024 },
+// Kept in memory, then saved to Vercel Blob, or to server/uploads in local development (services/storage.service.js).
+const imageUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 2 * 1024 * 1024, files: 1 },
   fileFilter: (req, file, cb) => {
-    const okType = ['image/jpeg', 'image/png', 'image/webp'].includes(file.mimetype);
-    const okExt = ['.jpg', '.jpeg', '.png', '.webp'].includes(path.extname(file.originalname).toLowerCase());
-    cb(okType && okExt ? null : ApiError.badRequest('Only JPG, PNG or WebP images are allowed'), okType && okExt);
+    const allowed = ['image/jpeg', 'image/png', 'image/webp'].includes(file.mimetype);
+    cb(allowed ? null : ApiError.badRequest('Only JPG, PNG or WebP images are allowed'), allowed);
   },
-};
-const memoryUpload = multer({ ...uploadOptions, storage: multer.memoryStorage() });
-// Built on first use only: multer creates the destination folder when disk storage is constructed,
-// which crashes on read-only serverless filesystems such as Vercel's.
-let diskUpload;
-const getDiskUpload = () =>
-  (diskUpload ||= multer({
-    ...uploadOptions,
-    storage: multer.diskStorage({
-      destination: 'uploads/',
-      filename: (req, file, cb) => cb(null, `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${path.extname(file.originalname).toLowerCase()}`),
-    }),
-  }));
-const imageUpload = (field) => (req, res, next) => (usesMemoryStorage() ? memoryUpload : getDiskUpload()).single(field)(req, res, next);
+});
 
 // ---------- Health ----------
 router.get('/health', (req, res) => res.json({ success: true, data: { status: 'ok', time: new Date().toISOString() } }));
@@ -164,6 +147,6 @@ router.get('/settings', publicCache(300), settings.getSettings);
 router.get('/admin/settings', admin, settings.adminGetSettings);
 router.put('/settings', ...superadmin, validate(v.settingsSchema), settings.updateSettings);
 router.get('/admin/dashboard', admin, dashboard.getDashboard);
-router.post('/uploads/image', admin, imageUpload('image'), upload.uploadImage);
+router.post('/uploads/image', admin, imageUpload.single('image'), upload.uploadImage);
 
 export default router;

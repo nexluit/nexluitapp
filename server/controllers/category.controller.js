@@ -65,7 +65,7 @@ export const createCategory = asyncHandler(async (req, res) => {
 export const updateCategory = asyncHandler(async (req, res) => {
   const data = { ...req.body };
   if (data.slug) data.slug = slugify(data.slug);
-  const category = await ServiceCategory.findByIdAndUpdate(req.params.id, data, { new: true, runValidators: true });
+  const category = await ServiceCategory.findByIdAndUpdate(req.params.id, data, { returnDocument: 'after', runValidators: true });
   if (!category) throw ApiError.notFound('Category not found');
   ok(res, category);
 });

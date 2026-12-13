@@ -45,7 +45,7 @@ const clean = (b) => ({
 export const createFaq = asyncHandler(async (req, res) => created(res, await FAQ.create(clean(req.body))));
 
 export const updateFaq = asyncHandler(async (req, res) => {
-  const faq = await FAQ.findByIdAndUpdate(req.params.id, clean(req.body), { new: true, runValidators: true });
+  const faq = await FAQ.findByIdAndUpdate(req.params.id, clean(req.body), { returnDocument: 'after', runValidators: true });
   if (!faq) throw ApiError.notFound('FAQ not found');
   ok(res, faq);
 });

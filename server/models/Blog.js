@@ -20,9 +20,8 @@ const blogSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-blogSchema.pre('save', function setPublishedAt(next) {
+blogSchema.pre('save', function setPublishedAt() {
   if (this.isModified('status') && this.status === 'published' && !this.publishedAt) this.publishedAt = new Date();
-  next();
 });
 
 blogSchema.index({ status: 1, publishedAt: -1 });

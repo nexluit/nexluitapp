@@ -8,6 +8,8 @@ import getPagination, { getSort, escapeRegex } from '../utils/paginate.js';
 import { ok, created } from '../utils/respond.js';
 import { quote } from '../utils/billing.js';
 import * as rzp from '../services/razorpay.service.js';
+import background from '../utils/background.js';
+import { csvCell } from '../utils/csv.js';
 import { notifySubscription, sendSubscriptionConfirmation } from '../services/email.service.js';
 
 const RZP_STATUSES = ['created', 'authenticated', 'active', 'pending', 'halted', 'paused', 'cancelled', 'completed', 'expired'];
@@ -38,10 +40,10 @@ async function applyRazorpayState(sub, entity, eventType, payment) {
   await sub.save();
 
   if (sub.status === 'active' && !wasActive) {
-    notifySubscription(sub, 'Subscription activated (paid)');
-    sendSubscriptionConfirmation(sub, 'active');
+    background(notifySubscription(sub, 'Subscription activated (paid)'));
+    background(sendSubscriptionConfirmation(sub, 'active'));
   } else if (['halted', 'cancelled'].includes(sub.status) && eventType?.startsWith('subscription.')) {
-    notifySubscription(sub, `Subscription ${sub.status}`);
+    background(notifySubscription(sub, `Subscription ${sub.status}`));
   }
   return sub;
 }
@@ -87,8 +89,8 @@ export const createSubscription = asyncHandler(async (req, res) => {
 
   if (!env.onlinePayments) {
     await sub.save();
-    notifySubscription(sub, 'New subscription request (send payment link)');
-    sendSubscriptionConfirmation(sub, 'requested');
+    background(notifySubscription(sub, 'New subscription request (send payment link)'));
+    background(sendSubscriptionConfirmation(sub, 'requested'));
     return created(res, { mode: 'manual', ...publicView(sub) });
   }
 
@@ -249,9 +251,7 @@ export const adminExportSubscriptions = asyncHandler(async (req, res) => {
     ['name', (s) => s.customer?.name], ['company', (s) => s.customer?.company], ['phone', (s) => s.customer?.phone],
     ['email', (s) => s.customer?.email], ['gstin', (s) => s.customer?.gstin], ['state', (s) => s.customer?.state],
   ];
-  // Prefixing formula-like cells stops spreadsheet apps from executing customer-entered text.
-  const esc = (v) => { let t = String(v ?? '').replace(/\r?\n/g, ' '); if (/^[=+\-@]/.test(t)) t = `'${t}`; return `"${t.replace(/"/g, '""')}"`; };
-  const csv = [cols.map((c) => c[0]).join(','), ...items.map((s) => cols.map(([, get]) => esc(get(s))).join(','))].join('\n');
+  const csv = [cols.map((c) => c[0]).join(','), ...items.map((s) => cols.map(([, get]) => csvCell(get(s))).join(','))].join('\n');
   res.setHeader('Content-Type', 'text/csv; charset=utf-8');
   res.setHeader('Content-Disposition', 'attachment; filename="nexluit-subscriptions.csv"');
   res.send(csv);
