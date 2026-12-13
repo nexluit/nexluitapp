@@ -1,0 +1,68 @@
+/* Nexluit Services design tokens: a neumorphic theme. Everything sits on one soft surface, and
+   depth comes from paired light and dark shadows (see neumorphism.css). */
+:root {
+  --navy: #0d2a52;            /* headings */
+  --brand-blue: #0b57a4;      /* logo "NEX" */
+  --brand-green: #5aab47;     /* logo "LUIT" */
+
+  --primary: #0b57a4;         /* buttons, active states, links */
+  --primary-hover: #094785;
+  --primary-dark: #0a3566;
+  --primary-darker: #0a1f3d;
+  --primary-light: #dce8f5;   /* blue tint for hovers and fills */
+  --accent: #7cc04b;          /* logo green: decorative and backgrounds */
+  --accent-strong: #236323;   /* green for small text (passes 4.5:1 on the surface) */
+  --accent-light: #dcedd3;
+  --soft-green: #e8edf4;
+  --soft-blue: #e8edf4;       /* alternate section backgrounds */
+
+  --background: #e8edf4;
+  --surface: #e8edf4;
+  --text-primary: #0f2340;
+  --text-secondary: #3f4e66;
+  --text-muted: #4d5c74;
+  --border: #d3dce7;
+  --border-strong: #b3c0d0;
+
+  --success: #12692f;
+  --success-light: #d5ebdd;
+  --warning: #8a4206;
+  --warning-light: #f5e6cf;
+  --error: #b91c1c;
+  --error-light: #f6dcdc;
+
+  --font: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.5rem;
+  --fs-h3: 1.25rem;
+  --fs-h2: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+  --fs-h1: clamp(2.1rem, 1.5rem + 2.6vw, 3.5rem);
+
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+  --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px;
+
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Raised and pressed depth. Light falls from the top left. */
+  --neu-dark: #c2ccd9;
+  --neu-light: #ffffff;
+  --neu-out: 8px 8px 18px var(--neu-dark), -8px -8px 18px var(--neu-light);
+  --neu-out-sm: 4px 4px 9px var(--neu-dark), -4px -4px 9px var(--neu-light);
+  --neu-out-lg: 14px 14px 32px #b8c3d2, -12px -12px 28px var(--neu-light);
+  --neu-in: inset 4px 4px 8px var(--neu-dark), inset -4px -4px 8px var(--neu-light);
+  --neu-in-sm: inset 2px 2px 5px var(--neu-dark), inset -2px -2px 5px var(--neu-light);
+  --shadow-sm: var(--neu-out-sm);
+  --shadow-lg: var(--neu-out-lg);
+  --focus-ring: 0 0 0 3px rgba(10, 134, 207, 0.45);
+
+  --container: 1240px;
+  --header-h: 72px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

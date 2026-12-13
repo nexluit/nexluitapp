@@ -1,0 +1,120 @@
+/* ---------- About page ---------- */
+/* Colour tones shared by the hero board and pillar cards */
+.ab-tone--blue { --c: var(--t-blue); } .ab-tone--teal { --c: var(--t-teal); } .ab-tone--violet { --c: var(--t-violet); }
+.ab-tone--amber { --c: var(--t-amber); } .ab-tone--rose { --c: var(--t-rose); }
+
+/* Hero (reuses .hero__bg, .hero__pill, .hero__ctas and .hero__stats from home.css) */
+.ab-hero {
+  position: relative; overflow: hidden; isolation: isolate; color: var(--text-primary);
+  background: var(--surface);
+  padding: var(--sp-5) 0 var(--sp-8);
+}
+
+.ab-hero__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--sp-7); align-items: center; margin-top: var(--sp-6); }
+.ab-hero h1 { color: var(--primary); font-size: clamp(2.2rem, 1.4rem + 2.8vw, 3.5rem); margin-bottom: var(--sp-4); }
+.ab-hero__grad { background: linear-gradient(90deg, #0b57a4 0%, #4a9e3f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ab-hero .lead { color: var(--text-secondary); font-size: 1.125rem; margin-bottom: var(--sp-6); }
+
+/* Hero board: the five pillars as a glowing roadmap card */
+.ab-board { position: relative; padding: 24px 12px; }
+.ab-board__card {
+  position: relative; padding: var(--sp-5); border-radius: 24px; background: var(--surface); color: var(--text-primary);
+  box-shadow: var(--neu-out);
+}
+.ab-board__head { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); font-weight: 700; margin-bottom: var(--sp-4); }
+.ab-board__head svg { color: var(--t-violet); }
+.ab-board__list { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+/* Gradient spine linking the five steps */
+.ab-board__list::before { content: ''; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; background: linear-gradient(180deg, var(--t-blue), var(--t-teal), var(--t-violet), var(--t-amber), var(--t-rose)); opacity: 0.35; }
+.ab-board__list li {
+  position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 0;
+  border-radius: 14px; animation: fadeUp 0.5s var(--ease) both;
+}
+.ab-board__icon {
+  position: relative; z-index: 1; width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; border-radius: 13px; color: var(--c);
+  background: color-mix(in srgb, var(--c) 13%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 22%, var(--surface)); box-shadow: 0 6px 14px -10px var(--c);
+}
+.ab-board__text { display: flex; flex-direction: column; line-height: 1.3; }
+.ab-board__text strong { font-size: var(--fs-base); }
+.ab-board__text small { font-size: var(--fs-xs); color: var(--text-muted); }
+.ab-chip {
+  position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px;
+  background: var(--surface); color: var(--primary-dark); font-weight: 700; font-size: var(--fs-sm); box-shadow: var(--neu-out);
+  animation: float 6s ease-in-out infinite;
+}
+.ab-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--t-amber); }
+.ab-chip--2 i { background: var(--t-teal); }
+.ab-chip--1 { top: 0; right: 4%; }
+.ab-chip--2 { bottom: 0; left: 0; animation-delay: 2s; }
+@media (max-width: 1023px) { .ab-hero__grid { grid-template-columns: 1fr; } .ab-board { max-width: 520px; } }
+@media (max-width: 559px) { .ab-chip { display: none; } .ab-board { padding: 0; } }
+
+/* Who we are + approach */
+.ab-who { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--sp-8); align-items: start; }
+.ab-who h2 { font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.4rem); }
+.ab-who .prose { font-size: 1.0625rem; line-height: 1.75; }
+.ab-approach {
+  position: relative; overflow: hidden; padding: var(--sp-6); border-radius: 24px; border: 1px solid var(--border);
+  background: var(--surface); box-shadow: var(--neu-out);
+}
+.ab-approach::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--primary), var(--accent)); }
+.ab-approach h3 { font-size: var(--fs-xl); margin-bottom: var(--sp-5); }
+.ab-approach ol { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-4); }
+.ab-approach ol::before { content: ''; position: absolute; left: 19px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--primary), var(--accent)); opacity: 0.25; }
+.ab-approach li { position: relative; display: flex; gap: var(--sp-4); align-items: flex-start; }
+.ab-approach__num {
+  position: relative; z-index: 1; width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; border-radius: 12px;
+  font-size: var(--fs-sm); font-weight: 800; color: #fff; background: var(--primary); box-shadow: var(--neu-out);
+}
+.ab-approach li:nth-child(even) .ab-approach__num { color: var(--primary); background: var(--accent-light); box-shadow: 0 8px 16px -8px rgba(124, 192, 75, 0.8); }
+.ab-approach strong { display: block; font-size: var(--fs-base); margin-top: 2px; }
+.ab-approach p { margin: 2px 0 0; font-size: var(--fs-sm); color: var(--text-secondary); }
+@media (max-width: 1023px) { .ab-who { grid-template-columns: 1fr; gap: var(--sp-6); } }
+@media (max-width: 479px) { .ab-approach { padding: var(--sp-5) var(--sp-4); } }
+
+/* What we do: five pillar cards */
+.ab-pillars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-4); }
+.ab-pillar {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: var(--sp-5);
+  border-radius: 20px; background: var(--surface); border: 1px solid var(--border); color: var(--text-primary); text-decoration: none !important;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s, border-color 0.25s;
+}
+.ab-pillar::after { content: ''; position: absolute; right: -50px; bottom: -50px; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c) 18%, transparent), transparent 70%); transition: transform 0.4s var(--ease); }
+.ab-pillar__icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; color: var(--c); background: color-mix(in srgb, var(--c) 12%, var(--surface)); transition: background 0.2s, color 0.2s, transform 0.3s var(--ease); }
+.ab-pillar strong { font-size: var(--fs-lg); letter-spacing: -0.01em; }
+.ab-pillar p { margin: 0; flex: 1; font-size: var(--fs-sm); color: var(--text-secondary); }
+.ab-pillar__link { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); font-weight: 700; color: var(--c); }
+.ab-pillar__link svg { transition: transform 0.2s var(--ease); }
+.ab-pillar:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--c) 40%, var(--surface)); box-shadow: 0 24px 48px -22px color-mix(in srgb, var(--c) 65%, transparent); }
+.ab-pillar:hover::after { transform: scale(1.5); }
+.ab-pillar:hover .ab-pillar__icon { background: var(--c); color: #fff; transform: rotate(-6deg); }
+.ab-pillar:hover .ab-pillar__link svg { transform: translateX(4px); }
+@media (max-width: 1279px) { .ab-pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .ab-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 479px) { .ab-pillars { grid-template-columns: 1fr; } }
+
+/* Who we work with */
+.ab-audience { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3); }
+.ab-audience li {
+  display: inline-flex; align-items: center; gap: 12px; padding: 10px 20px 10px 10px; border-radius: 99px;
+  background: var(--surface); border: 1px solid var(--border); font-weight: 600; font-size: var(--fs-sm);
+  box-shadow: var(--neu-out); transition: transform 0.2s var(--ease), border-color 0.2s;
+}
+.ab-audience li .icon-tile { border-radius: 50%; }
+.ab-audience li:hover { transform: translateY(-3px); border-color: #bcd8ef; }
+
+/* Closing CTA */
+.ab-cta {
+  position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-6); flex-wrap: wrap;
+  padding: var(--sp-7); border-radius: 28px; color: var(--text-secondary);
+  background: var(--soft-blue);
+  border: 1px solid #d3e4f4; box-shadow: var(--neu-out);
+}
+.ab-cta > div:first-child { max-width: 620px; }
+.ab-cta h2 { color: var(--primary); }
+.ab-cta p { margin: 0; font-size: var(--fs-md); }
+.ab-cta__actions { display: flex; gap: var(--sp-3); flex-wrap: wrap; }
+@media (max-width: 767px) { .ab-cta { padding: var(--sp-5); border-radius: 20px; } .ab-cta__actions .btn { flex: 1; } }
+
+@media (prefers-reduced-motion: reduce) { .ab-chip, .ab-board__list li { animation: none; } }
+
