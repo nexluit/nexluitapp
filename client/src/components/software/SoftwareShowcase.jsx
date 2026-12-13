@@ -62,7 +62,7 @@ export default function SoftwareShowcase({ dark = true }) {
           eyebrow="Ready-Made Platforms"
           title="Software products you can deploy under your brand"
           lead="Production-ready B2B platforms configured to your domain, branding and workflows — backed by managed hosting and technical support."
-          action={<Link to="/software" className={`btn ${dark ? 'btn--outline-white' : 'btn--secondary'}`}>Compare all products</Link>}
+          action={<Link to="/pricing" className={`btn ${dark ? 'btn--outline-white' : 'btn--secondary'}`}>See plans and pricing</Link>}
         />
         {products.length > 0 && <SoftwareCards products={products} />}
         <CustomBuildPanel />

@@ -1,18 +1,18 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CircleCheck, ExternalLink, Info, Check, MonitorPlay, Layers, Shield, Plug } from 'lucide-react';
+import { ExternalLink, Info, Check, Layers, Shield, Plug } from 'lucide-react';
 import Seo from '../components/shared/Seo.jsx';
 import Breadcrumbs from '../components/layout/Breadcrumbs.jsx';
 import SectionHead from '../components/shared/SectionHead.jsx';
 import FAQSection from '../components/shared/FAQSection.jsx';
 import ConsultationForm from '../components/forms/ConsultationForm.jsx';
 import MobileStickyCTA from '../components/layout/MobileStickyCTA.jsx';
-import { BillingToggle, PlanGrid, PaymentNote, IncludedGrid, SubscriptionSteps, EnterpriseBand } from '../components/software/SoftwareUI.jsx';
+import { BillingToggle, PlanComparison, PlanGrid, PaymentNote, IncludedGrid, SubscriptionSteps, EnterpriseBand } from '../components/software/SoftwareUI.jsx';
 import { PageLoader, ErrorState } from '../components/ui/States.jsx';
 import NotFound from './NotFound.jsx';
 import useFetch from '../hooks/useFetch.js';
 import { getSoftware } from '../api/index.js';
-import { useBillingConfig, subscribeUrl, CYCLES } from '../utils/software.js';
+import { useBillingConfig, subscribeUrl } from '../utils/software.js';
 import { softwareProducts } from '../utils/siteContent.js';
 import { useConsultation } from '../components/forms/ConsultationProvider.jsx';
 import { breadcrumbSchema, faqSchema, SITE_URL } from '../utils/schema.js';
@@ -24,7 +24,7 @@ export default function SoftwareProduct() {
   const { data: apiProduct, loading, error, reload } = useFetch(() => getSoftware(slug), [slug], { cacheKey: `software-${slug}` });
   const { gstPercent } = useBillingConfig();
   const { openConsultation } = useConsultation();
-  const [cycle, setCycle] = useState('monthly');
+  const [cycle, setCycle] = useState('yearly');
 
   if (loading && !fallback) return <PageLoader />;
   if (error?.status === 404) return <NotFound />;
@@ -42,6 +42,12 @@ export default function SoftwareProduct() {
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web',
     url: `${SITE_URL}/software/${product.slug}`,
+    ...(plans.length ? {
+      offers: {
+        '@type': 'AggregateOffer', priceCurrency: 'INR', offerCount: plans.length,
+        lowPrice: Math.min(...plans.map((p) => p.monthlyPrice)), highPrice: Math.max(...plans.map((p) => p.monthlyPrice)),
+      },
+    } : {}),
   };
 
   const serviceRef = { slug: product.slug, name: `${product.name} – Demo / Quote` };
@@ -155,16 +161,16 @@ export default function SoftwareProduct() {
         </section>
       )}
 
-      {/* ---------- Product Screenshots / Live Walkthrough ---------- */}
+      {/* ---------- Product Screenshots ---------- */}
+      {product.screenshots?.length > 0 && (
       <section className="section section--alt" aria-labelledby="screens-title">
         <div className="container">
           <SectionHead
             id="screens-title"
             eyebrow="Interface & Walkthrough"
-            title="Product screens & live demo access"
+            title="Product screens"
             lead="Inspect the actual workflows, admin controls and user panels before committing."
           />
-          {product.screenshots?.length > 0 ? (
             <div className="sw-screens-grid">
               {product.screenshots.map((s) => (
                 <figure key={s.url} className="sw-screen">
@@ -178,24 +184,9 @@ export default function SoftwareProduct() {
                 </figure>
               ))}
             </div>
-          ) : (
-            <div className="sw-screens-empty">
-              <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
-                <span className="icon-tile"><MonitorPlay size={22} aria-hidden="true" /></span>
-                <div>
-                  <h3>Live guided walkthrough available on request</h3>
-                  <p>
-                    We walk you through the live Admin, Staff and Customer panels for {product.name} on a screen-share session so you can verify every module against your requirements.
-                  </p>
-                </div>
-              </div>
-              <button type="button" className="btn btn--primary btn--lg" onClick={() => openConsultation({ name: `${product.name} – Live Walkthrough` })}>
-                Book Guided Demo
-              </button>
-            </div>
-          )}
         </div>
       </section>
+      )}
 
       {/* ---------- Core Modules ---------- */}
       {product.modules?.length > 0 && (
@@ -220,9 +211,33 @@ export default function SoftwareProduct() {
         </section>
       )}
 
+      {/* ---------- Plans, Comparison & Custom Quote ---------- */}
+      {plans.length > 0 && (
+        <section className="section section--alt" id="pricing" aria-labelledby="sw-pricing-title">
+          <div className="container">
+            <div className="sw-pricing-head sw-pricing-head--page">
+              <div>
+                <div className="eyebrow">Plans &amp; Pricing</div>
+                <h2 id="sw-pricing-title">Simple monthly or yearly plans</h2>
+                <p className="muted" style={{ margin: 0 }}>Hosting, backups, updates and support are part of every plan.</p>
+              </div>
+              <BillingToggle cycle={cycle} onChange={setCycle} plans={plans} id="sw-page-billing" />
+            </div>
+            <PlanGrid product={product} cycle={cycle} gstPercent={gstPercent} />
+            <PaymentNote deliveryDays={product.deliveryDays} />
+
+            <PlanComparison product={product} />
+
+            {product.complianceNote && (
+              <p className="notice sw-compliance"><Info size={16} aria-hidden="true" /> {product.complianceNote}</p>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* ---------- User Roles ---------- */}
       {product.userRoles?.length > 0 && (
-        <section className="section section--alt" aria-labelledby="roles-title">
+        <section className="section" aria-labelledby="roles-title">
           <div className="container">
             <SectionHead
               id="roles-title"
@@ -252,7 +267,7 @@ export default function SoftwareProduct() {
 
       {/* ---------- Integrations & Tech Stack ---------- */}
       {(product.integrations?.length > 0 || product.techStack?.length > 0) && (
-        <section className="section" aria-labelledby="int-title">
+        <section className="section section--alt" aria-labelledby="int-title">
           <div className="container">
             <SectionHead
               id="int-title"
@@ -282,57 +297,6 @@ export default function SoftwareProduct() {
                 </div>
               )}
             </div>
-          </div>
-        </section>
-      )}
-
-      {/* ---------- Plans, Comparison & Custom Quote ---------- */}
-      {plans.length > 0 && (
-        <section className="section section--alt" id="pricing" aria-labelledby="sw-pricing-title">
-          <div className="container">
-            <div className="sw-pricing-head sw-pricing-head--page">
-              <div>
-                <div className="eyebrow">Deployment &amp; Plans</div>
-                <h2 id="sw-pricing-title">Subscription plans or custom quotation</h2>
-                <p className="muted" style={{ margin: 0 }}>Billed {CYCLES[cycle].label.toLowerCase()} with one-time setup, or request a custom enterprise quote below.</p>
-              </div>
-              <BillingToggle cycle={cycle} onChange={setCycle} plans={plans} id="sw-page-billing" />
-            </div>
-            <PlanGrid product={product} cycle={cycle} gstPercent={gstPercent} />
-            <PaymentNote deliveryDays={product.deliveryDays} />
-
-            {product.comparison?.length > 0 && (
-              <div className="sw-compare" id="compare">
-                <h3>Compare plans</h3>
-                <div className="sw-compare__wrap" tabIndex={0} role="region" aria-label="Plan comparison table">
-                  <table>
-                    <thead>
-                      <tr><th scope="col">Feature</th>{plans.map((p) => <th scope="col" key={p.key} className={p.highlighted ? 'is-featured' : ''}>{p.name}</th>)}</tr>
-                    </thead>
-                    <tbody>
-                      {product.comparison.map((r) => (
-                        <tr key={r.feature}>
-                          <th scope="row">{r.feature}</th>
-                          {plans.map((p, i) => {
-                            const v = r.values?.[['basic', 'advanced', 'pro'].indexOf(p.key)] ?? r.values?.[i] ?? '';
-                            return (
-                              <td key={p.key} className={p.highlighted ? 'is-featured' : ''}>
-                                {v === '✓' ? <><CircleCheck size={18} className="yes" aria-hidden="true" /><span className="visually-hidden">Included</span></>
-                                  : v === '—' || v === '' ? <><span aria-hidden="true" className="no">—</span><span className="visually-hidden">Not included</span></> : v}
-                              </td>
-                            );
-                          })}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
-
-            {product.complianceNote && (
-              <p className="notice sw-compliance"><Info size={16} aria-hidden="true" /> {product.complianceNote}</p>
-            )}
           </div>
         </section>
       )}

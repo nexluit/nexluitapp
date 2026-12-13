@@ -22,6 +22,11 @@ export const PAGES = {
     title: 'Ready-Made Software Products & Platforms | Nexluit Services',
     description: 'Explore Nexluit ready-made B2B platforms: MLM Management Software, Solar Vendor Management, Multivendor E-commerce and E-learning LMS — demo & custom quote available.',
   },
+  pricing: {
+    path: '/pricing',
+    title: 'Software Subscription Plans & Pricing | Nexluit Services',
+    description: 'Monthly and yearly plans for MLM, solar vendor, multivendor e-commerce and e-learning software. Hosting, backups, updates and support included.',
+  },
   portfolio: {
     path: '/portfolio',
     title: 'Portfolio & Solution Architecture | Nexluit Services',
@@ -284,7 +289,7 @@ export const productsMenu = {
   name: 'Products',
   icon: 'Rocket',
   exploreUrl: '/software',
-  exploreLabel: 'Compare all products',
+  exploreLabel: 'See all products',
   description: 'Ready-made, white-label B2B platforms with managed cloud hosting, training and dedicated support.',
   columns: [
     {
@@ -294,37 +299,56 @@ export const productsMenu = {
       links: softwareProducts.map((p) => ({ name: p.name, url: `/software/${p.slug}`, popular: p.slug === 'solar-vendor-management-software' })),
     },
     {
-      title: 'Deployment & Support',
+      title: 'Plans & Support',
       icon: 'ShieldCheck',
-      all: { label: 'Ready-made vs custom', url: '/software#compare' },
+      all: { label: 'See plans and pricing', url: '/pricing' },
       links: [
+        { name: 'Subscription Plans & Pricing', url: '/pricing', popular: true },
         { name: 'Compare Ready-Made vs Custom', url: '/software#compare' },
         { name: 'Request a Live Demo', url: '/talk-to-an-expert' },
-        { name: 'Enterprise & Source-Code Licence', url: '/software#enterprise' },
+        { name: 'Enterprise & Source-Code Licence', url: '/pricing#enterprise' },
       ],
     },
   ],
 };
 
-// Business Services mega-menu merges the 3 regulatory/compliance pillars from the API cleanly.
+// Columns of the Business Services menu, by the subcategory names used in the database.
+// A column can join two subcategories when both live on the same category page.
+const BUSINESS_COLUMNS = [
+  { title: 'Company Registration', from: ['Company & Firm Registration'] },
+  { title: 'Startup & MSME', from: ['Startup & Business Registrations'], icon: 'Rocket' },
+  { title: 'GST', from: ['GST Services'], icon: 'Receipt' },
+  { title: 'Income Tax', from: ['Income Tax Services'], icon: 'Calculator' },
+  { title: 'MCA & Annual Filing', from: ['Annual Compliance'], icon: 'CalendarCheck' },
+  { title: 'NGO, Society & Trust', from: ['NGO Registration'], icon: 'HeartHandshake' },
+  { title: 'FSSAI & Import Export', from: ['FSSAI', 'Import & Export'], each: 2 },
+  { title: 'ISO Certification', from: ['ISO Certification'], icon: 'BadgeCheck' },
+];
+
 export const buildBusinessServicesMenu = (navigation = []) => {
   const compliancePillars = navigation.filter((p) => p.key !== 'technology');
-  const cols = compliancePillars.flatMap((p) =>
-    (p.columns || []).slice(0, 2).map((c) => ({
-      ...c,
-      title: c.title,
-      all: c.all || { label: `View ${c.category?.name || p.name}`, url: c.category ? `/services/${c.category.slug}` : `/services?pillar=${p.key}` },
-    }))
-  );
+  const all = compliancePillars.flatMap((p) => p.columns || []);
+  const cols = BUSINESS_COLUMNS.flatMap(({ title, from, icon, each = 4 }) => {
+    const parts = from.map((name) => all.find((c) => c.title === name)).filter(Boolean);
+    if (!parts.length) return [];
+    const { category } = parts[0];
+    return [{
+      key: title,
+      title,
+      icon: icon || category.icon,
+      links: parts.flatMap((c) => c.links.slice(0, each)),
+      all: { label: 'View all', url: `/services/${category.slug}` },
+    }];
+  });
 
   return {
     key: 'business-services',
     name: 'Business Services',
     icon: 'Building2',
-    exploreUrl: '/services?pillar=registration',
+    exploreUrl: '/services',
     exploreLabel: 'Browse all business services',
     description: 'Company registration, startup & NGO filings, GST, income tax, MCA/ROC compliance, FSSAI and ISO certifications.',
-    columns: cols.length ? cols.slice(0, 4) : [
+    columns: cols.length ? cols : [
       { title: 'Registration & Startups', icon: 'Building2', all: { label: 'View registrations', url: '/services?pillar=registration' }, links: [{ name: 'Business Registration', url: '/services/business-registration' }, { name: 'NGO, Society & Trust', url: '/services/ngo-society-trust' }, { name: 'Startup, MSME & ISO', url: '/services/startup-msme-iso' }] },
       { title: 'Tax & MCA Compliance', icon: 'Receipt', all: { label: 'View tax & MCA', url: '/services?pillar=tax-compliance' }, links: [{ name: 'GST & Income Tax', url: '/services/gst-income-tax' }, { name: 'MCA / ROC Compliance', url: '/services/mca-roc-compliance' }, { name: 'Statutory Compliance Calendar', url: '/compliance-calendar', popular: true }] },
       { title: 'Licences & ISO', icon: 'BadgeCheck', all: { label: 'View licences', url: '/services?pillar=licences-iso' }, links: [{ name: 'FSSAI & Import/Export', url: '/services/fssai-import-export' }, { name: 'Professional Services (CA/CS)', url: '/services/professional-services' }] },
@@ -332,7 +356,20 @@ export const buildBusinessServicesMenu = (navigation = []) => {
   };
 };
 
-// Compatibility helper retained for MobileMenu and AllServices.
+// Small dropdown for everything about the company itself.
+export const companyMenu = {
+  key: 'company',
+  name: 'Company',
+  links: [
+    { name: 'About us', text: 'Who we are and how we work', url: '/about', icon: 'Building2' },
+    { name: 'Portfolio', text: 'Platforms and blueprints', url: '/portfolio', icon: 'Briefcase' },
+    { name: 'Blog', text: 'Business and technology guides', url: '/blog', icon: 'FileText' },
+    { name: 'Compliance calendar', text: 'GST, tax and MCA due dates', url: '/compliance-calendar', icon: 'CalendarCheck' },
+    { name: 'FAQ', text: 'Answers to common questions', url: '/faq', icon: 'MessagesSquare' },
+  ],
+};
+
+// The three large menus, shared by the header and the mobile drawer.
 export const headerMenus = (navigation) => [
   softwareDevelopmentMenu,
   productsMenu,
@@ -346,7 +383,7 @@ export const howItWorks = [
   { title: 'We deliver and support', text: 'We build, file or register on your behalf and guide you on what comes next.' },
 ];
 
-export const BLOG_CATEGORIES = ['Business', 'Startup', 'GST', 'Income Tax', 'MCA', 'Compliance', 'Technology'];
+export const BLOG_CATEGORIES = ['Business', 'Technology'];
 
 export const BRAND = {
   contact: {
@@ -362,7 +399,7 @@ export const BRAND = {
 export const pillarUrl = (key) => {
   if (key === 'technology' || key === 'software-development') return PAGES.softwareDevelopment.path;
   if (key === 'products') return PAGES.software.path;
-  if (key === 'business-services') return '/services?pillar=registration';
+  if (key === 'business-services') return '/services';
   return `/services?pillar=${key}`;
 };
 

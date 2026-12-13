@@ -24,6 +24,7 @@ globalThis.__SITE_URL__ = siteUrl;
 
 const { PAGES, BRAND, softwareSolutions, softwareProcess, softwareFaqs, softwareValues, aiUses, values, ENGINEERING_BLUEPRINTS } = await import('../src/utils/siteContent.js');
 const { organizationSchema, websiteSchema, breadcrumbSchema, serviceSchema, faqSchema } = await import('../src/utils/schema.js');
+const { getBillingFaqs } = await import('../src/utils/billingFaqs.js');
 const data = (name) => import(`../../server/seed/data/${name}.js`);
 const [{ default: categories }, { default: catalogue }, { buildContent }, { homeFaqs }, { default: products }, { default: blogs }, { serviceSeoTitle }] =
   await Promise.all(['categories', 'services', 'content', 'faqs', 'software', 'blogs', 'seoTitle'].map(data));
@@ -37,7 +38,7 @@ const faqHtml = (faqs = []) => faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${
 const toFaqs = (rows) => rows.map(([question, answer]) => ({ question, answer }));
 const crumbs = (...items) => [{ label: 'Home', to: '/' }, ...items];
 
-const nav = [['/', 'Home'], ['/software-development', 'Software Development'], ['/software', 'Products'], ['/services', 'Business Services'], ['/portfolio', 'Portfolio'], ['/about', 'About'], ['/blog', 'Blog'], ['/contact', 'Contact']];
+const nav = [['/', 'Home'], ['/software-development', 'Software Development'], ['/software', 'Products'], ['/services', 'Business Services'], ['/pricing', 'Pricing'], ['/portfolio', 'Portfolio'], ['/about', 'About'], ['/blog', 'Blog'], ['/contact', 'Contact']];
 const template = await readFile(path.join(dist, 'index.html'), 'utf8');
 
 const render = ({ path: route, title, description, h1, lead, body = '', schema = [], type = 'website', noindex = false }) => {
@@ -74,6 +75,9 @@ const general = toFaqs(homeFaqs);
 const org = organizationSchema({ contact: BRAND.contact, social: BRAND.social });
 const { phone, email, addressIndia } = BRAND.contact;
 
+const billingFaqs = getBillingFaqs({ onlinePayments: false, gstPercent: 0 });
+const inr = (n) => `₹${n.toLocaleString('en-IN')}`;
+
 const pages = [
   {
     ...PAGES.home, h1: 'Software engineered to run your business',
@@ -85,6 +89,11 @@ const pages = [
     ...PAGES.softwareDevelopment, h1: 'Custom software engineered around your business workflow',
     schema: [breadcrumbSchema(crumbs({ label: 'Software Development', to: PAGES.softwareDevelopment.path })), serviceSchema({ name: 'Custom software development', shortDescription: PAGES.softwareDevelopment.description, subcategory: 'Software engineering' }, PAGES.softwareDevelopment.path), faqSchema(softwareFaqs)],
     body: section('What we design and engineer', solutionLinks) + section('AI automation solutions', aiLinks) + section('How a custom project runs', pairs(softwareProcess)) + section('Questions', faqHtml(softwareFaqs)),
+  },
+  {
+    ...PAGES.pricing, h1: 'Plans that grow with your business',
+    schema: [breadcrumbSchema(crumbs({ label: 'Pricing', to: PAGES.pricing.path })), faqSchema(billingFaqs)],
+    body: products.map((p) => section(p.name, list(p.plans.map((x) => `<strong>${esc(x.name)}</strong>: ${inr(x.monthlyPrice)} a month or ${inr(x.yearlyPrice)} a year, plus ${inr(x.setupFee)} one-time setup`)) + `<p>${link(`/software/${p.slug}`, `${p.name} features`)}</p>`)).join('') + section('Billing questions', faqHtml(billingFaqs)),
   },
   {
     ...PAGES.portfolio, h1: 'Engineering blueprints & platform systems',

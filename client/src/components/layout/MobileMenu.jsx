@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { ChevronDown, Search, X, Phone, Mail } from 'lucide-react';
 import Logo from './Logo.jsx';
 import useLockBodyScroll from '../../hooks/useLockBodyScroll.js';
-import { headerMenus, pillarUrl, telHref, waLink } from '../../utils/siteContent.js';
+import { companyMenu, headerMenus, pillarUrl, telHref, waLink } from '../../utils/siteContent.js';
 import WhatsAppIcon from '../shared/WhatsAppIcon.jsx';
 import SocialLinks from '../shared/SocialLinks.jsx';
 
@@ -48,12 +48,17 @@ export default function MobileMenu({ open, onClose, navigation, settings, onSear
               )}
             </div>
           )))}
-          <Link className="m-link" to="/portfolio" onClick={onClose}>Portfolio</Link>
-          <Link className="m-link" to="/services" onClick={onClose}>All Business Services</Link>
-          <Link className="m-link" to="/compliance-calendar" onClick={onClose}>Compliance Calendar</Link>
-          <Link className="m-link" to="/blog" onClick={onClose}>Blog</Link>
-          <Link className="m-link" to="/faq" onClick={onClose}>FAQ</Link>
-          <Link className="m-link" to="/about" onClick={onClose}>About</Link>
+          <Link className="m-link" to="/pricing" onClick={onClose}>Pricing</Link>
+          <div className="m-acc">
+            <button type="button" className="m-acc__btn" aria-expanded={expanded === 'company'} aria-controls="m-company" onClick={() => setExpanded(expanded === 'company' ? null : 'company')}>
+              {companyMenu.name} <ChevronDown size={18} aria-hidden="true" />
+            </button>
+            {expanded === 'company' && (
+              <div className="m-acc__panel" id="m-company">
+                <div className="m-acc__group"><ul>{companyMenu.links.map((l) => <li key={l.url}><Link to={l.url} onClick={onClose}>{l.name}</Link></li>)}</ul></div>
+              </div>
+            )}
+          </div>
           <Link className="m-link" to="/contact" onClick={onClose}>Contact</Link>
         </div>
         <div className="drawer__foot">

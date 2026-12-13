@@ -56,8 +56,9 @@ export default function Footer() {
             <h3>Company</h3>
             <ul>
               <li><Link to="/" onClick={() => window.scrollTo({ top: 0 })}>Home</Link></li>
-              <li><Link to="/portfolio">Portfolio &amp; Architecture</Link></li>
+              <li><Link to="/pricing">Plans &amp; pricing</Link></li>
               <li><Link to="/about">About us</Link></li>
+              <li><Link to="/portfolio">Portfolio</Link></li>
               <li><Link to="/blog">Blog</Link></li>
               <li><Link to="/faq">FAQ</Link></li>
               <li><Link to="/contact">Contact</Link></li>

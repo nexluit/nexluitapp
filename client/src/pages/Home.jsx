@@ -5,8 +5,6 @@ import SoftwareShowcase from '../components/software/SoftwareShowcase.jsx';
 import {
   DivisionsSection,
   CustomSoftwareSection,
-  IndustrySolutionsSection,
-  PortfolioPreviewSection,
   ProcessSection,
   WhyNexluit,
   ComplianceDivisionSection,
@@ -33,9 +31,7 @@ export default function Home() {
       <DivisionsSection />
       <SoftwareShowcase dark />
       <CustomSoftwareSection />
-      <IndustrySolutionsSection />
       <AiShowcase />
-      <PortfolioPreviewSection />
       <ProcessSection />
       <WhyNexluit />
       <ComplianceDivisionSection />

@@ -4,10 +4,10 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, CalendarCheck, Check, Star } from 'lucide-react';
 import Icon from '../../utils/icons.jsx';
 import SectionHead from '../shared/SectionHead.jsx';
-import FAQSection from '../shared/FAQSection.jsx';
+import Accordion from '../ui/Accordion.jsx';
 import ConsultationForm from '../forms/ConsultationForm.jsx';
 import {
-  DIVISIONS, INDUSTRIES, ENGINEERING_BLUEPRINTS,
+  DIVISIONS, INDUSTRIES,
   softwareFaqs, softwareProcess, softwareSolutions, softwareValues,
 } from '../../utils/siteContent.js';
 import { assetUrl } from '../../utils/format.js';
@@ -142,38 +142,6 @@ export function IndustrySolutionsSection() {
   );
 }
 
-export function PortfolioPreviewSection() {
-  return (
-    <section className="section section--alt" aria-labelledby="portfolio-preview-title">
-      <div className="container">
-        <SectionHead
-          id="portfolio-preview-title"
-          eyebrow="Platform Architecture"
-          title="Solution blueprints we deploy and customize"
-          lead="Review the core architectures powering our ready-made platforms and custom software engagements."
-          action={<Link to="/portfolio" className="btn btn--secondary">View full portfolio</Link>}
-        />
-        <div className="pf-grid">
-          {ENGINEERING_BLUEPRINTS.slice(0, 4).map((b) => (
-            <article key={b.slug} className="pf-card">
-              <div className="pf-card__meta">
-                <span className="badge">{b.category}</span>
-                <Link to={b.to} className="link-arrow">View platform <ArrowRight size={14} aria-hidden="true" /></Link>
-              </div>
-              <h3>{b.title}</h3>
-              <p><strong>Challenge:</strong> {b.problem}</p>
-              <p><strong>Architecture:</strong> {b.solution}</p>
-              <ul className="pf-tags">
-                {b.stack.map((t) => <li key={t}>{t}</li>)}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function ProcessSection() {
   return (
     <section className="section section--navy" aria-labelledby="flow-title">
@@ -271,12 +239,12 @@ export function HomeFaqs() {
   return (
     <section className="section" aria-label="Frequently asked questions">
       <div className="container home-faq">
-        <h2>Common questions</h2>
+        <h2>Frequently asked questions</h2>
         <div className="faq-tabs" role="group" aria-label="FAQ category">
           <button type="button" className="chip" aria-pressed={tab === 'software'} onClick={() => setTab('software')}>Software &amp; AI</button>
           <button type="button" className="chip" aria-pressed={tab === 'compliance'} onClick={() => setTab('compliance')}>Registration &amp; Compliance</button>
         </div>
-        <FAQSection faqs={activeFaqs} id="home-faq" />
+        <Accordion key={tab} items={activeFaqs} />
         <Link to="/faq" className="link-arrow">See all FAQs <ArrowRight size={16} aria-hidden="true" /></Link>
       </div>
     </section>

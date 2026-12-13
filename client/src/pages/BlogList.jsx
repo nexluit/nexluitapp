@@ -10,7 +10,8 @@ import { PAGES, BLOG_CATEGORIES } from '../utils/siteContent.js';
 
 export default function BlogList() {
   const [params, setParams] = useSearchParams();
-  const category = params.get('category') || '';
+  const requested = params.get('category');
+  const category = BLOG_CATEGORIES.includes(requested) ? requested : ''; // old category links show every article
   const page = Number(params.get('page')) || 1;
   const { data, loading, error, reload } = useFetch(() => getBlogs({ category: category || undefined, page, limit: 9 }), [category, page]);
 
@@ -28,7 +29,7 @@ export default function BlogList() {
         <div className="container">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Blog' }]} />
           <h1>Knowledge centre</h1>
-          <p className="lead">Plain-language guides on registration, tax, compliance, legal and technology topics.</p>
+          <p className="lead">Plain-language guides on running a business and choosing the right technology.</p>
         </div>
       </section>
       <section className="section" style={{ paddingTop: 40 }}>
@@ -39,7 +40,11 @@ export default function BlogList() {
           </div>
           {loading && <CardSkeletons count={6} height={220} />}
           {error && <ErrorState message={error.message} onRetry={reload} />}
-          {data && !data.data.length && <EmptyState title="No articles yet" text="New guides are on the way. Check back soon." />}
+          {data && !data.data.length && (
+            <EmptyState title={category ? `No ${category.toLowerCase()} articles yet` : 'No articles yet'} text="New guides are on the way.">
+              {category && <button type="button" className="btn btn--secondary" onClick={() => update({ category: '', page: '' })}>See all articles</button>}
+            </EmptyState>
+          )}
           {data?.data?.length > 0 && (
             <>
               <div className="grid grid-3">{data.data.map((p) => <BlogCard key={p._id} post={p} />)}</div>

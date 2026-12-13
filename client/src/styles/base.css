@@ -33,8 +33,10 @@ ul, ol { margin: 0; padding: 0; }
 .section--dark { background: var(--navy); color: #cbd5e1; }
 .section--dark h2, .section--dark h3 { color: #ffffff; }
 .section--dark .lead { color: #cbd5e1; }
-.section--dark .eyebrow { color: #93c5fd; }
+.section--dark .eyebrow, .section--navy .eyebrow { color: #93c5fd; }
 .section--dark .eyebrow::before { background: #3b82f6; }
+/* Two plain sections in a row share one gap instead of stacking both paddings. */
+.section:not([class*='section--']) + .section:not([class*='section--']) { padding-top: 0; }
 @media (max-width: 1023px) { .section { padding: var(--sp-8) 0; } }
 @media (max-width: 767px) { .section { padding: var(--sp-7) 0; } }
 
@@ -45,7 +47,8 @@ ul, ol { margin: 0; padding: 0; }
 }
 .eyebrow::before { content: ''; width: 18px; height: 2px; border-radius: 2px; background: var(--electric); }
 
-.lead { font-size: var(--fs-md); color: var(--text-secondary); max-width: 680px; }
+.lead { font-size: var(--fs-md); color: var(--text-secondary); max-width: 680px; text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
 
 .muted { color: var(--text-muted); }
 .small { font-size: var(--fs-sm); }

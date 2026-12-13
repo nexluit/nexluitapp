@@ -19,6 +19,7 @@ const BlogPost = lazy(() => import('./pages/BlogPost.jsx'));
 const Legal = lazy(() => import('./pages/Legal.jsx'));
 const SoftwareCatalog = lazy(() => import('./pages/SoftwareCatalog.jsx'));
 const SoftwareDevelopment = lazy(() => import('./pages/SoftwareDevelopment.jsx'));
+const Pricing = lazy(() => import('./pages/Pricing.jsx'));
 const Portfolio = lazy(() => import('./pages/Portfolio.jsx'));
 const SoftwareProduct = lazy(() => import('./pages/SoftwareProduct.jsx'));
 const SoftwareCheckout = lazy(() => import('./pages/SoftwareCheckout.jsx'));
@@ -36,6 +37,7 @@ export default function App() {
           <Route path="services/:categorySlug/:serviceSlug" element={<Service />} />
           <Route path="custom-software-development" element={<Navigate to="/software-development" replace />} />
           <Route path="software-development" element={<SoftwareDevelopment />} />
+          <Route path="pricing" element={<Pricing />} />
           <Route path="portfolio" element={<Portfolio />} />
           <Route path="software" element={<SoftwareCatalog />} />
           <Route path="software/order/:reference" element={<SoftwareOrder />} />

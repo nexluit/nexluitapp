@@ -3,6 +3,7 @@ import { ArrowRight, Check, Layers } from 'lucide-react';
 import Seo from '../components/shared/Seo.jsx';
 import Breadcrumbs from '../components/layout/Breadcrumbs.jsx';
 import SectionHead from '../components/shared/SectionHead.jsx';
+import { IndustrySolutionsSection } from '../components/home/HomeSections.jsx';
 import CTABanner from '../components/shared/CTABanner.jsx';
 import { PAGES, ENGINEERING_BLUEPRINTS, customDeliveryLifecycle } from '../utils/siteContent.js';
 import { breadcrumbSchema } from '../utils/schema.js';
@@ -96,6 +97,8 @@ export default function Portfolio() {
           </div>
         </div>
       </section>
+
+      <IndustrySolutionsSection />
 
       <section className="section">
         <div className="container">

@@ -1,6 +1,10 @@
 import mongoose from 'mongoose';
 
-export const BLOG_CATEGORIES = ['Business', 'Startup', 'GST', 'Income Tax', 'MCA', 'Compliance', 'Technology'];
+export const BLOG_CATEGORIES = ['Business', 'Technology'];
+// Used by older articles. Still valid in the database, shown on the site as Business.
+const LEGACY_CATEGORIES = ['Startup', 'GST', 'Income Tax', 'MCA', 'Compliance'];
+export const displayCategory = (category) => (category === 'Technology' ? 'Technology' : 'Business');
+export const categoryFilter = (category) => (category === 'Technology' ? 'Technology' : { $ne: 'Technology' });
 
 const blogSchema = new mongoose.Schema(
   {
@@ -9,7 +13,7 @@ const blogSchema = new mongoose.Schema(
     excerpt: { type: String, trim: true, maxlength: 400 },
     content: { type: String, default: '' },
     featuredImage: { url: String, alt: String },
-    category: { type: String, enum: BLOG_CATEGORIES, default: 'Business' },
+    category: { type: String, enum: [...BLOG_CATEGORIES, ...LEGACY_CATEGORIES], default: 'Business' },
     tags: [String],
     author: { type: String, default: 'Nexluit Services Team' },
     relatedServices: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Service' }],

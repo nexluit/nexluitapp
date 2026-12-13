@@ -5,10 +5,11 @@ import { pillarUrl, telHref } from '../../utils/siteContent.js';
 
 const MAX_LINKS = 7;
 
+// Opened on hover by Header.jsx; hoverProps keep it open while the pointer is inside.
 // One full-width panel for a navigation pillar: brand rail + subcategory columns + help strip.
-export default function MegaMenu({ pillar, id, phone, onNavigate, onTalk }) {
+export default function MegaMenu({ pillar, id, phone, onNavigate, onTalk, hoverProps }) {
   return (
-    <div className="mega" id={id} role="region" aria-label={`${pillar.name} services`}>
+    <div className="mega" id={id} role="region" aria-label={`${pillar.name} menu`} {...hoverProps}>
       <div className="container mega__inner">
         <aside className="mega__intro">
           <span className="mega__intro-icon"><Icon name={pillar.icon} size={24} /></span>
@@ -27,7 +28,7 @@ export default function MegaMenu({ pillar, id, phone, onNavigate, onTalk }) {
         </aside>
 
         <div className="mega__main">
-          <div className="mega__cols">
+          <div className={`mega__cols ${pillar.columns.length > 4 ? 'mega__cols--dense' : pillar.columns.length === 2 ? 'mega__cols--pair' : ''}`}>
             {pillar.columns.map((col) => (
               <div className="mega__col" key={col.key || col.title}>
                 <h3>

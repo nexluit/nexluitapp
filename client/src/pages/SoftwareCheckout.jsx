@@ -154,7 +154,7 @@ export default function SoftwareCheckout() {
                   <input id="acceptTerms" type="checkbox" checked={values.acceptTerms} onChange={(e) => setField('acceptTerms', e.target.checked)}
                     aria-invalid={errors.acceptTerms ? 'true' : undefined} aria-describedby={errors.acceptTerms ? 'acceptTerms-error' : undefined} />
                   <span>
-                    I agree to the <Link to="/terms" target="_blank">Terms of Use</Link> and <Link to="/refund-policy" target="_blank">Refund Policy</Link>, and
+                    I agree to the <Link to="/terms" target="_blank">Terms of Use</Link> and <Link to="/refund-policy" target="_blank">Refund Policy</Link>, and{' '}
                     {onlinePayments ? 'I authorise automatic renewal' : 'I understand the plan renews by payment link'} at {formatRupees(price.recurringTotal, true)} per {CYCLES[cycle].per} until I cancel.
                   </span>
                 </label>

@@ -1,6 +1,8 @@
 /* ---------- Shared accents & colour tones ---------- */
 .text-gradient { color: var(--primary); }
-.btn--glow { background: var(--electric); color: #fff; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3); }
+/* Main action. Same blue as .btn--primary on light pages, brighter on navy heroes. */
+.btn--glow { background: var(--primary); color: #fff; box-shadow: var(--shadow-xs); }
+.sw-hero .btn--glow, .dk-hero .btn--glow { background: var(--electric); }
 .btn--glow:hover { background: var(--primary-hover); }
 .btn svg { flex-shrink: 0; }
 
@@ -93,7 +95,7 @@
 @media (max-width: 559px) { .div-card__list { grid-template-columns: 1fr; } }
 
 /* ---------- AI Showcase ---------- */
-#ai, #ready-made, #custom { scroll-margin-top: calc(var(--header-h) + 12px); }
+#ai, #ready-made, #custom, #compare, #enterprise, #pricing, #plans { scroll-margin-top: calc(var(--header-h) + 12px); }
 .ai { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--sp-6); align-items: stretch; }
 .ai__tabs { display: grid; grid-auto-rows: 1fr; gap: var(--sp-3); }
 .ai__tabs button {
@@ -170,10 +172,13 @@
 .section--navy .lead { color: #cbd5e1; }
 .flow { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-5); }
 .flow li { position: relative; }
-.flow li:not(:last-child)::before { content: ''; position: absolute; left: 54px; right: -14px; top: 20px; height: 1px; background: rgba(255, 255, 255, 0.2); }
-.flow__num { width: 42px; height: 42px; display: grid; place-items: center; margin-bottom: var(--sp-4); border-radius: var(--radius); font-weight: 800; color: #fff; background: var(--electric); }
+.flow li:not(:last-child)::before { content: ''; position: absolute; left: 54px; right: -14px; top: 20px; height: 1px; background: var(--border-strong); }
+.section--navy .flow li:not(:last-child)::before { background: rgba(255, 255, 255, 0.2); }
+.flow__num { width: 42px; height: 42px; display: grid; place-items: center; margin-bottom: var(--sp-4); border-radius: var(--radius); font-weight: 800; color: #fff; background: var(--primary); }
+.section--navy .flow__num { background: var(--electric); }
 .flow h3 { font-size: 1.0625rem; margin-bottom: 6px; }
-.flow p { margin: 0; font-size: var(--fs-sm); color: #cbd5e1; }
+.flow p { margin: 0; font-size: var(--fs-sm); color: var(--text-secondary); }
+.section--navy .flow p { color: #cbd5e1; }
 @media (max-width: 1023px) {
   .flow { grid-template-columns: 1fr; gap: 0; }
   .flow li { display: grid; grid-template-columns: 42px 1fr; column-gap: var(--sp-4); padding-bottom: var(--sp-5); }

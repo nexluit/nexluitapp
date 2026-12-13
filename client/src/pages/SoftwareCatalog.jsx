@@ -1,4 +1,5 @@
 // The one software page: ready-made platforms, AI and custom builds.
+import { Link } from 'react-router-dom';
 import { Check } from 'lucide-react';
 import Seo from '../components/shared/Seo.jsx';
 import Breadcrumbs from '../components/layout/Breadcrumbs.jsx';
@@ -8,12 +9,10 @@ import LeadForm from '../components/forms/LeadForm.jsx';
 import MobileStickyCTA from '../components/layout/MobileStickyCTA.jsx';
 import AiShowcase from '../components/home/AiShowcase.jsx';
 import { SolutionGrid, ProcessSteps } from '../components/home/HomeSections.jsx';
-import { IncludedGrid, SubscriptionSteps, EnterpriseBand } from '../components/software/SoftwareUI.jsx';
 import { SoftwareCards } from '../components/software/SoftwareShowcase.jsx';
 import { PAGES, softwareFaqs, softwareProducts } from '../utils/siteContent.js';
 import useFetch from '../hooks/useFetch.js';
 import { getSoftwareList } from '../api/index.js';
-import { getBillingFaqs, useBillingConfig } from '../utils/software.js';
 import { breadcrumbSchema, faqSchema, serviceSchema, SITE_URL } from '../utils/schema.js';
 
 const SERVICE = { slug: 'custom-web-application', name: 'Custom software development' };
@@ -30,7 +29,6 @@ const COMPARE = [
 
 export default function SoftwareCatalog() {
   const { data } = useFetch(getSoftwareList, [], { cacheKey: 'software-list' });
-  const billingFaqs = getBillingFaqs(useBillingConfig());
   const products = data || softwareProducts; // the static list keeps the page useful if the API is slow or down
 
   const listSchema = products.length ? {
@@ -45,7 +43,7 @@ export default function SoftwareCatalog() {
         breadcrumbSchema(CRUMBS),
         listSchema,
         serviceSchema({ name: 'Custom and AI-powered software development', shortDescription: PAGES.software.description, subcategory: 'Software development' }, PAGES.software.path),
-        faqSchema([...softwareFaqs, ...billingFaqs]),
+        faqSchema(softwareFaqs),
       ]} />
 
       <section className="svc-hero">
@@ -73,9 +71,9 @@ export default function SoftwareCatalog() {
       </section>
 
       {products.length > 0 && (
-        <section className="section" id="ready-made" aria-labelledby="sw-list-title">
+        <section className="section section--alt" id="ready-made" aria-labelledby="sw-list-title">
           <div className="container">
-            <SectionHead id="sw-list-title" title="Ready-made platforms" lead="Choose a monthly or yearly plan. We set everything up, and a demo is free on request." />
+            <SectionHead id="sw-list-title" title="Ready-made platforms" lead="Choose a monthly or yearly plan. We set everything up, and a demo is free on request." action={<Link to="/pricing" className="btn btn--secondary">Compare plans and pricing</Link>} />
             <SoftwareCards products={products} />
           </div>
         </section>
@@ -83,7 +81,7 @@ export default function SoftwareCatalog() {
 
       <AiShowcase />
 
-      <section className="section" id="custom" aria-labelledby="build-title">
+      <section className="section section--alt" id="custom" aria-labelledby="build-title">
         <div className="container">
           <SectionHead id="build-title" title="Custom software we build" lead="Pick the closest match to see features, process and common questions." />
           <SolutionGrid />
@@ -97,7 +95,7 @@ export default function SoftwareCatalog() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="cmp-title">
+      <section className="section" id="compare" aria-labelledby="cmp-title">
         <div className="container">
           <SectionHead id="cmp-title" title="Which one is right for you?" lead="It depends on how standard your process is." />
           <div className="sw-compare__wrap" tabIndex={0} role="region" aria-label="Ready-made and custom software compared">
@@ -109,22 +107,10 @@ export default function SoftwareCatalog() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="sw-how-title">
+      <section className="section section--alt" aria-label="Questions">
         <div className="container">
-          <SectionHead id="sw-how-title" title="How ready-made plans work" lead="Subscribe, let us set it up, and go live." />
-          <SubscriptionSteps />
-          <IncludedGrid />
-        </div>
-      </section>
-
-      <section className="section" id="enterprise" aria-label="Enterprise licence, demo and questions">
-        <div className="container">
-          <EnterpriseBand />
           <div className="sw-faq">
             <FAQSection faqs={softwareFaqs} title="Software and AI questions" id="sw-faq" />
-          </div>
-          <div className="sw-faq">
-            <FAQSection faqs={billingFaqs} title="Billing and subscription questions" id="sw-billing-faq" />
           </div>
         </div>
       </section>

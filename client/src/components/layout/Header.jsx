@@ -3,11 +3,26 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, Search, Phone, Mail } from 'lucide-react';
 import Logo from './Logo.jsx';
 import MegaMenu from './MegaMenu.jsx';
+import Icon from '../../utils/icons.jsx';
 import MobileMenu from './MobileMenu.jsx';
 import SearchModal from './SearchModal.jsx';
 import { useSite } from '../../context/SiteContext.jsx';
 import { useConsultation } from '../forms/ConsultationProvider.jsx';
-import { headerMenus, pillarUrl, telHref } from '../../utils/siteContent.js';
+import { companyMenu, headerMenus, pillarUrl, telHref } from '../../utils/siteContent.js';
+
+// Hover timing: a short delay before opening, so crossing the bar does not flash menus, and a longer one
+// before closing, so the pointer can travel down to the panel.
+const OPEN_DELAY = 90;
+const SWITCH_DELAY = 130;
+const CLOSE_DELAY = 220;
+
+const linkClass = ({ isActive }) => `nav__link ${isActive ? 'nav__link--active' : ''}`;
+const sectionOf = (path) => {
+  if (path.startsWith('/software-development') || path.startsWith('/services/website-app-development')) return 'software-development';
+  if (path.startsWith('/software')) return 'products';
+  if (path.startsWith('/services')) return 'business-services';
+  return companyMenu.links.some((l) => path.startsWith(l.url)) ? 'company' : null;
+};
 
 export default function Header() {
   const { navigation, settings } = useSite();
@@ -17,10 +32,12 @@ export default function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef(null);
+  const timer = useRef(null);
+  const hovered = useRef(null); // menu the mouse is on; stays null for touch and keyboard
   const location = useLocation();
 
   // Close menus on route change
-  useEffect(() => { setOpenKey(null); setMobileOpen(false); }, [location.pathname, location.search, location.hash]);
+  useEffect(() => { clearTimeout(timer.current); setOpenKey(null); setMobileOpen(false); }, [location.pathname, location.search, location.hash]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -50,7 +67,37 @@ export default function Header() {
   const menus = headerMenus(navigation);
   const openPillar = menus.find((p) => p.key === openKey);
   const talk = () => { setOpenKey(null); openConsultation(); };
-  const toggleMenu = (key) => setOpenKey((prev) => (prev === key ? null : key));
+
+  // Mouse: menus follow the pointer. Touch and keyboard keep using tap, Enter and Escape.
+  const schedule = (key, delay) => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpenKey(key), delay); };
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const onMouse = (fn) => (e) => { if (e.pointerType === 'mouse') fn(); };
+  const hoverMenu = (key) => ({
+    onPointerEnter: onMouse(() => { hovered.current = key; schedule(key, openKey ? SWITCH_DELAY : OPEN_DELAY); }),
+    onPointerLeave: onMouse(() => { hovered.current = null; schedule(null, CLOSE_DELAY); }),
+  });
+  const hoverPanel = {
+    onPointerEnter: onMouse(() => clearTimeout(timer.current)),
+    onPointerLeave: onMouse(() => schedule(null, CLOSE_DELAY)),
+  };
+  // A mouse click on a menu that hover already opened keeps it open instead of closing it.
+  const clickMenu = (key) => (e) => {
+    clearTimeout(timer.current);
+    const byMouse = e.detail !== 0 && hovered.current === key;
+    setOpenKey((prev) => (prev === key && !byMouse ? null : key));
+  };
+  const activeSection = sectionOf(location.pathname);
+  const trigger = (key, name) => (
+    <button
+      type="button"
+      className={`nav__trigger ${activeSection === key ? 'nav__trigger--active' : ''}`}
+      aria-expanded={openKey === key}
+      aria-controls={`mega-${key}`}
+      onClick={clickMenu(key)}
+    >
+      <span>{name}</span> <ChevronDown size={15} className="nav__chev" aria-hidden="true" />
+    </button>
+  );
 
   return (
     <>
@@ -67,33 +114,38 @@ export default function Header() {
         </div>
       </div>
 
-      <header ref={headerRef} className={`header ${scrolled ? 'header--scrolled' : ''} ${openPillar ? 'header--mega' : ''}`}>
+      <header ref={headerRef} className={`header ${scrolled ? 'header--scrolled' : ''} ${openKey ? 'header--mega' : ''}`}>
         <div className="container header__inner">
           <Logo />
           <nav className="nav" aria-label="Main">
             <ul className="nav__list">
               <li>
-                <NavLink className={({ isActive }) => `nav__link ${isActive ? 'nav__link--active' : ''}`} to="/" end onClick={() => window.scrollTo({ top: 0 })}>Home</NavLink>
+                <NavLink className={linkClass} to="/" end onClick={() => window.scrollTo({ top: 0 })}>Home</NavLink>
               </li>
               {menus.map((p) => (p.columns?.length ? (
-                <li key={p.key}>
-                  <button
-                    type="button"
-                    className="nav__trigger"
-                    aria-expanded={openKey === p.key}
-                    aria-controls={`mega-${p.key}`}
-                    onClick={() => toggleMenu(p.key)}
-                  >
-                    <span>{p.name}</span> <ChevronDown size={15} className="nav__chev" aria-hidden="true" />
-                  </button>
-                </li>
+                <li key={p.key} {...hoverMenu(p.key)}>{trigger(p.key, p.name)}</li>
               ) : (
                 <li key={p.key}><Link className="nav__link" to={pillarUrl(p.key)}>{p.name}</Link></li>
               )))}
-              <li><NavLink className={({ isActive }) => `nav__link ${isActive ? 'nav__link--active' : ''}`} to="/portfolio">Portfolio</NavLink></li>
-              <li><NavLink className={({ isActive }) => `nav__link ${isActive ? 'nav__link--active' : ''}`} to="/about">About</NavLink></li>
-              <li><NavLink className={({ isActive }) => `nav__link ${isActive ? 'nav__link--active' : ''}`} to="/blog">Blog</NavLink></li>
-              <li><NavLink className={({ isActive }) => `nav__link ${isActive ? 'nav__link--active' : ''}`} to="/contact">Contact</NavLink></li>
+              <li><NavLink className={linkClass} to="/pricing">Pricing</NavLink></li>
+              <li {...hoverMenu('company')}>
+                {trigger('company', companyMenu.name)}
+                {openKey === 'company' && (
+                  <div className="nav-drop" id="mega-company">
+                    <ul>
+                      {companyMenu.links.map((l) => (
+                        <li key={l.url}>
+                          <Link to={l.url} onClick={() => setOpenKey(null)}>
+                            <span className="nav-drop__icon"><Icon name={l.icon} size={17} /></span>
+                            <span><strong>{l.name}</strong><small>{l.text}</small></span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </li>
+              <li><NavLink className={linkClass} to="/contact">Contact</NavLink></li>
             </ul>
           </nav>
           <div className="header__actions">
@@ -107,7 +159,7 @@ export default function Header() {
           </div>
         </div>
         {openPillar && (
-          <MegaMenu pillar={openPillar} id={`mega-${openPillar.key}`} phone={settings?.contact?.phone} onNavigate={() => setOpenKey(null)} onTalk={talk} />
+          <MegaMenu pillar={openPillar} id={`mega-${openPillar.key}`} phone={settings?.contact?.phone} onNavigate={() => setOpenKey(null)} onTalk={talk} hoverProps={hoverPanel} />
         )}
       </header>
       {openPillar && <div className="mega-backdrop" aria-hidden="true" onClick={() => setOpenKey(null)} />}

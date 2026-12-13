@@ -1,6 +1,6 @@
 // Building blocks shared by the homepage software section, the catalogue and the product pages.
 import { Link } from 'react-router-dom';
-import { Check, Cloud, DatabaseBackup, RefreshCw, Palette, Headset, KeyRound, Code2, PlayCircle, ArrowRight, Sparkles, ShieldCheck } from 'lucide-react';
+import { Check, CircleCheck, Cloud, DatabaseBackup, RefreshCw, Palette, Headset, KeyRound, Code2, PlayCircle, ArrowRight, Sparkles, ShieldCheck } from 'lucide-react';
 import { CYCLES, priceFor, formatRupees, subscribeUrl, yearlySavingPercent, included, getSteps, useBillingConfig } from '../../utils/software.js';
 import { useConsultation } from '../forms/ConsultationProvider.jsx';
 
@@ -29,20 +29,22 @@ export function PlanCard({ product, plan, cycle, gstPercent, compact = false }) 
       <h3 id={`plan-${product.slug}-${plan.key}`} className="sw-plan__name">{plan.name}</h3>
       {plan.tagline && <p className="sw-plan__tagline">{plan.tagline}</p>}
       <div className="sw-plan__price">
-        <strong>{formatRupees(p.recurring)}</strong>
-        <span>/{CYCLES[cycle].per}</span>
+        <strong>{formatRupees(p.monthlyEquivalent)}</strong>
+        <span>/month</span>
       </div>
       <p className="sw-plan__meta">
         {cycle === 'yearly'
-          ? <>≈ {formatRupees(p.monthlyEquivalent)}/month · <span className="sw-plan__saving">you save {formatRupees(p.yearlySaving)}</span></>
-          : <>or {formatRupees(plan.yearlyPrice)}/year (2 months free)</>}
+          ? <>Billed {formatRupees(p.recurring)} a year{p.yearlySaving > 0 && <> · <span className="sw-plan__saving">save {formatRupees(p.yearlySaving)}</span></>}</>
+          : 'Billed every month'}
       </p>
-      <p className="sw-plan__setup">
-        {p.setupFee > 0 ? <>+ {formatRupees(p.setupFee)} one-time setup</> : 'No setup fee'}
-        {gstPercent > 0 && <> · prices + {gstPercent}% GST</>}
-      </p>
-      <Link to={subscribeUrl(product.slug, plan.key, cycle)} className={`btn btn--block ${plan.highlighted ? 'btn--glow' : 'btn--primary'}`}>
-        Subscribe to {plan.name}
+      <dl className="sw-plan__cost">
+        <div><dt>One-time setup</dt><dd>{p.setupFee > 0 ? formatRupees(p.setupFee) : 'Free'}</dd></div>
+        {gstPercent > 0 && <div><dt>GST ({gstPercent}%)</dt><dd>{formatRupees(p.recurringTax + p.setupTax, true)}</dd></div>}
+        <div className="sw-plan__first"><dt>First payment</dt><dd>{formatRupees(p.firstPayment, true)}</dd></div>
+        <div><dt>Then every {CYCLES[cycle].per}</dt><dd>{formatRupees(p.recurringTotal, true)}</dd></div>
+      </dl>
+      <Link to={subscribeUrl(product.slug, plan.key, cycle)} className={`btn btn--block ${plan.highlighted ? 'btn--primary' : 'btn--secondary'}`}>
+        Choose {plan.name}
       </Link>
       <ul className="sw-plan__features">
         {features.map((f) => <li key={f}><Check size={16} aria-hidden="true" />{f}</li>)}
@@ -59,6 +61,41 @@ export function PlanGrid({ product, cycle, gstPercent, compact }) {
   return (
     <div className={`sw-plans sw-plans--${product.plans.length}`}>
       {product.plans.map((plan) => <PlanCard key={plan.key} product={product} plan={plan} cycle={cycle} gstPercent={gstPercent} compact={compact} />)}
+    </div>
+  );
+}
+
+const PLAN_KEYS = ['basic', 'advanced', 'pro'];
+
+export function PlanComparison({ product }) {
+  const plans = product.plans || [];
+  if (!product.comparison?.length || !plans.length) return null;
+  return (
+    <div className="sw-compare" id="compare">
+      <h3>Compare {product.name} plans</h3>
+      <div className="sw-compare__wrap" tabIndex={0} role="region" aria-label="Plan comparison table">
+        <table>
+          <thead>
+            <tr><th scope="col">Feature</th>{plans.map((p) => <th scope="col" key={p.key} className={p.highlighted ? 'is-featured' : ''}>{p.name}</th>)}</tr>
+          </thead>
+          <tbody>
+            {product.comparison.map((r) => (
+              <tr key={r.feature}>
+                <th scope="row">{r.feature}</th>
+                {plans.map((p, i) => {
+                  const v = r.values?.[PLAN_KEYS.indexOf(p.key)] ?? r.values?.[i] ?? '';
+                  return (
+                    <td key={p.key} className={p.highlighted ? 'is-featured' : ''}>
+                      {v === '✓' ? <><CircleCheck size={18} className="yes" aria-hidden="true" /><span className="visually-hidden">Included</span></>
+                        : v === '—' || v === '' ? <><span aria-hidden="true" className="no">—</span><span className="visually-hidden">Not included</span></> : v}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

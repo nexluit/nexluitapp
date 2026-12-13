@@ -19,7 +19,8 @@
 
 .nav { flex: 1; display: flex; justify-content: center; min-width: 0; }
 .nav__list { list-style: none; display: flex; align-items: center; gap: 2px; }
-.nav__list > li { position: relative; }
+/* Full header height, so the pointer never leaves the item on its way down to the panel. */
+.nav__list > li { position: relative; display: flex; align-items: center; height: 64px; }
 .nav__trigger, .nav__link {
   position: relative; display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 10px; border: 0; background: none; cursor: pointer;
   font-size: var(--fs-sm); font-weight: 600; color: var(--text-primary); border-radius: var(--radius-sm); white-space: nowrap; text-decoration: none !important;
@@ -27,7 +28,7 @@
 }
 /* Dropdown arrow: never let the flex row squeeze it away. */
 .nav__chev { flex-shrink: 0; width: 15px; height: 15px; max-width: none; color: var(--text-muted); transition: transform 0.2s var(--ease), color 0.15s; }
-.nav__trigger:hover, .nav__link:hover, .nav__link--active { color: var(--primary); background: var(--primary-light); }
+.nav__trigger:hover, .nav__link:hover, .nav__link--active, .nav__trigger--active { color: var(--primary); background: var(--primary-light); }
 .nav__trigger:hover .nav__chev { color: var(--primary); }
 .nav__trigger[aria-expanded='true'] { color: var(--primary); background: var(--primary-light); }
 .nav__trigger[aria-expanded='true'] .nav__chev { transform: rotate(180deg); color: var(--primary); }
@@ -35,6 +36,21 @@
 .header--mega { border-bottom-color: var(--border-strong); }
 /* Invisible bridge over the gap above the floating menu, so moving the pointer down never closes it. */
 .header--mega::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 14px; }
+/* Company dropdown */
+.nav-drop {
+  position: absolute; top: calc(100% + 4px); left: 50%; width: 300px; margin-left: -150px; padding: 8px; z-index: 2;
+  border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-lg);
+  animation: megaIn 0.16s var(--ease);
+}
+.nav-drop::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 12px; }
+.nav-drop ul { list-style: none; display: grid; gap: 2px; }
+.nav-drop a { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: var(--radius-sm); color: var(--text-primary); text-decoration: none; }
+.nav-drop a:hover, .nav-drop a:focus-visible { background: var(--primary-light); }
+.nav-drop__icon { width: 34px; height: 34px; flex-shrink: 0; display: grid; place-items: center; border-radius: var(--radius-sm); background: var(--primary-light); color: var(--primary); }
+.nav-drop a:hover .nav-drop__icon { background: var(--surface); }
+.nav-drop strong { display: block; font-size: var(--fs-sm); font-weight: 600; line-height: 1.35; }
+.nav-drop small { display: block; font-size: var(--fs-xs); color: var(--text-muted); line-height: 1.4; }
+
 .header__actions { display: flex; align-items: center; gap: var(--sp-2); flex-shrink: 0; }
 .search-trigger {
   display: inline-flex; align-items: center; gap: var(--sp-2); height: 40px; padding: 0 12px; min-width: 200px;
@@ -110,6 +126,12 @@
 /* Right side: columns */
 .mega__main { display: flex; flex-direction: column; min-width: 0; }
 .mega__cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--sp-6) var(--sp-5); align-content: start; }
+/* The eight-column menu is a plain list: tags would break lines in narrow columns. */
+.mega__cols--dense .mega__tag { display: none; }
+.mega__cols--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mega__cols--dense { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-5); }
+.mega__cols--dense .mega__col h3 { margin-bottom: var(--sp-2); padding-bottom: var(--sp-2); }
+.mega__cols--dense .mega__col li a { padding-top: 5px; padding-bottom: 5px; font-size: 0.8125rem; line-height: 1.4; }
 .mega__col h3 {
   display: flex; align-items: center; gap: 10px; margin: 0 0 var(--sp-3); padding-bottom: var(--sp-3);
   border-bottom: 1px solid var(--border); font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase;
@@ -132,7 +154,7 @@
 }
 .mega__col li a:hover .mega__chev, .mega__col li a:focus-visible .mega__chev { opacity: 1; transform: none; }
 .mega__tag {
-  display: inline-block; margin-left: 8px; vertical-align: 1px; font-style: normal; font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.5;
+  display: inline-block; margin-left: 8px; vertical-align: 1px; white-space: nowrap; font-style: normal; font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.5;
   padding: 1px 6px; border-radius: var(--radius-pill); background: var(--accent-light); color: var(--accent-strong);
 }
 .mega__all {
@@ -156,13 +178,8 @@
   position: fixed; inset: 0; z-index: 90; background: rgba(10, 31, 61, 0.32);
   animation: fadeIn 0.2s; pointer-events: none;
 }
-/* A different accent colour for each column heading */
-.mega__col { --c: #0b6fb8; }
-.mega__col:nth-child(6n + 2) { --c: var(--primary); }
-.mega__col:nth-child(6n + 3) { --c: #2f7d32; }
-.mega__col:nth-child(6n + 4) { --c: #3b7f2f; }
-.mega__col:nth-child(6n + 5) { --c: #0e7c7b; }
-.mega__col:nth-child(6n + 6) { --c: #475569; }
+/* Column headings share the brand blue */
+.mega__col { --c: var(--primary); }
 .mega__col-icon { background: color-mix(in srgb, var(--c) 13%, var(--surface)); color: var(--c); }
 .mega__col h3 { border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, color-mix(in srgb, var(--c) 55%, var(--surface)), var(--border) 45%) 1; }
 
