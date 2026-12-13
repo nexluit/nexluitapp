@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, Download, EllipsisVertical, MonitorDown, Share, SquarePlus, Smartphone } from 'lucide-react';
+import { CheckCircle2, Download, EllipsisVertical, MonitorDown, Share, SquarePlus } from 'lucide-react';
 import Modal from '../ui/Modal.jsx';
 import { installState, isIOS, promptInstall, subscribeInstall } from '../../utils/installApp.js';
 
@@ -37,21 +37,11 @@ export default function DownloadApp() {
   };
 
   return (
-    <div className="app-card">
-      <img className="app-card__icon" src="/icon-192.png" alt="" width="60" height="60" loading="lazy" />
-      <div className="app-card__text">
-        <h3>Get the Nexluit Services app</h3>
-        <p>Software, services and expert help — one tap from your home screen.</p>
-        <ul className="app-card__platforms" aria-label="Available on">
-          <li><Smartphone size={14} aria-hidden="true" /> Android</li>
-          <li><Smartphone size={14} aria-hidden="true" /> iPhone</li>
-          <li><MonitorDown size={14} aria-hidden="true" /> Desktop</li>
-        </ul>
-      </div>
+    <div className="app-get">
       {state.installed ? (
-        <span className="app-card__installed"><CheckCircle2 size={18} aria-hidden="true" /> App installed</span>
+        <span className="app-get__installed"><CheckCircle2 size={18} aria-hidden="true" /> App installed</span>
       ) : (
-        <button type="button" className="btn btn--glow app-card__btn" onClick={onDownload}>
+        <button type="button" className="btn btn--glow app-get__btn" onClick={onDownload}>
           <Download size={18} aria-hidden="true" /> Download App
         </button>
       )}

@@ -61,9 +61,9 @@ export default function Footer() {
               <li><Link to="/faq">FAQ</Link></li>
               <li><Link to="/contact">Contact</Link></li>
             </ul>
+            <DownloadApp />
           </div>
         </div>
-        <DownloadApp />
         <p className="footer__disclaimer">
           Nexluit Services is a private professional services provider and is not a government body. Government fees, processing times and approvals are decided by the respective authorities.
         </p>
