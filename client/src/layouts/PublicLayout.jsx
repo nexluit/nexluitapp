@@ -4,7 +4,6 @@ import Header from '../components/layout/Header.jsx';
 import Footer from '../components/layout/Footer.jsx';
 import ScrollToTop from '../components/layout/ScrollToTop.jsx';
 import WhatsAppButton from '../components/layout/WhatsAppButton.jsx';
-import BackToTop from '../components/layout/BackToTop.jsx';
 import { ConsultationProvider } from '../components/forms/ConsultationProvider.jsx';
 import { trackPageView } from '../utils/visits.js';
 
@@ -21,7 +20,6 @@ export default function PublicLayout() {
       </main>
       <Footer />
       <WhatsAppButton />
-      <BackToTop />
     </ConsultationProvider>
   );
 }

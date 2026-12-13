@@ -4,7 +4,7 @@ import Seo from '../components/shared/Seo.jsx';
 import Breadcrumbs from '../components/layout/Breadcrumbs.jsx';
 import SectionHead from '../components/shared/SectionHead.jsx';
 import AiShowcase from '../components/home/AiShowcase.jsx';
-import ConsultationForm from '../components/forms/ConsultationForm.jsx';
+import EnquiryPanel from '../components/forms/EnquiryPanel.jsx';
 import FAQSection from '../components/shared/FAQSection.jsx';
 import MobileStickyCTA from '../components/layout/MobileStickyCTA.jsx';
 import Icon from '../utils/icons.jsx';
@@ -116,7 +116,7 @@ export default function SoftwareDevelopment() {
           />
           <div className="grid grid-4">
             {customDeliveryLifecycle.map((step, i) => (
-              <div key={step.title} className="card" style={{ background: '#0f294a', borderColor: 'rgba(255,255,255,0.12)', color: '#cbd5e1' }}>
+              <div key={step.title} className="card" style={{ background: 'var(--dark-card)', borderColor: 'rgba(255,255,255,0.12)', color: '#cbd5e1' }}>
                 <span className="badge" style={{ background: 'rgba(37,99,235,0.28)', color: '#93c5fd', marginBottom: 12 }}>Stage 0{i + 1}</span>
                 <h3 style={{ color: '#ffffff', fontSize: '1.05rem', marginBottom: 6 }}>{step.title}</h3>
                 <p style={{ margin: 0, fontSize: '0.875rem' }}>{step.text}</p>
@@ -126,22 +126,14 @@ export default function SoftwareDevelopment() {
         </div>
       </section>
 
-      <section className="section" id="get-started" aria-labelledby="sd-quote-title" style={{ scrollMarginTop: 96 }}>
-        <div className="container">
-          <div className="consult">
-            <div>
-              <div className="eyebrow" style={{ color: '#93c5fd' }}>Project Enquiry</div>
-              <h2 id="sd-quote-title">Tell us what you want to build</h2>
-              <p className="lead">
-                Share your workflow goals, target platforms and timeline. We schedule a discovery call and prepare a written feature scope and quotation before any development starts.
-              </p>
-            </div>
-            <div className="card" data-hide-sticky>
-              <ConsultationForm service={SERVICE} initialDivision="technology" compact />
-            </div>
-          </div>
-        </div>
-      </section>
+      <EnquiryPanel
+        id="sd-quote-title"
+        eyebrow="Project Enquiry"
+        title="Tell us about your project"
+        lead="Share your workflow goals, target platforms and timeline. We schedule a discovery call and prepare a written feature scope and quotation before any development starts."
+        service={SERVICE}
+        initialDivision="technology"
+      />
 
       <section className="section section--alt" aria-label="Software development questions">
         <div className="container home-faq">

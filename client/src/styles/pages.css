@@ -1,7 +1,7 @@
 /* ---------- Shared page hero (Contact, legal pages): deep navy ---------- */
 .dk-hero {
   position: relative; overflow: hidden; isolation: isolate; color: #e2e8f0;
-  background: linear-gradient(135deg, #0a192f 0%, #0d2a52 100%);
+  background: var(--dark-canvas);
   padding: var(--sp-5) 0 var(--sp-8);
 }
 .dk-hero .breadcrumbs a { color: #cbd5e1; }

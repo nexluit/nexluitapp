@@ -1,6 +1,7 @@
 import { useLocation } from 'react-router-dom';
 import { useSite } from '../../context/SiteContext.jsx';
 import { waLink } from '../../utils/siteContent.js';
+import useInView from '../../hooks/useInView.js';
 import WhatsAppIcon from '../shared/WhatsAppIcon.jsx';
 
 // Floating "Chat on WhatsApp" button on every public page. Opens WhatsApp Business with a ready-made
@@ -8,6 +9,7 @@ import WhatsAppIcon from '../shared/WhatsAppIcon.jsx';
 export default function WhatsAppButton() {
   const { settings } = useSite();
   const { pathname } = useLocation();
+  const atFooter = useInView('.footer', pathname);
   const number = settings?.contact?.whatsapp;
   if (!number) return null;
 
@@ -26,12 +28,12 @@ export default function WhatsAppButton() {
     <a
       href={waLink(number)}
       onClick={open}
-      className="wa-fab"
+      className={`wa-fab ${atFooter ? 'wa-fab--hidden' : ''}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Nexluit Services on WhatsApp (opens in a new tab)"
     >
-      <span className="wa-fab__icon"><WhatsAppIcon size={28} /></span>
+      <span className="wa-fab__icon"><WhatsAppIcon size={24} /></span>
       <span className="wa-fab__label">
         <strong>Chat on WhatsApp</strong>
         <small>Message our team</small>

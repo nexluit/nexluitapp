@@ -5,7 +5,7 @@ import { ArrowRight, CalendarCheck, Check, Star } from 'lucide-react';
 import Icon from '../../utils/icons.jsx';
 import SectionHead from '../shared/SectionHead.jsx';
 import Accordion from '../ui/Accordion.jsx';
-import ConsultationForm from '../forms/ConsultationForm.jsx';
+import EnquiryPanel from '../forms/EnquiryPanel.jsx';
 import {
   DIVISIONS, INDUSTRIES,
   softwareFaqs, softwareProcess, softwareSolutions, softwareValues,
@@ -46,7 +46,7 @@ export function DivisionsSection() {
           {DIVISIONS.map((d) => (
             <article key={d.key} className={`div-card ${d.key === 'technology' ? 'div-card--tech' : 'div-card--comp'}`}>
               <div className="div-card__head">
-                <span className={`icon-tile ${d.key === 'compliance' ? 'icon-tile--accent' : ''}`}>
+                <span className={`icon-tile ${d.key === 'compliance' ? 'icon-tile--comp' : ''}`}>
                   <Icon name={d.icon} size={22} />
                 </span>
                 <div>
@@ -61,7 +61,7 @@ export function DivisionsSection() {
                 ))}
               </ul>
               <div className="div-card__actions">
-                <Link to={d.primaryCta.to} className="btn btn--primary">{d.primaryCta.label}</Link>
+                <Link to={d.primaryCta.to} className={`btn ${d.key === 'compliance' ? 'btn--comp' : 'btn--primary'}`}>{d.primaryCta.label}</Link>
                 <Link to={d.secondaryCta.to} className="btn btn--secondary">{d.secondaryCta.label}</Link>
               </div>
             </article>
@@ -72,14 +72,31 @@ export function DivisionsSection() {
   );
 }
 
+// Small decorative pictures inside the two wide cards.
+const SNIPPETS = {
+  erp: (
+    <div className="bento__ui" aria-hidden="true">
+      {[['Sales', 'Order confirmed'], ['Stock', 'Quantity reserved'], ['Accounts', 'Invoice created']].map(([k, v]) => <div key={k}><b>{k}</b><span>{v}</span><Check size={14} /></div>)}
+    </div>
+  ),
+  ai: (
+    <div className="bento__ui bento__ui--flow" aria-hidden="true">
+      {[['MessagesSquare', 'WhatsApp enquiry'], ['Sparkles', 'AI reads it'], ['Users', 'Lead in CRM']].map(([icon, v]) => <div key={v}><Icon name={icon} size={16} /><span>{v}</span></div>)}
+    </div>
+  ),
+};
+
 export function SolutionGrid() {
   return (
-    <div className="sol-grid">
+    <div className="bento">
       {softwareSolutions.map((s) => (
-        <Link key={s.title} to={s.to} className="sol">
-          <span className="icon-tile"><Icon name={s.icon} size={22} /></span>
-          <h3>{s.title}</h3>
-          <p>{s.text}</p>
+        <Link key={s.title} to={s.to} className={`bento__card ${s.featured ? 'bento__card--wide' : ''}`}>
+          <span className="icon-tile icon-tile--sm"><Icon name={s.icon} size={18} /></span>
+          <div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+          {SNIPPETS[s.featured]}
         </Link>
       ))}
     </div>
@@ -92,8 +109,11 @@ export function ProcessSteps() {
       {softwareProcess.map((s, i) => (
         <li key={s.title}>
           <span className="flow__num">{i + 1}</span>
-          <h3>{s.title}</h3>
-          <p>{s.text}</p>
+          <div className="flow__body">
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <span className="flow__out"><b>Deliverable</b> {s.deliverable}</span>
+          </div>
         </li>
       ))}
     </ol>
@@ -189,14 +209,15 @@ export function ComplianceDivisionSection() {
         <SectionHead
           id="compliance-div-title"
           eyebrow="Business Registration & Compliance"
+          tone="comp"
           title="Keep your legal entity, tax filings and licences in order"
           lead="Dedicated support for startups, companies and NGOs — separate from our software engineering workflows."
           action={<Link to="/compliance-calendar" className="btn btn--secondary"><CalendarCheck size={16} aria-hidden="true" /> Statutory Compliance Calendar</Link>}
         />
         <div className="grid grid-4">
           {groups.map((g) => (
-            <Link key={g.title} to={g.to} className="card card--hover service-card">
-              <span className="icon-tile icon-tile--accent"><Icon name={g.icon} size={20} /></span>
+            <Link key={g.title} to={g.to} className="card card--hover service-card service-card--comp">
+              <span className="icon-tile icon-tile--comp"><Icon name={g.icon} size={20} /></span>
               <h3>{g.title}</h3>
               <p>{g.desc}</p>
               <span className="link-arrow">Explore services <ArrowRight size={14} aria-hidden="true" /></span>
@@ -242,7 +263,7 @@ export function HomeFaqs() {
         <h2>Frequently asked questions</h2>
         <div className="faq-tabs" role="group" aria-label="FAQ category">
           <button type="button" className="chip" aria-pressed={tab === 'software'} onClick={() => setTab('software')}>Software &amp; AI</button>
-          <button type="button" className="chip" aria-pressed={tab === 'compliance'} onClick={() => setTab('compliance')}>Registration &amp; Compliance</button>
+          <button type="button" className="chip chip--comp" aria-pressed={tab === 'compliance'} onClick={() => setTab('compliance')}>Registration &amp; Compliance</button>
         </div>
         <Accordion key={tab} items={activeFaqs} />
         <Link to="/faq" className="link-arrow">See all FAQs <ArrowRight size={16} aria-hidden="true" /></Link>
@@ -253,21 +274,12 @@ export function HomeFaqs() {
 
 export function ConsultationCTA() {
   return (
-    <section className="section" id="get-started" aria-labelledby="consult-title" style={{ scrollMarginTop: 96 }}>
-      <div className="container">
-        <div className="consult">
-          <div>
-            <div className="eyebrow" style={{ color: '#93c5fd' }}>Start a Conversation</div>
-            <h2 id="consult-title">Tell us what you need to build or register</h2>
-            <p className="lead">
-              Choose your department on the form. Our software team responds with a written scope &amp; demo plan; our compliance desk shares a clear document checklist &amp; fee quote.
-            </p>
-          </div>
-          <div className="card" data-hide-sticky>
-            <ConsultationForm compact showDivisionTabs />
-          </div>
-        </div>
-      </div>
-    </section>
+    <EnquiryPanel
+      id="consult-title"
+      eyebrow="Start a Conversation"
+      title="Tell us what you need"
+      lead="Choose your department on the form. Our software team responds with a written scope & demo plan; our compliance desk shares a clear document checklist & fee quote."
+      showDivisionTabs
+    />
   );
 }

@@ -12,23 +12,30 @@ import { useConsultation } from '../forms/ConsultationProvider.jsx';
 const startingPrice = (p) => Math.min(...(p.plans || []).map((x) => x.monthlyPrice).filter((n) => n > 0));
 
 export function SoftwareCards({ products }) {
+  const { openConsultation } = useConsultation();
   return (
-    <div className="grid grid-2">
+    <div className="grid grid-2 sw-cards">
       {products.map((p) => (
-        <Link key={p.slug} to={`/software/${p.slug}`} className="card card--hover sw-card">
+        <article key={p.slug} className="card card--hover sw-card">
           <div className="sw-card__top">
-            <span className="icon-tile sw-card__icon"><Icon name={p.icon} size={24} /></span>
+            <span className="icon-tile sw-card__icon"><Icon name={p.icon} size={22} /></span>
             {Number.isFinite(startingPrice(p))
               ? <span className="sw-card__from">from <strong>{formatRupees(startingPrice(p))}</strong>/month</span>
               : <span className="badge">Demo &amp; Quote</span>}
           </div>
-          <h3>{p.name}</h3>
+          {/* The title link covers the whole card; the two buttons sit above it. */}
+          <h3><Link to={`/software/${p.slug}`}>{p.name} <ArrowRight size={17} aria-hidden="true" /></Link></h3>
           <p className="muted">{p.shortDescription}</p>
           {p.highlights?.length > 0 && (
-            <ul className="sw-checks">{p.highlights.slice(0, 4).map((h) => <li key={h}><CircleCheck size={16} aria-hidden="true" />{h}</li>)}</ul>
+            <ul className="sw-checks">{p.highlights.slice(0, 3).map((h) => <li key={h}><CircleCheck size={16} aria-hidden="true" />{h}</li>)}</ul>
           )}
-          <span className="link-arrow">Explore features &amp; demo <ArrowRight size={16} aria-hidden="true" /></span>
-        </Link>
+          <div className="sw-card__actions">
+            {p.demoUrl
+              ? <a href={p.demoUrl} target="_blank" rel="noopener noreferrer" className="btn btn--primary" aria-label={`Live demo of ${p.name} (opens in a new tab)`}>Live Demo</a>
+              : <button type="button" className="btn btn--primary" aria-label={`Live demo of ${p.name}`} onClick={() => openConsultation({ name: `${p.name} – Live Demo` })}>Live Demo</button>}
+            <button type="button" className="btn btn--secondary" aria-label={`Request quote for ${p.name}`} onClick={() => openConsultation({ slug: p.slug, name: `${p.name} – Demo / Quote` })}>Request Quote</button>
+          </div>
+        </article>
       ))}
     </div>
   );

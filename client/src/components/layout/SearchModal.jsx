@@ -44,9 +44,10 @@ export default function SearchModal({ open, onClose, onTalk }) {
 
   useEffect(() => {
     if (!open) return undefined;
+    const previous = document.activeElement;
     const onKey = (e) => { if (e.key === 'Escape') onClose(); };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    return () => { document.removeEventListener('keydown', onKey); if (previous?.isConnected) previous.focus({ preventScroll: true }); };
   }, [open, onClose]);
 
   if (!open) return null;

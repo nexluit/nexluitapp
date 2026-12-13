@@ -5,7 +5,7 @@ import Seo from '../components/shared/Seo.jsx';
 import Breadcrumbs from '../components/layout/Breadcrumbs.jsx';
 import SectionHead from '../components/shared/SectionHead.jsx';
 import FAQSection from '../components/shared/FAQSection.jsx';
-import ConsultationForm from '../components/forms/ConsultationForm.jsx';
+import EnquiryPanel from '../components/forms/EnquiryPanel.jsx';
 import MobileStickyCTA from '../components/layout/MobileStickyCTA.jsx';
 import { BillingToggle, PlanComparison, PlanGrid, PaymentNote, IncludedGrid, SubscriptionSteps, EnterpriseBand } from '../components/software/SoftwareUI.jsx';
 import { PageLoader, ErrorState } from '../components/ui/States.jsx';
@@ -330,27 +330,20 @@ export default function SoftwareProduct() {
         </div>
       </section>
 
-      <section className="section" id="get-started" aria-labelledby="sw-quote-title" style={{ scrollMarginTop: 96 }}>
-        <div className="container">
-          <div className="consult">
-            <div>
-              <div className="eyebrow" style={{ color: '#93c5fd' }}>Request a Demo or Quote</div>
-              <h2 id="sw-quote-title">Plan your {product.name} rollout</h2>
-              <p className="lead">
-                Tell us your user volume, custom workflow needs or preferred timeline. We will schedule a live demo and send a written quotation.
-              </p>
-              {featured && (
-                <Link to={subscribeUrl(product.slug, featured.key, cycle)} className="btn btn--outline-white">
-                  Or subscribe directly to {featured.name}
-                </Link>
-              )}
-            </div>
-            <div className="card" data-hide-sticky>
-              <ConsultationForm service={serviceRef} initialDivision="technology" compact />
-            </div>
-          </div>
-        </div>
-      </section>
+      <EnquiryPanel
+        id="sw-quote-title"
+        eyebrow="Request a Demo or Quote"
+        title={`Plan your ${product.name} rollout`}
+        lead="Tell us your user volume, custom workflow needs or preferred timeline. We will schedule a live demo and send a written quotation."
+        service={serviceRef}
+        initialDivision="technology"
+      >
+        {featured && (
+          <Link to={subscribeUrl(product.slug, featured.key, cycle)} className="btn btn--outline-white">
+            Or subscribe directly to {featured.name}
+          </Link>
+        )}
+      </EnquiryPanel>
 
       <MobileStickyCTA service={serviceRef} />
     </>

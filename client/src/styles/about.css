@@ -107,8 +107,8 @@
 .ab-cta {
   position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-6); flex-wrap: wrap;
   padding: var(--sp-7); border-radius: var(--radius-lg); color: #cbd5e1;
-  background: var(--navy);
-  border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: var(--shadow-lg);
+  background: var(--dark-canvas);
+  border: 1px solid var(--dark-line); box-shadow: var(--shadow-lg);
 }
 .ab-cta > div:first-child { max-width: 620px; }
 .ab-cta h2 { color: #ffffff; }

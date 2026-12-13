@@ -155,7 +155,7 @@ export function EnterpriseBand({ product }) {
   return (
     <div className="sw-enterprise">
       <div className="sw-enterprise__card">
-        <span className="icon-tile icon-tile--accent"><Code2 size={22} aria-hidden="true" /></span>
+        <span className="icon-tile"><Code2 size={22} aria-hidden="true" /></span>
         <div>
           <h3>Enterprise &amp; source-code licence</h3>
           <p>Need the {label} on your own server, with full source code, white-label rights or custom modules? Get a one-time licence quotation.</p>

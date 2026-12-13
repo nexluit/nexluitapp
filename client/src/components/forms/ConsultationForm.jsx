@@ -57,7 +57,7 @@ export default function ConsultationForm({ service, onDone, compact = false, ini
 
   return (
     <form
-      className="form"
+      className={`form ${compact ? 'form--panel' : ''}`}
       noValidate
       onSubmit={handleSubmit((v) =>
         submitConsultation({
@@ -74,7 +74,7 @@ export default function ConsultationForm({ service, onDone, compact = false, ini
           <button type="button" aria-pressed={isTech} onClick={() => { setDivision('technology'); setField('projectType', ''); }}>
             Software &amp; AI Enquiry
           </button>
-          <button type="button" aria-pressed={!isTech} onClick={() => { setDivision('compliance'); setField('projectType', ''); }}>
+          <button type="button" className="is-comp" aria-pressed={!isTech} onClick={() => { setDivision('compliance'); setField('projectType', ''); }}>
             Registration &amp; Compliance
           </button>
         </div>
@@ -83,19 +83,19 @@ export default function ConsultationForm({ service, onDone, compact = false, ini
       {formError && <div className="form-alert form-alert--error" role="alert">{formError}</div>}
       {service?.name && <div className="badge" style={{ justifySelf: 'start' }}>Topic: {service.name}</div>}
 
-      <div className={compact ? 'form' : 'form-row'}>
+      <div className="form-row">
         <Input label="Full name" required autoComplete="name" error={errors.name} {...bind('name')} />
         <Input label="Phone / WhatsApp" required type="tel" autoComplete="tel" inputMode="tel" error={errors.phone} {...bind('phone')} />
       </div>
 
-      <div className={compact ? 'form' : 'form-row'}>
+      <div className="form-row">
         <Input label="Work email" type="email" autoComplete="email" error={errors.email} {...bind('email')} />
         <Input label="Company / Business name" autoComplete="organization" placeholder="Optional" {...bind('company')} />
       </div>
 
       {!service?.name && (
         <Select
-          label={isTech ? 'What are you looking to build or launch?' : 'Which business service do you need?'}
+          label={isTech ? 'What kind of software do you need?' : 'Which business service do you need?'}
           placeholder={isTech ? 'Select software requirement (optional)' : 'Select registration or filing (optional)'}
           options={isTech ? SOFTWARE_TYPES : COMPLIANCE_TYPES}
           {...bind('projectType')}
@@ -133,7 +133,7 @@ export default function ConsultationForm({ service, onDone, compact = false, ini
 
       <Textarea
         label={isTech ? 'Project summary or demo request' : 'Brief requirement'}
-        rows={compact ? 3 : 4}
+        rows={compact ? 2 : 4}
         placeholder={isTech ? 'e.g. Need a custom CRM with GST billing, or a demo of Solar Vendor Software.' : 'e.g. Registering a Private Limited company and GST in Assam.'}
         error={errors.message}
         {...bind('message')}

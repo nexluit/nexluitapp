@@ -9,7 +9,7 @@ const MAX_LINKS = 7;
 // One full-width panel for a navigation pillar: brand rail + subcategory columns + help strip.
 export default function MegaMenu({ pillar, id, phone, onNavigate, onTalk, hoverProps }) {
   return (
-    <div className="mega" id={id} role="region" aria-label={`${pillar.name} menu`} {...hoverProps}>
+    <div className={`mega ${pillar.key === 'business-services' ? 'mega--comp' : ''}`} id={id} role="region" aria-label={`${pillar.name} menu`} {...hoverProps}>
       <div className="container mega__inner">
         <aside className="mega__intro">
           <span className="mega__intro-icon"><Icon name={pillar.icon} size={24} /></span>

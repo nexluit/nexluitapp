@@ -4,6 +4,12 @@
   --brand-blue: #0b57a4;      /* logo "NEX" */
   --brand-green: #5aab47;     /* logo "LUIT" */
 
+  /* Dark sections: canvas, cards on it, hairlines and a soft light from the top */
+  --dark: #071120;
+  --dark-card: #0f1d32;
+  --dark-line: rgba(255, 255, 255, 0.1);
+  --dark-canvas: radial-gradient(ellipse 800px 340px at 50% 0, rgba(37, 99, 235, 0.22), transparent 100%) #071120;
+
   --primary: #0b57a4;         /* primary brand actions & links */
   --electric: #2563eb;        /* electric blue accent */
   --primary-hover: #094785;
@@ -13,6 +19,9 @@
   --accent: #2563eb;
   --accent-strong: #0b57a4;
   --green-strong: #15803d;
+  --comp: #059669;            /* Division 02: Business Registration & Compliance */
+  --comp-strong: #047857;     /* emerald behind white text */
+  --comp-light: #ecfdf5;
   --accent-light: #e8f5e9;
   --soft-green: #ecfdf5;
   --soft-blue: #f1f5f9;
@@ -55,6 +64,7 @@
   --shadow-xs: 0 1px 2px rgba(10, 25, 47, 0.05);
   --shadow-sm: 0 2px 8px -2px rgba(10, 25, 47, 0.08), 0 1px 3px rgba(10, 25, 47, 0.04);
   --shadow-lg: 0 16px 36px -12px rgba(10, 25, 47, 0.14), 0 4px 12px -4px rgba(10, 25, 47, 0.06);
+  --shadow-2xl: 0 25px 50px -12px rgba(2, 6, 23, 0.25);
   --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.35);
 
   --container: 1240px;

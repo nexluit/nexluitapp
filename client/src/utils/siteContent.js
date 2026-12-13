@@ -112,14 +112,14 @@ export const values = [
 
 const TECH = '/services/website-app-development';
 export const softwareSolutions = [
-  { title: 'Custom ERP & Business Systems', text: 'Unify sales, purchases, staff, accounts and executive reporting in one tailored platform.', icon: 'LayoutDashboard', to: `${TECH}/business-management-software` },
+  { title: 'Custom ERP & Business Systems', text: 'Unify sales, purchases, staff, accounts and executive reporting in one tailored platform.', icon: 'LayoutDashboard', featured: 'erp', to: `${TECH}/business-management-software` },
   { title: 'CRM & Lead Management', text: 'Capture enquiries from web, WhatsApp and calls, assign follow-ups and track sales pipelines.', icon: 'Users', to: `${TECH}/crm-development` },
   { title: 'Billing & Inventory Software', text: 'GST-ready invoicing, real-time stock control, vendor POs and payment reconciliation.', icon: 'Receipt', to: `${TECH}/billing-invoice-software` },
   { title: 'E-commerce & Marketplaces', text: 'Custom online stores and vendor portals with catalogues, payments, shipping and order flows.', icon: 'ShoppingCart', to: `${TECH}/e-commerce-website-development` },
   { title: 'Android & iOS Mobile Apps', text: 'Customer, field-service and delivery partner mobile applications built for reliability.', icon: 'Smartphone', to: `${TECH}/android-ios-app-development` },
   { title: 'HRMS & Attendance Systems', text: 'Employee records, attendance logs, leave workflows and payroll-ready reporting online.', icon: 'ClipboardCheck', to: `${TECH}/employee-hr-management-system` },
   { title: 'Web Applications & Portals', text: 'Fast, secure corporate websites and authenticated client, vendor or partner web portals.', icon: 'Globe', to: `${TECH}/custom-web-application` },
-  { title: 'AI, API & UI/UX Engineering', text: 'Payment gateways, WhatsApp Business APIs, AI assistants, wireframes and long-term AMC.', icon: 'Plug', to: `${TECH}/api-integration` },
+  { title: 'AI, API & UI/UX Engineering', text: 'Payment gateways, WhatsApp Business APIs, AI assistants, wireframes and long-term AMC.', icon: 'Plug', featured: 'ai', to: `${TECH}/api-integration` },
 ];
 
 export const customDeliveryLifecycle = [
@@ -199,11 +199,11 @@ export const aiUses = [
 ];
 
 export const softwareProcess = [
-  { title: 'Discover', text: 'We map your workflow, user roles and business goals on a discovery call.' },
-  { title: 'Scope & quote', text: 'You receive clear modules, milestones and a written quote before work starts.' },
-  { title: 'Design', text: 'Wireframes and UI screens are approved by your team before coding.' },
-  { title: 'Develop & demo', text: 'We engineer in milestones and share working staging builds for review.' },
-  { title: 'Go live & support', text: 'Testing, cloud deployment, staff training and ongoing maintenance.' },
+  { title: 'Discover', text: 'We map your workflow, user roles and business goals on a discovery call.', deliverable: 'Workflow map' },
+  { title: 'Scope & quote', text: 'You receive clear modules, milestones and a written quote before work starts.', deliverable: 'Written scope & quote' },
+  { title: 'Design', text: 'Wireframes and UI screens are approved by your team before coding.', deliverable: 'Approved UI screens' },
+  { title: 'Develop & demo', text: 'We engineer in milestones and share working staging builds for review.', deliverable: 'Working staging build' },
+  { title: 'Go live & support', text: 'Testing, cloud deployment, staff training and ongoing maintenance.', deliverable: 'Live system & training' },
 ];
 
 export const softwareFaqs = [

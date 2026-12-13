@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, Search, Phone, Mail } from 'lucide-react';
 import Logo from './Logo.jsx';
@@ -27,17 +27,24 @@ const sectionOf = (path) => {
 export default function Header() {
   const { navigation, settings } = useSite();
   const { openConsultation } = useConsultation();
-  const [openKey, setOpenKey] = useState(null);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
+  // One value for every overlay (a menu key, 'search' or 'drawer'), so only one can ever be open.
+  const [overlay, setOverlay] = useState(null);
+  const searchOpen = overlay === 'search';
+  const mobileOpen = overlay === 'drawer';
+  const openKey = searchOpen || mobileOpen ? null : overlay;
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef(null);
   const timer = useRef(null);
   const hovered = useRef(null); // menu the mouse is on; stays null for touch and keyboard
+  const quietUntil = useRef(0); // just after an overlay closes, a mouse resting on the bar should not pop a menu open
   const location = useLocation();
+  const show = useCallback((next) => { clearTimeout(timer.current); if (!next) quietUntil.current = Date.now() + 400; setOverlay(next); }, []);
+  // Closes only the overlay that asked, never one that has just replaced it.
+  const closeSearch = useCallback(() => { quietUntil.current = Date.now() + 400; setOverlay((o) => (o === 'search' ? null : o)); }, []);
+  const closeDrawer = useCallback(() => setOverlay((o) => (o === 'drawer' ? null : o)), []);
 
   // Close menus on route change
-  useEffect(() => { clearTimeout(timer.current); setOpenKey(null); setMobileOpen(false); }, [location.pathname, location.search, location.hash]);
+  useEffect(() => { show(null); }, [location.pathname, location.search, location.hash, show]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -49,31 +56,34 @@ export default function Header() {
   // Ctrl/Cmd + K opens search; Escape closes open dropdowns
   useEffect(() => {
     const onKey = (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setSearchOpen(true); }
-      if (e.key === 'Escape') setOpenKey(null);
+      if ((e.ctrlKey || e.metaKey) && e.key?.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (!document.querySelector('.modal')) show('search'); // not on top of another dialog
+      }
+      if (e.key === 'Escape') show(null);
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, []);
+  }, [show]);
 
   // Click outside closes the mega menu
   useEffect(() => {
     if (!openKey) return undefined;
-    const onDown = (e) => { if (!headerRef.current?.contains(e.target)) setOpenKey(null); };
+    const onDown = (e) => { if (!headerRef.current?.contains(e.target)) show(null); };
     document.addEventListener('mousedown', onDown);
     return () => document.removeEventListener('mousedown', onDown);
-  }, [openKey]);
+  }, [openKey, show]);
 
   const menus = headerMenus(navigation);
   const openPillar = menus.find((p) => p.key === openKey);
-  const talk = () => { setOpenKey(null); openConsultation(); };
+  const talk = () => { show(null); openConsultation(); };
 
   // Mouse: menus follow the pointer. Touch and keyboard keep using tap, Enter and Escape.
-  const schedule = (key, delay) => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpenKey(key), delay); };
+  const schedule = (key, delay) => { clearTimeout(timer.current); timer.current = setTimeout(() => setOverlay((o) => (o === 'search' || o === 'drawer' ? o : key)), delay); };
   useEffect(() => () => clearTimeout(timer.current), []);
   const onMouse = (fn) => (e) => { if (e.pointerType === 'mouse') fn(); };
   const hoverMenu = (key) => ({
-    onPointerEnter: onMouse(() => { hovered.current = key; schedule(key, openKey ? SWITCH_DELAY : OPEN_DELAY); }),
+    onPointerEnter: onMouse(() => { hovered.current = key; if (Date.now() > quietUntil.current) schedule(key, openKey ? SWITCH_DELAY : OPEN_DELAY); }),
     onPointerLeave: onMouse(() => { hovered.current = null; schedule(null, CLOSE_DELAY); }),
   });
   const hoverPanel = {
@@ -84,7 +94,7 @@ export default function Header() {
   const clickMenu = (key) => (e) => {
     clearTimeout(timer.current);
     const byMouse = e.detail !== 0 && hovered.current === key;
-    setOpenKey((prev) => (prev === key && !byMouse ? null : key));
+    setOverlay((prev) => (prev === key && !byMouse ? null : key));
   };
   const activeSection = sectionOf(location.pathname);
   const trigger = (key, name) => (
@@ -135,7 +145,7 @@ export default function Header() {
                     <ul>
                       {companyMenu.links.map((l) => (
                         <li key={l.url}>
-                          <Link to={l.url} onClick={() => setOpenKey(null)}>
+                          <Link to={l.url} onClick={() => show(null)}>
                             <span className="nav-drop__icon"><Icon name={l.icon} size={17} /></span>
                             <span><strong>{l.name}</strong><small>{l.text}</small></span>
                           </Link>
@@ -149,23 +159,23 @@ export default function Header() {
             </ul>
           </nav>
           <div className="header__actions">
-            <button type="button" className="search-trigger" onClick={() => setSearchOpen(true)} aria-label="Search services">
+            <button type="button" className="search-trigger" onClick={() => show('search')} aria-label="Search services">
               <Search size={18} aria-hidden="true" /><span>Search services</span><kbd>Ctrl K</kbd>
             </button>
             <button type="button" className="btn btn--primary header__cta" onClick={talk}>Get a Free Quote</button>
-            <button type="button" className="icon-btn header__mobile-btn" onClick={() => setMobileOpen(true)} aria-label="Open menu" aria-expanded={mobileOpen}>
+            <button type="button" className="icon-btn header__mobile-btn" onClick={() => show('drawer')} aria-label="Open menu" aria-expanded={mobileOpen}>
               <Menu size={24} />
             </button>
           </div>
         </div>
         {openPillar && (
-          <MegaMenu pillar={openPillar} id={`mega-${openPillar.key}`} phone={settings?.contact?.phone} onNavigate={() => setOpenKey(null)} onTalk={talk} hoverProps={hoverPanel} />
+          <MegaMenu pillar={openPillar} id={`mega-${openPillar.key}`} phone={settings?.contact?.phone} onNavigate={() => show(null)} onTalk={talk} hoverProps={hoverPanel} />
         )}
       </header>
-      {openPillar && <div className="mega-backdrop" aria-hidden="true" onClick={() => setOpenKey(null)} />}
+      {openPillar && <div className="mega-backdrop" aria-hidden="true" onClick={() => show(null)} />}
 
-      <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} navigation={navigation} settings={settings} onSearch={() => setSearchOpen(true)} onTalk={talk} />
-      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} onTalk={talk} />
+      <MobileMenu open={mobileOpen} onClose={closeDrawer} navigation={navigation} settings={settings} onSearch={() => show('search')} onTalk={talk} />
+      <SearchModal open={searchOpen} onClose={closeSearch} onTalk={talk} />
     </>
   );
 }

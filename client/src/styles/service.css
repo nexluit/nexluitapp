@@ -91,7 +91,7 @@
 .notice--info { background: var(--primary-light); color: var(--primary-dark); }
 .reviewed { font-size: var(--fs-xs); color: var(--text-muted); display: inline-flex; align-items: center; gap: 6px; }
 
-.cta-banner { background: var(--navy); color: #cbd5e1; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius-lg); padding: var(--sp-7); display: flex; justify-content: space-between; align-items: center; gap: var(--sp-5); flex-wrap: wrap; box-shadow: var(--shadow-lg); }
+.cta-banner { background: var(--dark-canvas); color: #cbd5e1; border: 1px solid var(--dark-line); border-radius: var(--radius-lg); padding: var(--sp-7); display: flex; justify-content: space-between; align-items: center; gap: var(--sp-5); flex-wrap: wrap; box-shadow: var(--shadow-lg); }
 .cta-banner h2 { color: #ffffff; margin-bottom: 6px; }
 .cta-banner p { color: #cbd5e1; margin: 0; }
 .cta-banner__actions { display: flex; gap: var(--sp-3); flex-wrap: wrap; }

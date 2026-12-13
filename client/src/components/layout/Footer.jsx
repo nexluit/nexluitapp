@@ -7,6 +7,7 @@ import Icon from '../../utils/icons.jsx';
 import { pillarUrl, softwareProducts, telHref, waLink } from '../../utils/siteContent.js';
 import WhatsAppIcon from '../shared/WhatsAppIcon.jsx';
 import SocialLinks from '../shared/SocialLinks.jsx';
+import BackToTop from './BackToTop.jsx';
 import DownloadApp from './DownloadApp.jsx';
 
 export default function Footer() {
@@ -15,7 +16,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="footer">
+    <footer className="footer" data-hide-sticky>
       <div className="container">
         <div className="footer__news">
           <div>
@@ -26,7 +27,7 @@ export default function Footer() {
         </div>
         <div className="footer__main">
           <div className="footer__brand">
-            <Logo />
+            <Logo dark />
             <p>We build AI-powered custom software and ready-made platforms that businesses run on. We also handle company registration and compliance.</p>
             <ul className="footer__contact">
               {c.phone && <li><Phone size={16} aria-hidden="true" /> <a href={telHref(c.phone)}>{c.phone}</a></li>}
@@ -44,7 +45,7 @@ export default function Footer() {
               <li><Link to="/software-development#ai"><Icon name="Bot" size={16} />AI Automation Solutions</Link></li>
             </ul>
           </div>
-          <div>
+          <div className="footer__business">
             <h3>Business Services</h3>
             <ul>
               {navigation.filter((p) => p.key !== 'technology').map((p) => <li key={p.key}><Link to={pillarUrl(p.key)}>{p.name}</Link></li>)}
@@ -77,6 +78,7 @@ export default function Footer() {
             <li><Link to="/refund-policy">Refund Policy</Link></li>
             <li><Link to="/disclaimer">Disclaimer</Link></li>
           </ul>
+          <BackToTop />
         </div>
       </div>
     </footer>
