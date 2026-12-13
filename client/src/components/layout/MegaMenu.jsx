@@ -15,7 +15,7 @@ export default function MegaMenu({ pillar, id, phone, onNavigate, onTalk }) {
           <h2>{pillar.name}</h2>
           <p>{pillar.description}</p>
           <Link to={pillarUrl(pillar.key)} className="mega__intro-link" onClick={onNavigate}>
-            Explore {pillar.name} <ArrowRight size={16} aria-hidden="true" />
+            {pillar.exploreLabel || `Explore ${pillar.name}`} <ArrowRight size={16} aria-hidden="true" />
           </Link>
           <div className="mega__help">
             <strong>Not sure what you need?</strong>
@@ -29,9 +29,9 @@ export default function MegaMenu({ pillar, id, phone, onNavigate, onTalk }) {
         <div className="mega__main">
           <div className="mega__cols">
             {pillar.columns.map((col) => (
-              <div className="mega__col" key={col.key}>
+              <div className="mega__col" key={col.key || col.title}>
                 <h3>
-                  <span className="mega__col-icon"><Icon name={col.category.icon} size={16} /></span>
+                  <span className="mega__col-icon"><Icon name={col.icon || col.category.icon} size={16} /></span>
                   {col.title}
                 </h3>
                 <ul>
@@ -44,8 +44,8 @@ export default function MegaMenu({ pillar, id, phone, onNavigate, onTalk }) {
                     </li>
                   ))}
                 </ul>
-                <Link to={`/services/${col.category.slug}`} className="mega__all" onClick={onNavigate}>
-                  {col.total > MAX_LINKS ? `View all ${col.total}` : `View ${col.category.name}`} <ArrowRight size={14} aria-hidden="true" />
+                <Link to={col.all?.url || `/services/${col.category.slug}`} className="mega__all" onClick={onNavigate}>
+                  {col.all?.label || (col.total > MAX_LINKS ? `View all ${col.total}` : `View ${col.category.name}`)} <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </div>
             ))}

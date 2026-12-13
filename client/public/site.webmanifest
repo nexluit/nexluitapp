@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Nexluit Services",
   "short_name": "Nexluit",
-  "description": "Custom software, ready-made business platforms, company registration and compliance.",
+  "description": "AI-powered custom software, ready-made business platforms, company registration and compliance.",
   "start_url": "/?source=app",
   "scope": "/",
   "display": "standalone",

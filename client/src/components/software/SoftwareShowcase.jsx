@@ -40,11 +40,11 @@ function CustomBuildPanel() {
     <div className="build-panel">
       <div>
         <h3>Need something different? We’ll build it for you.</h3>
-        <p>Custom websites, web apps and mobile apps, designed around your business from the first screen.</p>
+        <p>Custom web and mobile apps with AI built in where it helps, designed around your business.</p>
       </div>
       <div className="build-panel__actions">
         <button type="button" className="btn btn--white btn--lg" onClick={() => openConsultation({ name: 'Custom software development' })}>Discuss your project</button>
-        <Link to="/custom-software-development" className="build-panel__link">How custom projects work <ArrowRight size={16} aria-hidden="true" /></Link>
+        <Link to="/software#custom" className="build-panel__link">How custom projects work <ArrowRight size={16} aria-hidden="true" /></Link>
       </div>
     </div>
   );

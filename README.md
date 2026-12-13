@@ -1,6 +1,6 @@
 # Nexluit Services — MERN Website
 
-The website of Nexluit Services, a technology company that builds custom software and handles business registration and compliance. It has a custom software page, ready-made software on subscription, **123 service pages** in 8 categories, a software-only homepage, a mega menu, global search, lead and consultation forms, a blog, FAQs, and an admin panel to manage everything.
+The website of Nexluit Services, a technology company that builds AI-powered custom software and handles business registration and compliance. It has one Software page (ready-made platforms, AI and custom builds), **129 service pages** in 8 categories, a software-only homepage, a mega menu, global search, lead and consultation forms, a blog, FAQs, and an admin panel to manage everything.
 
 - **Frontend:** React 18 + Vite, JavaScript, React Router, Axios, Lucide icons, plain CSS (design tokens in `client/src/styles/tokens.css`)
 - **Backend:** Node.js + Express REST API
@@ -59,7 +59,7 @@ The client needs no `.env` for local development (Vite forwards `/api` to the se
 npm run seed
 npm run create-admin
 ```
-`seed` loads all 8 categories, 123 services (with full page content), FAQs and 2 starter articles.
+`seed` loads all 8 categories, 129 services (with full page content), FAQs and 2 starter articles. Run it only on an empty database: it replaces services edited in the admin panel. To add new catalogue services later, use `npm run seed:services`, which never changes existing ones.
 You can re-run `seed` any time; it replaces categories/services/FAQs but **never touches enquiries, subscribers or admins**.
 
 ### Step 6 — Start the website

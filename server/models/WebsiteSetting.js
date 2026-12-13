@@ -5,7 +5,7 @@ const settingSchema = new mongoose.Schema(
   {
     key: { type: String, default: 'site', unique: true },
     siteName: { type: String, default: 'Nexluit Services' },
-    tagline: { type: String, default: 'Software · Registration · Compliance' },
+    tagline: { type: String, default: 'AI Software · Registration · Compliance' },
     contact: {
       phone: { type: String, default: '' },
       email: { type: String, default: '' },
@@ -22,10 +22,10 @@ const settingSchema = new mongoose.Schema(
       threads: { type: String, default: '' },
     },
     seoDefaults: {
-      title: { type: String, default: 'Nexluit Services | Custom Software, Web & Mobile App Development' },
+      title: { type: String, default: 'AI-Powered Custom Software Company | Nexluit Services' },
       description: {
         type: String,
-        default: 'Nexluit Services builds custom software, websites and mobile apps, and offers ready-made MLM, multivendor e-commerce, solar vendor and e-learning software.',
+        default: 'Nexluit Services builds AI-powered custom software, web and mobile apps, and offers ready-made MLM, multivendor e-commerce, solar vendor and e-learning software.',
       },
       ogImage: String,
     },

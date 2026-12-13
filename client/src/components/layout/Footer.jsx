@@ -27,7 +27,7 @@ export default function Footer() {
         <div className="footer__main">
           <div className="footer__brand">
             <Logo />
-            <p>We build custom software and ready-made platforms that businesses run on. We also handle company registration and compliance.</p>
+            <p>We build AI-powered custom software and ready-made platforms that businesses run on. We also handle company registration and compliance.</p>
             <ul className="footer__contact">
               {c.phone && <li><Phone size={16} aria-hidden="true" /> <a href={telHref(c.phone)}>{c.phone}</a></li>}
               {c.whatsapp && <li><WhatsAppIcon size={16} /> <a href={waLink(c.whatsapp, 'Hi Nexluit Services, I would like to know more about your services.')} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></li>}
@@ -40,7 +40,8 @@ export default function Footer() {
             <h3>Our software</h3>
             <ul>
               {softwareProducts.map((p) => <li key={p.slug}><Link to={`/software/${p.slug}`}><Icon name={p.icon} size={16} />{p.name}</Link></li>)}
-              <li><Link to="/custom-software-development"><Icon name="MonitorSmartphone" size={16} />Custom Software Development</Link></li>
+              <li><Link to="/software#ai"><Icon name="Bot" size={16} />AI Solutions</Link></li>
+              <li><Link to="/software#custom"><Icon name="MonitorSmartphone" size={16} />Custom Software Development</Link></li>
             </ul>
           </div>
           <div>

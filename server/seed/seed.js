@@ -15,12 +15,9 @@ import Blog from '../models/Blog.js';
 import WebsiteSetting from '../models/WebsiteSetting.js';
 import categories from './data/categories.js';
 import catalogue from './data/services.js';
-import { buildContent } from './data/content.js';
-import { serviceSeoTitle } from './data/seoTitle.js';
+import { buildService } from './data/buildService.js';
 import { homeFaqs } from './data/faqs.js';
 import blogs from './data/blogs.js';
-
-const shortName = (name) => name.replace(/\s*\(.*?\)\s*/g, ' ').replace(/ Registration$/, '').replace(/\s+/g, ' ').trim();
 
 async function run() {
   await mongoose.connect(env.mongoUri);
@@ -44,41 +41,12 @@ async function run() {
     const category = catBySlug[block.category];
     if (!category) throw new Error(`Unknown category ${block.category}`);
 
-    for (const [name, slug, desc, opts = {}] of block.services) {
+    for (const entry of block.services) {
       order += 1;
-      const entry = { name, slug, desc, short: shortName(name), jurisdictions: opts.jurisdictions || [] };
-      const content = buildContent(entry, block.group);
-      const { faqs, related, ...pageContent } = content;
-
-      serviceDocs.push({
-        name,
-        slug,
-        category: category._id,
-        subcategory: block.subcategory,
-        pillar: block.pillar,
-        lifecycleStage: block.lifecycle,
-        icon: block.icon,
-        shortDescription: desc,
-        heroSummary: desc,
-        ...pageContent,
-        jurisdictions: entry.jurisdictions,
-        keywords: [...(opts.kw || []), block.subcategory.toLowerCase(), category.name.toLowerCase()],
-        popular: Boolean(opts.popular),
-        featured: Boolean(opts.featured),
-        showInMenu: true,
-        menuOrder: order,
-        status: 'published',
-        contentReviewed: false,
-        pricing: { show: false, plans: [] },
-        timeline: { show: false },
-        seo: {
-          title: serviceSeoTitle(name),
-          description: desc,
-          keywords: opts.kw || [],
-        },
-      });
-      relatedMap[slug] = (opts.related || related || []).filter((s) => s !== slug);
-      faqQueue.push({ slug, faqs });
+      const { doc, faqs, related } = buildService(block, category, entry, order);
+      serviceDocs.push(doc);
+      relatedMap[doc.slug] = related;
+      faqQueue.push({ slug: doc.slug, faqs });
     }
   }
 

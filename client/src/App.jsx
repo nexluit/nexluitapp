@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import PublicLayout from './layouts/PublicLayout.jsx';
 import { PageLoader } from './components/ui/States.jsx';
 import Home from './pages/Home.jsx';
@@ -17,7 +17,6 @@ const ComplianceCalendarPage = lazy(() => import('./pages/ComplianceCalendar.jsx
 const BlogList = lazy(() => import('./pages/BlogList.jsx'));
 const BlogPost = lazy(() => import('./pages/BlogPost.jsx'));
 const Legal = lazy(() => import('./pages/Legal.jsx'));
-const CustomSoftware = lazy(() => import('./pages/CustomSoftware.jsx'));
 const SoftwareCatalog = lazy(() => import('./pages/SoftwareCatalog.jsx'));
 const SoftwareProduct = lazy(() => import('./pages/SoftwareProduct.jsx'));
 const SoftwareCheckout = lazy(() => import('./pages/SoftwareCheckout.jsx'));
@@ -33,7 +32,7 @@ export default function App() {
           <Route path="services" element={<AllServices />} />
           <Route path="services/:categorySlug" element={<Category />} />
           <Route path="services/:categorySlug/:serviceSlug" element={<Service />} />
-          <Route path="custom-software-development" element={<CustomSoftware />} />
+          <Route path="custom-software-development" element={<Navigate to="/software" replace />} />
           <Route path="software" element={<SoftwareCatalog />} />
           <Route path="software/order/:reference" element={<SoftwareOrder />} />
           <Route path="software/:slug" element={<SoftwareProduct />} />

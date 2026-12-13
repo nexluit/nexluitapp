@@ -175,6 +175,17 @@ const catalogue = [
 
   // ---------------- 9. Website & App Development ----------------
   {
+    category: 'website-app-development', subcategory: 'AI Solutions', pillar: 'technology', group: 'ai', lifecycle: 'build', icon: 'Bot',
+    services: [
+      ['AI Chatbot Development', 'ai-chatbot-development', 'AI assistants that answer customer questions on your website and WhatsApp, using your own information.', { popular: true, kw: ['ai chatbot', 'whatsapp chatbot', 'ai assistant', 'customer support ai'] }],
+      ['AI Document Processing', 'ai-document-processing', 'Software that reads invoices, bills, forms and ID proofs and fills in the details for you to check.', { kw: ['invoice ocr', 'document ai', 'data extraction'] }],
+      ['AI Lead Scoring & Sales Assistant', 'ai-lead-scoring-sales-assistant', 'Rank enquiries by how likely they are to buy, with call summaries and suggested follow-ups.', { kw: ['ai crm', 'lead scoring', 'sales ai'] }],
+      ['AI Forecasting & Analytics', 'ai-forecasting-analytics', 'Forecast sales and stock from your own history, and ask questions about your data in plain language.', { kw: ['sales forecasting', 'demand forecasting', 'ai analytics', 'ai dashboard'] }],
+      ['AI Workflow Automation', 'ai-workflow-automation', 'Hand repetitive steps such as sorting, drafting, matching and reminders to AI, with approval by your team.', { popular: true, kw: ['ai automation', 'business automation', 'ai agent'] }],
+      ['AI Integration for Existing Software', 'ai-integration', 'Add AI features to the CRM, ERP, website or app you already use.', { kw: ['openai integration', 'llm integration', 'add ai to software'] }],
+    ],
+  },
+  {
     category: 'website-app-development', subcategory: 'Website Development', pillar: 'technology', group: 'website', lifecycle: 'build', icon: 'Globe',
     services: [
       ['Business Website Development', 'business-website-development', 'A fast, professional website that explains your business and brings in enquiries.', { popular: true, kw: ['website', 'web design', 'small business website'] }],

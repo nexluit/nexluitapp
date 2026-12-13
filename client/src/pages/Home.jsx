@@ -1,5 +1,6 @@
 import Seo from '../components/shared/Seo.jsx';
 import Hero from '../components/home/Hero.jsx';
+import AiShowcase from '../components/home/AiShowcase.jsx';
 import SoftwareShowcase from '../components/software/SoftwareShowcase.jsx';
 import {
   CustomSoftwareSection, ProcessSection, WhyNexluit, Testimonials, ConsultationCTA, HomeFaqs, HOME_FAQS,
@@ -12,7 +13,7 @@ import { useSite } from '../context/SiteContext.jsx';
 import { PAGES } from '../utils/siteContent.js';
 import { organizationSchema, websiteSchema, faqSchema } from '../utils/schema.js';
 
-// The homepage sells software only: ready-made products first, then custom builds. Other services live in the menu.
+// The homepage sells software only: what AI does, ready-made products, then custom builds. Other services live in the menu.
 export default function Home() {
   const { settings } = useSite();
   const testimonials = useFetch(() => getTestimonials({ featured: true }), [], { cacheKey: 'home-testimonials' });
@@ -22,6 +23,7 @@ export default function Home() {
     <div className="home">
       <Seo {...PAGES.home} schema={[organizationSchema(settings), websiteSchema(), faqSchema(HOME_FAQS)]} />
       <Hero />
+      <AiShowcase />
       <SoftwareShowcase />
       <CustomSoftwareSection />
       <ProcessSection />

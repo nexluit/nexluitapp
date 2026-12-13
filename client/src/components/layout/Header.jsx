@@ -7,7 +7,7 @@ import MobileMenu from './MobileMenu.jsx';
 import SearchModal from './SearchModal.jsx';
 import { useSite } from '../../context/SiteContext.jsx';
 import { useConsultation } from '../forms/ConsultationProvider.jsx';
-import { pillarUrl, telHref } from '../../utils/siteContent.js';
+import { headerMenus, pillarUrl, telHref } from '../../utils/siteContent.js';
 
 export default function Header() {
   const { navigation, settings } = useSite();
@@ -21,7 +21,7 @@ export default function Header() {
   const location = useLocation();
 
   // Close menus on route change
-  useEffect(() => { setOpenKey(null); setMobileOpen(false); }, [location.pathname, location.search]);
+  useEffect(() => { setOpenKey(null); setMobileOpen(false); }, [location.pathname, location.search, location.hash]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -50,7 +50,8 @@ export default function Header() {
 
   const hoverOpen = (key) => { clearTimeout(hoverTimer.current); hoverTimer.current = setTimeout(() => setOpenKey(key), 150); };
   const hoverClose = () => { clearTimeout(hoverTimer.current); hoverTimer.current = setTimeout(() => setOpenKey(null), 200); };
-  const openPillar = navigation.find((p) => p.key === openKey);
+  const menus = headerMenus(navigation);
+  const openPillar = menus.find((p) => p.key === openKey);
   const talk = () => { setOpenKey(null); openConsultation(); };
 
   return (
@@ -58,7 +59,7 @@ export default function Header() {
       <a href="#main" className="skip-link">Skip to content</a>
       <div className="utility-bar">
         <div className="container">
-          <span>Custom software, business registration and compliance</span>
+          <span>AI-powered software, business registration and compliance</span>
           <div className="utility-bar__group">
             {settings.contact.phone && <a className="utility-bar__item" href={telHref(settings.contact.phone)}><Phone size={13} aria-hidden="true" /> {settings.contact.phone}</a>}
             {settings.contact.email && <a className="utility-bar__item" href={`mailto:${settings.contact.email}`}><Mail size={13} aria-hidden="true" /> {settings.contact.email}</a>}
@@ -76,8 +77,7 @@ export default function Header() {
           <nav className="nav" aria-label="Main">
             <ul className="nav__list">
               <li onMouseEnter={() => hoverOpen(null)}><Link className="nav__link" to="/" onClick={() => window.scrollTo({ top: 0 })}>Home</Link></li>
-              <li onMouseEnter={() => hoverOpen(null)}><Link className="nav__link" to="/software">Software</Link></li>
-              {navigation.map((p) => (p.columns?.length ? (
+              {menus.map((p) => (p.columns?.length ? (
                 <li key={p.key} onMouseEnter={() => hoverOpen(p.key)}>
                   <button
                     type="button" className="nav__trigger" aria-expanded={openKey === p.key} aria-controls={`mega-${p.key}`}

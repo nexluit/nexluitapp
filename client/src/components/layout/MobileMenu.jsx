@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { ChevronDown, Search, X, Phone, Mail } from 'lucide-react';
 import Logo from './Logo.jsx';
 import useLockBodyScroll from '../../hooks/useLockBodyScroll.js';
-import { pillarUrl, telHref, waLink } from '../../utils/siteContent.js';
+import { headerMenus, pillarUrl, telHref, waLink } from '../../utils/siteContent.js';
 import WhatsAppIcon from '../shared/WhatsAppIcon.jsx';
 import SocialLinks from '../shared/SocialLinks.jsx';
 
@@ -26,9 +26,7 @@ export default function MobileMenu({ open, onClose, navigation, settings, onSear
             <Search size={18} aria-hidden="true" /> What service are you looking for?
           </button>
           <Link className="m-link" to="/" onClick={() => { onClose(); window.scrollTo({ top: 0 }); }}>Home</Link>
-          <Link className="m-link" to="/software" onClick={onClose}>Ready-made Software</Link>
-          <Link className="m-link" to="/custom-software-development" onClick={onClose}>Custom Software Development</Link>
-          {navigation.map((p) => (!p.columns?.length ? (
+          {headerMenus(navigation).map((p) => (!p.columns?.length ? (
             <Link key={p.key} className="m-link" to={pillarUrl(p.key)} onClick={onClose}>{p.name}</Link>
           ) : (
             <div className="m-acc" key={p.key}>
@@ -38,11 +36,11 @@ export default function MobileMenu({ open, onClose, navigation, settings, onSear
               {expanded === p.key && (
                 <div className="m-acc__panel" id={`m-${p.key}`}>
                   {p.columns.map((col) => (
-                    <div className="m-acc__group" key={col.key}>
+                    <div className="m-acc__group" key={col.key || col.title}>
                       <h3>{col.title}</h3>
                       <ul>
                         {col.links.slice(0, 6).map((l) => <li key={l.url}><Link to={l.url} onClick={onClose}>{l.name}</Link></li>)}
-                        <li><Link to={`/services/${col.category.slug}`} onClick={onClose} style={{ color: 'var(--primary)', fontWeight: 600 }}>View all →</Link></li>
+                        <li><Link to={col.all?.url || `/services/${col.category.slug}`} onClick={onClose} style={{ color: 'var(--primary)', fontWeight: 600 }}>{col.all?.label || 'View all'} →</Link></li>
                       </ul>
                     </div>
                   ))}

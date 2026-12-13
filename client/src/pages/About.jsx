@@ -13,8 +13,8 @@ import { organizationSchema } from '../utils/schema.js';
 
 // What the company does, software first. Each entry links to its own page.
 const PILLARS = [
-  { word: 'Build', text: 'Custom software, web apps, mobile apps and websites.', icon: 'MonitorSmartphone', to: '/custom-software-development', tone: 'blue' },
-  { word: 'Launch', text: 'Ready-made platforms on monthly or yearly plans.', icon: 'Rocket', to: '/software', tone: 'teal' },
+  { word: 'Build', text: 'AI-powered custom software, web apps and mobile apps.', icon: 'MonitorSmartphone', to: '/software#custom', tone: 'blue' },
+  { word: 'Launch', text: 'Ready-made platforms on monthly or yearly plans.', icon: 'Rocket', to: '/software#ready-made', tone: 'teal' },
   { word: 'Register', text: 'Companies, firms, NGOs, startups and MSMEs.', icon: 'Building2', to: '/services/business-registration', tone: 'violet' },
   { word: 'Comply', text: 'GST, income tax, MCA filings and payroll.', icon: 'Receipt', to: '/services?pillar=tax-compliance', tone: 'amber' },
   { word: 'Certify', text: 'FSSAI, import export code and ISO certification.', icon: 'ShieldCheck', to: '/services?pillar=licences-iso', tone: 'rose' },
@@ -73,10 +73,10 @@ export default function About() {
           <div className="ab-hero__grid">
             <div className="reveal">
               <p className="hero__pill">About Nexluit Services</p>
-              <h1 id="about-title">A technology company that <span className="ab-hero__grad">understands business</span></h1>
-              <p className="lead">Nexluit Services builds software for growing companies, and takes care of the registration and compliance work that comes with running one.</p>
+              <h1 id="about-title">An AI-powered software company that <span className="ab-hero__grad">understands business</span></h1>
+              <p className="lead">Nexluit Services builds software with practical AI for growing companies, and takes care of the registration and compliance work that comes with running one.</p>
               <div className="hero__ctas">
-                <Link to="/custom-software-development" className="btn btn--glow btn--lg">Explore our software <ArrowRight size={18} aria-hidden="true" /></Link>
+                <Link to="/software" className="btn btn--glow btn--lg">Explore our software <ArrowRight size={18} aria-hidden="true" /></Link>
                 <button type="button" className="btn btn--secondary btn--lg" onClick={() => openConsultation()}>Talk to an Expert</button>
               </div>
             </div>
@@ -92,7 +92,7 @@ export default function About() {
             <h2 id="who-title">Software first, with the business side covered</h2>
             <div className="prose">
               <p>Growing businesses run on two things: systems that work and paperwork that is in order. Usually that means one vendor for software, another for registration and a third for filings. Nexluit Services brings them together.</p>
-              <p>Our main work is software: CRM, ERP, billing, inventory and e-commerce systems, websites, and Android and iOS apps, plus ready-made platforms you can launch under your own brand.</p>
+              <p>Our main work is software: CRM, ERP, billing, inventory and e-commerce systems, websites, and Android and iOS apps, plus ready-made platforms you can launch under your own brand. Where it saves your team real work, we build AI in: assistants that answer customers, tools that read documents, and forecasts from your own data.</p>
               <p>Alongside it, we support founders, small businesses and NGOs with company registration, GST and income tax, MCA/ROC compliance, licences and ISO certification.</p>
             </div>
             {/* [ADD VERIFIED COMPANY STORY: founding year, founders, office locations — only verified facts] */}

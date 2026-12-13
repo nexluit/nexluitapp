@@ -5,7 +5,7 @@ import { BRAND } from '../utils/siteContent.js';
 // Loads the mega-menu navigation and public site settings once for the whole app.
 // Used when the navigation API is unreachable, so the header still links to every service area.
 const FALLBACK_NAV = [
-  { key: 'technology', name: 'Custom Software' }, { key: 'registration', name: 'Registration' }, { key: 'tax-compliance', name: 'Tax & Compliance' },
+  { key: 'technology', name: 'Software' }, { key: 'registration', name: 'Registration' }, { key: 'tax-compliance', name: 'Tax & Compliance' },
   { key: 'licences-iso', name: 'Licences & ISO' },
 ].map((p) => ({ ...p, columns: [] }));
 

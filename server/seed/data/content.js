@@ -581,6 +581,43 @@ const templates = {
     related: ['domain-registration', 'web-hosting', 'website-maintenance-support', 'whatsapp-integration', 'payment-gateway-integration', 'ui-ux-design'],
   }),
 
+  ai: (s) => ({
+    highlights: ['Trained on your own information', 'Your team stays in control', 'Works with your current systems', 'Tested on real examples first'],
+    overview: p(
+      `${s.desc}`,
+      'AI is most useful when it does one clear job inside the software your team already works in: answering a question, reading a document, ranking a list or drafting a reply. It works from the information you provide, and anything important goes to a person for approval.',
+      'Nexluit Services starts with one task, tests it on your real examples and shows you the results. You decide whether to roll it out after you have seen how accurate it is.'
+    ),
+    eligibility: ['Teams answering the same questions again and again', 'Businesses typing data from documents into software', 'Companies with sales or stock history they want to use better'],
+    requirements: ['The task you want AI to help with', 'Sample data: past chats, documents or records', 'Access to the software it should work with', 'Who approves the results'],
+    benefits: [
+      t('Less repetitive work', 'Your team reviews instead of typing.'),
+      t('Faster replies', 'Common questions are answered at any hour.'),
+      t('People stay in charge', 'Set which actions need approval.'),
+      t('Uses your data', 'Answers come from your catalogue, policies and records.'),
+      t('Fits your tools', 'Connects to your CRM, ERP, website or WhatsApp.'),
+      t('Measured results', 'Accuracy is checked on your own examples.'),
+    ],
+    documentGroups: [{ title: 'What to share', items: ['A description of the task and how it is done today', 'Sample documents, chats or records (remove sensitive details where possible)', 'Product list, price list, policies or FAQs', 'Access details for the systems to connect'] }],
+    process: [
+      t('Pick one task', 'We choose a task with clear value and enough data.'),
+      t('Test on your examples', 'A small trial shows how accurate the AI is.'),
+      t('Build', 'We add it to your software with approvals and logs.'),
+      t('Go live with your team', 'Staff are trained and early results are reviewed.'),
+      t('Improve', 'We correct mistakes, update information and extend to new tasks.'),
+    ],
+    deliverables: ['Working AI feature inside your software', 'Approval steps and activity log', 'Accuracy report from the trial', 'Team training and documentation'],
+    afterService: ['Monitoring and improvement', 'Extend to more tasks or languages', 'Maintenance of the software around it'],
+    pitfalls: ['Automating a process that is not clear yet', 'Letting AI act on money or legal matters without approval', 'Using customer data without permission'],
+    faqs: [
+      ['Is AI always correct?', 'No. AI can make mistakes, so we test it on your examples first and keep a person in the loop for important decisions.'],
+      ['Is our data safe?', 'We agree with you which data is used, where it is processed and who can see it before the work starts. Access is limited by user role.'],
+      ['Which AI model do you use?', 'We choose a model to suit the task, language, budget and privacy needs, and explain the choice in the proposal.'],
+      ['Are there running costs?', 'Usually yes. Most AI models charge by usage. We estimate this cost in the quote so you know it before you commit.'],
+    ],
+    related: ['ai-integration', 'ai-workflow-automation', 'crm-development', 'business-management-software', 'whatsapp-integration', 'api-integration'],
+  }),
+
   webapp: (s) => ({
     highlights: ['Built around your workflow', 'Role-based access and security', 'Dashboards and reports', 'Cloud deployment and support'],
     overview: p(

@@ -7,6 +7,7 @@
     "install-all": "npm install && npm install --prefix server && npm install --prefix client",
     "seed": "npm run seed --prefix server",
     "seed:software": "npm run seed:software --prefix server",
+    "seed:services": "npm run seed:services --prefix server",
     "create-admin": "npm run create-admin --prefix server",
     "dev": "concurrently -n API,WEB -c blue,green \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
     "build": "npm run build --prefix client"

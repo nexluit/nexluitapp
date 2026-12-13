@@ -28,7 +28,7 @@ export const organizationSchema = (settings) => {
         ...(c.phone ? { telephone: c.phone } : {}), ...(c.email ? { email: c.email } : {}),
       }],
     } : {}),
-    knowsAbout: ['Custom software development', 'Web application development', 'Mobile app development', 'Company registration', 'GST compliance', 'MCA compliance'],
+    knowsAbout: ['Custom software development', 'AI software development', 'AI chatbots', 'Business process automation', 'Web application development', 'Mobile app development', 'Company registration', 'GST compliance', 'MCA compliance'],
     ...(c.addressIndia ? { address: { '@type': 'PostalAddress', ...(c.addressIndia === BRAND.contact.addressIndia ? BRAND.postalAddress : { streetAddress: c.addressIndia }), addressCountry: 'IN' } } : {}),
     ...(sameAs.length ? { sameAs } : {}),
   };

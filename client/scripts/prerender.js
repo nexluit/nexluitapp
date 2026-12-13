@@ -22,7 +22,7 @@ const configured = /localhost|127\.0\.0\.1/.test(process.env.VITE_SITE_URL || ''
 const siteUrl = (configured || (vercelUrl ? `https://${vercelUrl}` : '')).replace(/\/$/, '');
 globalThis.__SITE_URL__ = siteUrl;
 
-const { PAGES, BRAND, softwareSolutions, softwareProcess, softwareFaqs, softwareValues, values } = await import('../src/utils/siteContent.js');
+const { PAGES, BRAND, softwareSolutions, softwareProcess, softwareFaqs, softwareValues, aiUses, values } = await import('../src/utils/siteContent.js');
 const { organizationSchema, websiteSchema, breadcrumbSchema, serviceSchema, faqSchema } = await import('../src/utils/schema.js');
 const data = (name) => import(`../../server/seed/data/${name}.js`);
 const [{ default: categories }, { default: catalogue }, { buildContent }, { homeFaqs }, { default: products }, { default: blogs }, { serviceSeoTitle }] =
@@ -37,7 +37,7 @@ const faqHtml = (faqs = []) => faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${
 const toFaqs = (rows) => rows.map(([question, answer]) => ({ question, answer }));
 const crumbs = (...items) => [{ label: 'Home', to: '/' }, ...items];
 
-const nav = [['/', 'Home'], ['/software', 'Software'], ['/custom-software-development', 'Custom Software'], ['/services', 'Services'], ['/compliance-calendar', 'Compliance Calendar'], ['/blog', 'Blog'], ['/about', 'About'], ['/contact', 'Contact']];
+const nav = [['/', 'Home'], ['/software', 'Software'], ['/services', 'Services'], ['/compliance-calendar', 'Compliance Calendar'], ['/blog', 'Blog'], ['/about', 'About'], ['/contact', 'Contact']];
 const template = await readFile(path.join(dist, 'index.html'), 'utf8');
 
 const render = ({ path: route, title, description, h1, lead, body = '', schema = [], type = 'website' }) => {
@@ -69,23 +69,23 @@ const serviceLinks = (rows) => list(rows.map((s) => `${link(s.url, s.name)}: ${e
 const categoryLinks = list(categories.map((c) => `${link(`/services/${c.slug}`, c.name)}: ${esc(c.shortDescription)}`));
 const productLinks = list(products.map((p) => `${link(`/software/${p.slug}`, p.name)}: ${esc(p.shortDescription)}`));
 const solutionLinks = list(softwareSolutions.map((s) => `${link(s.to, s.title)}: ${esc(s.text)}`));
+const aiLinks = list(aiUses.map((u) => `${link(u.to, u.title)}: ${esc(u.text)}`));
 const general = toFaqs(homeFaqs);
 const org = organizationSchema({ contact: BRAND.contact, social: BRAND.social });
 const { phone, email, addressIndia } = BRAND.contact;
 
 const pages = [
   {
-    ...PAGES.home, h1: 'Custom software that runs your business',
+    ...PAGES.home, h1: 'AI-powered software that runs your business',
     schema: [org, websiteSchema(), faqSchema(softwareFaqs.slice(0, 6))],
-    body: section('Ready-made software you can launch under your brand', productLinks) + section('Custom software, built around your workflow', solutionLinks) + section('How your software gets built', pairs(softwareProcess))
+    body: section('AI that does real work in your software', aiLinks) + section('Ready-made software you can launch under your brand', productLinks) + section('Custom software, built around your workflow', solutionLinks) + section('How your software gets built', pairs(softwareProcess))
       + section('Why businesses choose us for software', pairs(softwareValues)) + section('Common questions', faqHtml(softwareFaqs.slice(0, 6))),
   },
   {
-    ...PAGES.customSoftware, h1: 'Custom software development for growing businesses',
-    schema: [breadcrumbSchema(crumbs({ label: 'Custom Software Development', to: PAGES.customSoftware.path })), serviceSchema({ name: 'Custom software development', shortDescription: PAGES.customSoftware.description, subcategory: 'Software development' }, PAGES.customSoftware.path), faqSchema(softwareFaqs)],
-    body: section('What we build', solutionLinks) + section('How a project runs', pairs(softwareProcess)) + section('Common questions', faqHtml(softwareFaqs)),
+    ...PAGES.software, h1: 'AI-powered software, ready-made or built for you',
+    schema: [breadcrumbSchema(crumbs({ label: 'Software', to: PAGES.software.path })), serviceSchema({ name: 'Custom and AI-powered software development', shortDescription: PAGES.software.description, subcategory: 'Software development' }, PAGES.software.path), faqSchema(softwareFaqs)],
+    body: section('Ready-made platforms', productLinks) + section('AI that does real work in your software', aiLinks) + section('Custom software we build', solutionLinks) + section('How a custom project runs', pairs(softwareProcess)) + section('Software and AI questions', faqHtml(softwareFaqs)),
   },
-  { ...PAGES.software, h1: 'Ready-made software for your business', schema: [breadcrumbSchema(crumbs({ label: 'Software', to: '/software' }))], body: section('Software products', productLinks) },
   { ...PAGES.services, h1: 'Software, registration and compliance services', schema: [breadcrumbSchema(crumbs({ label: 'Services', to: '/services' }))], body: section('Service areas', categoryLinks) + categories.map((c) => section(c.name, list(services.filter((s) => s.category === c).map((s) => link(s.url, s.name))))).join('') },
   { ...PAGES.about, h1: 'About Nexluit Services', schema: [org], body: section('How we work', pairs(values)) },
   { ...PAGES.contact, h1: 'Contact Nexluit Services', schema: [org], body: [['Phone', phone], ['Email', email], ['Address', addressIndia]].filter(([, v]) => v).map(([k, v]) => `<p>${k}: ${esc(v)}</p>`).join('') },

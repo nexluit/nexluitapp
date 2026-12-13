@@ -9,6 +9,7 @@
     "start": "node server.js",
     "seed": "node seed/seed.js",
     "seed:software": "node seed/seedSoftware.js",
+    "seed:services": "node seed/addMissingServices.js",
     "create-admin": "node seed/createAdmin.js",
     "reset-admin": "node seed/resetAdminPassword.js"
   },

@@ -11,7 +11,7 @@ import { iconNames } from '../../utils/icons.jsx';
 
 const PILLARS = [
   { value: 'registration', label: 'Registration' }, { value: 'tax-compliance', label: 'Tax & Compliance' },
-  { value: 'licences-iso', label: 'Licences & ISO' }, { value: 'technology', label: 'Custom Software' },
+  { value: 'licences-iso', label: 'Licences & ISO' }, { value: 'technology', label: 'Software' },
 ];
 const STAGES = ['idea', 'register', 'comply', 'build', 'grow'];
 const TABS = ['Basics', 'Page content', 'Documents & process', 'Pricing & timeline', 'Related & SEO', 'FAQs'];

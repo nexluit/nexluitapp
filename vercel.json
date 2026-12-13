@@ -11,6 +11,13 @@
       "maxDuration": 30
     }
   },
+  "redirects": [
+    {
+      "source": "/custom-software-development",
+      "destination": "/software",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/:path*",

@@ -8,7 +8,7 @@ import ConsultationForm from '../forms/ConsultationForm.jsx';
 import { softwareFaqs, softwareProcess, softwareSolutions, softwareValues } from '../../utils/siteContent.js';
 import { assetUrl } from '../../utils/format.js';
 
-// Custom software types. Also used by the /custom-software-development page.
+// Custom software types. Also used by the /software page.
 export function SolutionGrid() {
   return (
     <div className="sol-grid">
@@ -45,7 +45,7 @@ export function CustomSoftwareSection() {
           id="custom-title"
           title="Custom software, built around your workflow"
           lead="When spreadsheets and off-the-shelf tools stop keeping up, we build the system your team actually needs."
-          action={<Link to="/custom-software-development" className="btn btn--secondary">Custom software development</Link>}
+          action={<Link to="/software#custom" className="btn btn--secondary">See how custom builds work</Link>}
         />
         <SolutionGrid />
       </div>
