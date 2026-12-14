@@ -266,6 +266,16 @@
 .consult-tabs button.is-comp[aria-pressed='true'] { background: var(--comp-strong); }
 @media (max-width: 1023px) { .consult { grid-template-columns: minmax(0, 1fr); padding: var(--sp-5) var(--sp-4); gap: var(--sp-5); } .consult > .card { padding: var(--sp-4); } }
 
+/* ---------- Website hosting ---------- */
+.host-banner { display: flex; align-items: center; gap: var(--sp-5); padding: var(--sp-5) var(--sp-6); border-radius: var(--radius-lg); border: 1px solid #cfe0f5; background: linear-gradient(100deg, var(--primary-light), var(--surface)); }
+.host-banner > div { flex: 1; min-width: 0; }
+.host-banner h2 { margin: 0 0 4px; font-size: var(--fs-xl); }
+.host-banner p { margin: 0; color: var(--text-secondary); font-size: var(--fs-sm); }
+.service-card .host-fit { flex: none; padding-top: var(--sp-3); border-top: 1px solid var(--border); font-weight: 600; color: var(--navy); }
+.host-fit span { display: block; font-size: var(--fs-xs); font-weight: 500; color: var(--text-muted); }
+.host-note { margin: var(--sp-5) 0 0; text-align: center; font-size: var(--fs-xs); color: var(--text-muted); }
+@media (max-width: 767px) { .host-banner { flex-direction: column; align-items: flex-start; gap: var(--sp-4); padding: var(--sp-5); } .host-banner .btn { width: 100%; } }
+
 /* ---------- Homepage FAQ ---------- */
 .home-faq { max-width: 900px; }
 .home-faq h2 { text-align: center; margin-bottom: var(--sp-4); }

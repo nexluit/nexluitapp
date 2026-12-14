@@ -27,6 +27,11 @@ export const PAGES = {
     title: 'Software Subscription Plans & Pricing | Nexluit Services',
     description: 'Monthly and yearly plans for MLM, solar vendor, multivendor e-commerce and e-learning software. Hosting, backups, updates and support included.',
   },
+  hosting: {
+    path: '/website-hosting',
+    title: 'Website Hosting Help: Web, Cloud, VPS & Email | Nexluit Services',
+    description: 'Free advice on choosing web, cloud or VPS hosting and business email, with help on discounts, domain setup and moving your website.',
+  },
   portfolio: {
     path: '/portfolio',
     title: 'Portfolio & Solution Architecture | Nexluit Services',
@@ -363,6 +368,7 @@ export const companyMenu = {
   links: [
     { name: 'About us', text: 'Who we are and how we work', url: '/about', icon: 'Building2' },
     { name: 'Portfolio', text: 'Platforms and blueprints', url: '/portfolio', icon: 'Briefcase' },
+    { name: 'Website hosting', text: 'Free help choosing a plan', url: '/website-hosting', icon: 'Globe' },
     { name: 'Blog', text: 'Business and technology guides', url: '/blog', icon: 'FileText' },
     { name: 'Compliance calendar', text: 'GST, tax and MCA due dates', url: '/compliance-calendar', icon: 'CalendarCheck' },
     { name: 'FAQ', text: 'Answers to common questions', url: '/faq', icon: 'MessagesSquare' },

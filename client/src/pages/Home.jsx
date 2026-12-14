@@ -1,6 +1,7 @@
 import Seo from '../components/shared/Seo.jsx';
 import Hero from '../components/home/Hero.jsx';
 import AiShowcase from '../components/home/AiShowcase.jsx';
+import HostingBanner from '../components/home/HostingBanner.jsx';
 import SoftwareShowcase from '../components/software/SoftwareShowcase.jsx';
 import {
   DivisionsSection,
@@ -35,6 +36,7 @@ export default function Home() {
       <ProcessSection />
       <WhyNexluit />
       <ComplianceDivisionSection />
+      <HostingBanner />
       <Testimonials items={testimonials.data} />
       <HomeFaqs />
       <ConsultationCTA />

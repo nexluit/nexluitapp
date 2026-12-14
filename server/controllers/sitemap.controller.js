@@ -14,7 +14,7 @@ export const sitemap = asyncHandler(async (req, res) => {
     Blog.find({ status: 'published' }).select('slug updatedAt').lean(),
     SoftwareProduct.find({ status: 'published' }).select('slug updatedAt').lean(),
   ]);
-  const staticPaths = ['/', '/software-development', '/software', '/pricing', '/services', '/portfolio', '/compliance-calendar', '/about', '/contact', '/talk-to-an-expert', '/faq', '/blog', '/privacy-policy', '/terms', '/refund-policy', '/disclaimer'];
+  const staticPaths = ['/', '/software-development', '/software', '/pricing', '/services', '/portfolio', '/website-hosting', '/compliance-calendar', '/about', '/contact', '/talk-to-an-expert', '/faq', '/blog', '/privacy-policy', '/terms', '/refund-policy', '/disclaimer'];
   const url = (loc, lastmod) => `<url><loc>${base}${loc}</loc>${lastmod ? `<lastmod>${new Date(lastmod).toISOString().slice(0, 10)}</lastmod>` : ''}</url>`;
   const urls = [
     ...staticPaths.map((p) => url(p)),

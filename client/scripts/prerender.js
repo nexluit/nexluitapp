@@ -25,6 +25,7 @@ globalThis.__SITE_URL__ = siteUrl;
 const { PAGES, BRAND, softwareSolutions, softwareProcess, softwareFaqs, softwareValues, aiUses, values, ENGINEERING_BLUEPRINTS } = await import('../src/utils/siteContent.js');
 const { organizationSchema, websiteSchema, breadcrumbSchema, serviceSchema, faqSchema } = await import('../src/utils/schema.js');
 const { getBillingFaqs } = await import('../src/utils/billingFaqs.js');
+const { hostingTypes, hostingSteps, hostingFaqs } = await import('../src/utils/hosting.js');
 const data = (name) => import(`../../server/seed/data/${name}.js`);
 const [{ default: categories }, { default: catalogue }, { buildContent }, { homeFaqs }, { default: products }, { default: blogs }, { serviceSeoTitle }] =
   await Promise.all(['categories', 'services', 'content', 'faqs', 'software', 'blogs', 'seoTitle'].map(data));
@@ -94,6 +95,11 @@ const pages = [
     ...PAGES.pricing, h1: 'Plans that grow with your business',
     schema: [breadcrumbSchema(crumbs({ label: 'Pricing', to: PAGES.pricing.path })), faqSchema(billingFaqs)],
     body: products.map((p) => section(p.name, list(p.plans.map((x) => `<strong>${esc(x.name)}</strong>: ${inr(x.monthlyPrice)} a month or ${inr(x.yearlyPrice)} a year, plus ${inr(x.setupFee)} one-time setup`)) + `<p>${link(`/software/${p.slug}`, `${p.name} features`)}</p>`)).join('') + section('Billing questions', faqHtml(billingFaqs)),
+  },
+  {
+    ...PAGES.hosting, h1: 'The right hosting, without overpaying',
+    schema: [breadcrumbSchema(crumbs({ label: 'Website Hosting', to: PAGES.hosting.path })), faqSchema(hostingFaqs)],
+    body: section('Which hosting suits you?', pairs(hostingTypes)) + section('How it works', pairs(hostingSteps)) + section('Hosting questions', faqHtml(hostingFaqs)),
   },
   {
     ...PAGES.portfolio, h1: 'Engineering blueprints & platform systems',

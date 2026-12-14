@@ -35,8 +35,9 @@ const TIMELINES = [
   { value: 'Planning / Exploring scope', label: 'Planning / Exploring scope' },
 ];
 
+// labels: optional { message, placeholder, submit } to fit the form to a page
 // service: optional { slug, name }, initialDivision: 'technology' | 'compliance'
-export default function ConsultationForm({ service, onDone, compact = false, initialDivision = 'technology', showDivisionTabs = false }) {
+export default function ConsultationForm({ service, onDone, compact = false, initialDivision = 'technology', showDivisionTabs = false, labels = {} }) {
   const location = useLocation();
   const [division, setDivision] = useState(initialDivision);
   const [showMore, setShowMore] = useState(false);
@@ -132,15 +133,15 @@ export default function ConsultationForm({ service, onDone, compact = false, ini
       )}
 
       <Textarea
-        label={isTech ? 'Project summary or demo request' : 'Brief requirement'}
+        label={labels.message || (isTech ? 'Project summary or demo request' : 'Brief requirement')}
         rows={compact ? 2 : 4}
-        placeholder={isTech ? 'e.g. Need a custom CRM with GST billing, or a demo of Solar Vendor Software.' : 'e.g. Registering a Private Limited company and GST in Assam.'}
+        placeholder={labels.placeholder || (isTech ? 'e.g. Need a custom CRM with GST billing, or a demo of Solar Vendor Software.' : 'e.g. Registering a Private Limited company and GST in Assam.')}
         error={errors.message}
         {...bind('message')}
       />
       <Honeypot {...bind('website')} />
       <button type="submit" className="btn btn--primary btn--lg btn--block" disabled={submitting}>
-        {submitting ? <><Spinner /> Sending…</> : isTech ? 'Request Demo / Scope Quote' : 'Request Compliance Callback'}
+        {submitting ? <><Spinner /> Sending…</> : labels.submit || (isTech ? 'Request Demo / Scope Quote' : 'Request Compliance Callback')}
       </button>
       <p className="field-hint" style={{ margin: 0 }}>
         No obligation. By submitting, you agree to be contacted by Nexluit Services. See our <Link to="/privacy-policy">Privacy Policy</Link>.
